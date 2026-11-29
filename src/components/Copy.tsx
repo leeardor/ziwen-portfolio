@@ -13,7 +13,7 @@ export default function Copy({
 }) {
   return (
     <p>
-      {text.split(/(\*.+?\*|_.+?_)/).map((t, i) => {
+      {text.split(/(_\*.+?\*_|\*.+?\*|_.+?_)/).map((t, i) => {
         if (t.startsWith("*") && t.endsWith("*") && t.length > 2)
           return (
             <em key={i} className="whitespace-nowrap font-serif italic [font-size:1.14em] [line-height:1]">
@@ -23,7 +23,12 @@ export default function Copy({
         if (t.startsWith("_") && t.endsWith("_") && t.length > 2)
           return (
             <span key={i} ref={markRef} className="relative whitespace-nowrap">
-              {t.slice(1, -1)}
+              {/* _*word*_: the marked phrase can also be the Garamond phrase. */}
+              {/^\*.+\*$/.test(t.slice(1, -1)) ? (
+                <em className="font-serif italic [font-size:1.14em] [line-height:1]">{t.slice(2, -2)}</em>
+              ) : (
+                t.slice(1, -1)
+              )}
               {underline}
             </span>
           );

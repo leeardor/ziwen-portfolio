@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import Copy from "@/components/Copy";
 import MarginNote from "@/components/MarginNote";
 import TextNote from "@/components/TextNote";
+import VideoPlayer from "@/components/VideoPlayer";
+import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplines, projects } from "@/lib/content";
 import {
   type Figure,
@@ -21,37 +23,34 @@ export function generateStaticParams() {
   }));
 }
 
-// One image or video, the full width of the article column (about 668px at a 1440 window);
-// Ziwen's handwritten note sits in the right margin (from 1280px) or under it.
-// Videos play muted on a loop.
+// One image or video, the full width of the article column (about 668px at a 1440 window),
+// framed by a 1px hairline with 12px corners; Ziwen's handwritten note sits in the right
+// margin (from 1280px) or under it. Videos wait for a click and play with sound.
 function Shot({ f, priority }: { f: Figure | Video; priority?: boolean }) {
   return (
     <MarginNote note={f.note}>
-      {"video" in f ? (
-        <video
-          src={f.video}
-          poster={f.poster}
-          aria-label={f.alt}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="h-auto w-full"
-        />
-      ) : (
-        <Image
-          src={f.src}
-          alt={f.alt}
-          width={1512}
-          height={982}
-          priority={priority}
-          // All load up front (a handful per page), so Safari does not stop to fetch and
-          // decode an image mid-scroll, which made scrolling stutter.
-          loading={priority ? undefined : "eager"}
-          sizes="(min-width: 1280px) 50vw, (min-width: 768px) 85vw, 100vw"
-          className="h-auto w-full"
-        />
-      )}
+      <div className="overflow-hidden rounded-xl border border-hairline">
+        {"video" in f ? (
+          <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
+        ) : f.zoom ? (
+          <ZoomImage src={f.src} alt={f.alt} to={f.zoom} />
+        ) : (
+          <Image
+            src={f.src}
+            alt={f.alt}
+            width={1512}
+            height={982}
+            priority={priority}
+            // All load up front (a handful per page), so Safari does not stop to fetch and
+            // decode an image mid-scroll, which made scrolling stutter.
+            loading={priority ? undefined : "eager"}
+            // Served as exported (2x screens, about 3000px wide): resized copies made small
+            // interface text soft, especially in Safari.
+            unoptimized
+            className="block h-auto w-full"
+          />
+        )}
+      </div>
     </MarginNote>
   );
 }
@@ -60,7 +59,7 @@ function Shot({ f, priority }: { f: Figure | Video; priority?: boolean }) {
 // underlined by hand and the note sits in the margin beside it.
 function Text({ b }: { b: TextBlock }) {
   return b.note ? (
-    <TextNote text={b.text} note={b.note} mark={b.mark} />
+    <TextNote text={b.text} note={b.note} mark={b.mark} sketch={b.sketch} />
   ) : (
     <Copy text={b.text} />
   );
@@ -115,6 +114,11 @@ export default async function ProjectPage({
                         className="rise-host"
                       >
                         <span className="rise">{l.label}</span>
+                        {/* The usual mark for a link that opens elsewhere, so it reads as clickable. */}
+                        <svg aria-hidden viewBox="0 0 12 12" className="rise-arrow ml-1 inline-block size-[0.75em] align-[-0.05em]" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 9L9 3M4 3H9V8" vectorEffect="non-scaling-stroke" />
+                        </svg>
+                        <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     </li>
                   ))}
@@ -128,14 +132,34 @@ export default async function ProjectPage({
               <Text key={i} b={typeof b === "string" ? { text: b } : b} />
             ))}
           </div>
-          <div className="mt-8 flex flex-col gap-12 md:gap-16">
-            {page.story.map((b, i) =>
-              "text" in b ? (
-                <Text key={i} b={b} />
-              ) : (
-                <Shot key={i} f={b} priority={i === 0} />
-              ),
-            )}
+          {/* Paragraph to paragraph: 24, the same as the intro (one article, read like
+              Emil Kowalski's). Between text and an image: 48 on phones, 64 from md. A section
+              label opens a group: 64 / 96 above it, 16 below. */}
+          <div className="mt-8">
+            {page.story.map((b, i) => {
+              const prev = page.story[i - 1];
+              const gap =
+                i === 0
+                  ? ""
+                  : "section" in b
+                    ? "mt-16 md:mt-24"
+                    : prev && "section" in prev
+                      ? "mt-4"
+                      : "text" in b && prev && "text" in prev
+                        ? "mt-6"
+                        : "mt-12 md:mt-16";
+              return (
+                <div key={i} className={gap}>
+                  {"section" in b ? (
+                    <h2 className="text-small">{b.section}</h2>
+                  ) : "text" in b ? (
+                    <Text b={b} />
+                  ) : (
+                    <Shot f={b} priority={i === 0} />
+                  )}
+                </div>
+              );
+            })}
           </div>
         </Facts>
       ) : (

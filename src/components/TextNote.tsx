@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { queueNote } from "@/lib/note-queue";
 import Copy from "./Copy";
+import LampParts from "./LampParts";
 import Mark, { type MarkKind } from "./Mark";
 
 // A paragraph Ziwen marked by hand and a few handwritten lines about it, the way you mark up
@@ -11,8 +12,8 @@ import Mark, { type MarkKind } from "./Mark";
 // whole paragraph instead. From 1280px the note sits in the right margin at the height of the
 // mark; below that it sits under the paragraph. When the paragraph scrolls into view (after
 // the first scroll, one note at a time) the mark draws itself, then the note is written out
-// line by line. Plays once; with reduced motion it is all there.
-export default function TextNote({ text, note, mark = "underline" }: { text: string; note: string[]; mark?: MarkKind }) {
+// line by line (or drawn, for a sketch). Plays once; with reduced motion it is all there.
+export default function TextNote({ text, note, mark = "underline", sketch }: { text: string; note: string[]; mark?: MarkKind; sketch?: "lamp-parts" }) {
   const box = useRef<HTMLDivElement>(null);
   const phrase = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);
@@ -88,6 +89,8 @@ export default function TextNote({ text, note, mark = "underline" }: { text: str
             {l}
           </span>
         ))}
+        {/* A small drawing in place of (or after) the lines. */}
+        {sketch === "lamp-parts" && <LampParts start={lead + 60 + note.length * perLine} perLine={perLine} />}
       </p>
     </div>
   );

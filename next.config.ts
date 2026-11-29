@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // No Next.js dev badge in the corner of local previews (it never shows on the live site).
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

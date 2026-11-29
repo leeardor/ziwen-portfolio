@@ -151,6 +151,25 @@ html[data-splash] body { overflow: hidden; }
   .pill:active { scale: none; }
 }
 
+/* The arrow after an outside link turns rose with its text (450ms, like the rise). */
+.rise-arrow { transition: color 450ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) {
+  .rise-host:hover .rise-arrow { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-arrow { transition: none; }
+}
+
+/* Video play icon: 1px ink outline on paper, like the pills; outline and triangle turn rose
+   on hover anywhere on the poster (150ms). */
+.play { transition: border-color 150ms ease, color 150ms ease, scale 100ms ease-out; }
+@media (hover: hover) {
+  .group:hover .play { border-color: var(--accent); color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play { transition: none; }
+}
+
 /* Margin notes on project pages: the arrow draws itself, then each line is written out
    left to right. Timings are set inline by MarginNote; plays once when scrolled into view. */
 .note-arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; transition-property: stroke-dashoffset; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
