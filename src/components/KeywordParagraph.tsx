@@ -57,7 +57,8 @@ export default function KeywordParagraph({ parts }: { parts: Part[] }) {
     // never ends on a lone word or starts with a comma.
     const before = glueBefore(prev);
     const after = typeof next === "string" ? (next.match(/^\S*/)?.[0] ?? "") : "";
-    const fill = k.image ? `${shade(k.wash)}, url(${k.image}) center / cover, ${k.preview}` : k.preview;
+    const chipImage = k.chip ?? k.image;
+    const fill = chipImage ? `${shade(k.wash)}, url(${chipImage}) center / cover, ${k.preview}` : k.preview;
     return (
       <span key={i} className="whitespace-nowrap">
         {before && `${before} `}
