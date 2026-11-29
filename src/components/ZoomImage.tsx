@@ -28,14 +28,23 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
   // the browser draws it with its best downscaling (a scaled-down layer looked soft in Safari).
   // The big layout is switched on just before zooming in and off again after zooming out.
   const [rest, setRest] = useState(true);
+  // Off for the one frame the big layout takes over, so that switch is not animated (it made
+  // the image jump big and bounce back before zooming).
+  const [armed, setArmed] = useState(false);
   const timer = useRef(0);
   const drag = useRef<{ x: number; y: number; px: number; py: number; moved: boolean } | null>(null);
   const reduce = useRef(false);
 
   const zoomIn = () => {
+    setArmed(false);
     setRest(false);
-    // Let the big layout (same look, scaled down) paint once before moving in.
-    requestAnimationFrame(() => requestAnimationFrame(() => setZoomed(true)));
+    // Let the big layout (same look, scaled down) paint once, unanimated, before moving in.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setArmed(true);
+        setZoomed(true);
+      }),
+    );
   };
   const zoomOut = (instant: boolean) => {
     setZoomed(false);
@@ -176,7 +185,7 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
             : {
                 width: `${s * 100}%`,
                 transform: zoomed ? `translate(-${at.x}%, -${at.y}%) scale(1)` : `translate(0%, 0%) scale(${1 / s})`,
-                transition: `transform ${ms}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                transition: armed ? `transform ${ms}ms cubic-bezier(0.22, 1, 0.36, 1)` : "none",
               }
         }
       />
