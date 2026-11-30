@@ -113,6 +113,21 @@ export default async function ProjectPage({
                   },
                 ]
               : []),
+            ...(page.authors
+              ? [
+                  {
+                    label: "Authors",
+                    // One name per line, like Skills.
+                    value: (
+                      <ul>
+                        {page.authors.map((a) => (
+                          <li key={a}>{a}</li>
+                        ))}
+                      </ul>
+                    ),
+                  },
+                ]
+              : []),
             {
               label: "Links",
               value: (

@@ -73,7 +73,7 @@ Figma：Ziwen Portfolio Site → 🎨 Foundations。代码：`src/app/globals.cs
 | Ink | `#121212` | `color/text/primary` | `--foreground` | 所有文字和图标 |
 | Rose | `#D1245E` | `color/accent/rose` | `--accent` | 强调色 |
 | On rose | `#FAFAFA` | `color/text/on-accent` | `--on-accent` | 放在玫瑰红上的文字 |
-| Hairline | `#E6E6E6` | `color/border/default` | `--hairline` | 分隔线，以及图片和预览的 1px 细边 |
+| Hairline | `#E6E6E6` | `color/border/default` | `--hairline` | 分隔线，以及图片和浅色预览的 1px 细边 |
 | Quote | `#6B6B6B` | `color/text/quote` | `--quote` | 只用于引用 |
 
 ### 使用规则 [已定]
@@ -182,7 +182,7 @@ Figma：文字样式 `Desktop/*` 和 `Mobile/*`。代码：Tailwind 的默认字
 - 页面左右留白：桌面 40，平板 24，手机 16。
 - **[已定 2026-11-25]** 桌面 12 栏网格，栏间距 24，左右留白 40（1440 宽时每栏约 91px）；手机 4 栏，栏间距 16。所有元素的起点和宽度都对齐栏。
 - 首页：介绍占第 1 到 8 栏，离顶部 128（试过 40 太贴顶、96 和边距差得不够明显）；底部离底边 40：左下角是竖排、左对齐的联系方式（Email，空一行，Instagram、LinkedIn），Body 16，无下划线；右下角是 Index 描边胶囊按钮，右对齐第 12 栏；按钮里的文字和 LinkedIn 同一条基线（横向对齐看文字基线，不看外框），所以胶囊下沿比底部留白多出 3px。在 Index 页面，同一个按钮写 Notes。介绍字号 24，行距 1.5（36px）。
-- 首页 Index 模式（桌面）[草稿 2026-11-25]：离顶部 128 一行 “Ziwen Li, multidisciplinary designer between Milan and Singapore.”（Body 16，和列表同样大小；Index 是朴素模式，所有字一样大），下面 32 是首页介绍里那几个高亮关键词组成的列表，大小和项目列表一样（每行 50 高、Body 16），但没有表头，也没有项目数：只有编号和关键词，上下都是 Hairline。顺序：Products and research、Brand identities、Campaigns、Productions。手机版同样排法：离顶部 96，关键词从第 2 栏开始，底部和手机首页一样。点击进入领域页。桌面 hover 某一行时弹出和 Notes 关键词一样的画面预览（360 × 240，跟着指针，优先在指针右下方；靠近右边缘时向左滑到刚好放得下（在指针下方，不挡住指针），只有下方放不下时才翻到指针上方，始终留在窗口内；图片不压灰，只在底部加一层淡阴影衬说明文字；所有预览都加 1px Hairline 细边，和内页图片一样；浅色图（如 Check-in，底色提亮到页面色 #FAFAFA）不加阴影，说明文字用 Ink [已定 2026-11-29]）；手机不能 hover，就不显示预览，保持极简（试过每行一张常驻小缩略图，不要）[已定 2026-11-25]。底部和首页一样，按钮写 Notes。
+- 首页 Index 模式（桌面）[草稿 2026-11-25]：离顶部 128 一行 “Ziwen Li, multidisciplinary designer between Milan and Singapore.”（Body 16，和列表同样大小；Index 是朴素模式，所有字一样大），下面 32 是首页介绍里那几个高亮关键词组成的列表，大小和项目列表一样（每行 50 高、Body 16），但没有表头，也没有项目数：只有编号和关键词，上下都是 Hairline。顺序：Products and research、Brand identities、Campaigns、Productions。手机版同样排法：离顶部 96，关键词从第 2 栏开始，底部和手机首页一样。点击进入领域页。桌面 hover 某一行时弹出和 Notes 关键词一样的画面预览（360 × 240，跟着指针，优先在指针右下方；靠近右边缘时向左滑到刚好放得下（在指针下方，不挡住指针），只有下方放不下时才翻到指针上方，始终留在窗口内；图片不压灰，只在底部加一层淡阴影衬说明文字；浅色图（如 Check-in，底色提亮到页面色 #FAFAFA）不加阴影，说明文字用 Ink，加 1px Hairline 细边，否则和页面分不开 [已定 2026-11-29]；深色图不加细边（在深色上看起来像一圈白边）；纯色深底的图（paper 的 Enigma）也不加阴影，说明文字直接压在图上 [已定 2026-11-30]）；手机不能 hover，就不显示预览，保持极简（试过每行一张常驻小缩略图，不要）[已定 2026-11-25]。底部和首页一样，按钮写 Notes。
 - 领域页 Notes 模式 [已定 2026-11-25]：和首页介绍一样是一整段（同一个组件），项目名是高亮关键词，点进项目页；角色和细节放在项目页。每段最多一处 Garamond 斜体强调。
 - 领域页 Index 模式 [已定 2026-11-26]：离顶部 128 一行领域名（Body 16），下面 32 是项目列表，顺序和段落里出现的顺序一样（列表直接从段落里的项目关键词生成）。桌面五列：编号、项目（第 2–4 栏）、做了什么（第 5–7 栏）、和谁 / 在哪里（第 8–10 栏）、年份（第 11–12 栏右对齐），无表头，每行 50 高、Body 16，Hairline 分隔。手机：编号列 32，第一行项目名 + 年份靠右；下面 “做了什么” 和 “在哪里” 各占一行，Small 13、同样的墨色（不用灰字、不用 · 分隔），可以伸到年份下方。hover 和首页 Index 一样弹出项目图片。“做了什么” 最多两三段，用 “ / ” 分隔，有 AI 的项目把 AI 放最前。
 - 一个项目可以出现在几个领域页 [已定 2026-11-26]：出现在哪一页，那一页的段落里就要写到它（Index 从段落生成），每页写它不同的一面（例如 Simply Vee：Brand 写品牌重塑，Campaigns 写 lookbook 艺术指导，Productions 写拍摄制作）。

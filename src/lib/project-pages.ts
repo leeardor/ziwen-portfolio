@@ -31,6 +31,7 @@ export type ProjectPage = {
   title?: string; // the page heading, when it differs from the keyword (the paper's own title)
   context: string;
   skills?: string[]; // left out for the paper: the author list says who did it
+  authors?: string[]; // the paper's author list, in its order, in place of Skills
 
   links: { label: string; href: string }[];
   // The right column from top to bottom. The first text blocks sit above a hairline;
@@ -80,9 +81,11 @@ export const projectPages: Record<string, ProjectPage> = {
     // (Hiroyuki Ito is Ziwen's tutor). Written in the shape of Ziwen's CDE5312 paper reviews.
     title: "Fast positive motion aftereffect arising in the afterimage of rotating \u2018Enigma\u2019",
     context: "Kyushu University / Journal of Illusion",
+    // Initials, as the paper's own references abbreviate names; Ziwen chose this (2026-11-30).
+    authors: ["H. Ito", "Z. Li", "W. Tong", "S. A. M. de Jesus"],
     links: [{ label: "Paper", href: "https://doi.org/10.47691/joi.v6.13666" }],
     intro: [
-      "A Phenomenal Report in the Journal of Illusion (2026), written with my tutor at Kyushu University, Professor Hiroyuki Ito, and with Waipieng Tong and Sheryl Anne Manaligod de Jesus.",
+      "A Phenomenal Report in the Journal of Illusion (2026), written with my tutor at Kyushu University, Professor Hiroyuki Ito.",
     ],
     story: [
       { section: "Motivation" },
@@ -90,7 +93,7 @@ export const projectPages: Record<string, ProjectPage> = {
       { section: "Contribution" },
       { text: "We removed the pattern after it rotated. The sunburst leaves no afterimage, but the purple-magenta rings leave a yellow-green one, and that afterimage alone appears to rotate, in the same direction and faster, although the ring areas never moved." },
       { text: "Try it below. Look at the red cross and press play. The pattern holds still for 2 seconds, rotates for 6, then disappears. Keep looking at the cross." },
-      { demo: "enigma", credit: "A recreation from the paper\u2019s parameters. Colours depend on your screen; the original movies are on the paper\u2019s page." },
+      { demo: "enigma", credit: "A recreation from the paper\u2019s parameters." },
       { section: "Approach" },
       { text: "Eleven observers watched the pattern rotate for 6 seconds, then pressed a button for the direction the afterimage turned and estimated its speed. A control replaced the sunburst with random dots." },
       { src: "/projects/enigma-paper/fig2-conditions.jpg", alt: "Fig. 2: the Enigma and random-dot stimuli, and the trial sequence: 2 s still, 6 s rotation, 8 s test period", w: 1979, h: 1297, credit: "Fig. 2, Ito et al., Journal of Illusion 2026, CC BY-NC-ND 4.0" },
