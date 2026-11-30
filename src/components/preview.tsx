@@ -11,11 +11,13 @@ export type Keyword = {
   chip?: string; // a different image for the keyword fill only, when the preview image reads badly that small (Check-in: its logo mark, close up)
   wash?: number; // ink wash over the image in the chip, 0 to 1; light images need more (default 0.35)
   caption?: string; // text in the hover preview; defaults to the label
+  light?: boolean; // a light image on page-coloured paper (Check-in): no shadow, caption in ink
 };
 
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// One hover preview box shared by every keyword on a page (desktop only).
+// One hover preview box shared by every keyword on a page (desktop only), framed by the same
+// 1px hairline as the images on project pages so a light picture keeps its edge over the text.
 // Pointer position goes straight to the DOM via a ref: no React render per frame.
 // After Emil Kowalski's tooltip rule: the first preview fades in (150ms); moving straight on to
 // the next keyword or row swaps the picture at once, with no fade out and in.
@@ -26,9 +28,12 @@ export function usePreview() {
   const show = (k: Keyword) => {
     const el = ref.current;
     if (!el || !window.matchMedia("(hover: hover)").matches) return;
-    // No grey wash on the preview: only a soft shadow at the bottom behind the caption.
+    // No grey wash on the preview. Photos get a soft shadow at the bottom behind the off-white
+    // caption; a light image gets none (over it the shadow read as a grey band) and an ink caption.
     const img = k.image ? `url(${k.image}) center / cover, ` : "";
-    el.style.background = `linear-gradient(to top, rgb(18 18 18 / 0.45), transparent 35%), ${img}${k.preview}`;
+    const shadow = k.light ? "" : "linear-gradient(to top, rgb(18 18 18 / 0.45), transparent 35%), ";
+    el.style.background = `${shadow}${img}${k.preview}`;
+    el.style.color = k.light ? "var(--foreground)" : "";
     el.textContent = k.caption ?? capitalise(k.label);
     el.style.transition = performance.now() - hidAt.current < 250 ? "none" : "";
     el.style.opacity = "1";
@@ -71,7 +76,7 @@ export function usePreview() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-40 flex h-[240px] w-[360px] items-end p-2 text-caption text-on-accent opacity-0 transition-opacity duration-150"
+      className="pointer-events-none fixed left-0 top-0 z-40 flex h-[240px] w-[360px] items-end border border-hairline p-2 text-caption text-on-accent opacity-0 transition-opacity duration-150"
     />
   );
 

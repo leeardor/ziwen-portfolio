@@ -12,7 +12,11 @@ import type { Zoom } from "@/components/ZoomImage";
 // note: handwritten lines in the margin, an arrow, and optionally a loop on the image.
 // zoom: the image glides in on this detail once in view (see ZoomImage); for full screens
 // whose interface text is too small to read at column width.
-export type Figure = { src: string; alt: string; note?: Note; zoom?: Zoom };
+// credit: a caption under the image for work that is not ours alone (paper figures).
+// w, h: the image's own size, when it is not the usual 3024 × 1964 screen.
+export type Figure = { src: string; alt: string; note?: Note; zoom?: Zoom; credit?: string; w?: number; h?: number };
+// demo: a live piece instead of an image (the paper's Enigma trial, see EnigmaDemo).
+export type Demo = { demo: "enigma"; credit?: string };
 export type Video = { video: string; poster?: string; alt: string; note?: Note };
 // note: handwritten lines in the margin about the _underlined_ phrase.
 // mark: how the phrase is marked (default underline; see components/Mark for the meanings).
@@ -21,11 +25,13 @@ export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch
 // section: a small label that opens a group of blocks (Research, Concept, ...), set like the
 // fact labels: Small 13, ink, regular.
 export type Section = { section: string };
-export type Block = TextBlock | Figure | Video | Section;
+export type Block = TextBlock | Figure | Video | Section | Demo;
 
 export type ProjectPage = {
+  title?: string; // the page heading, when it differs from the keyword (the paper's own title)
   context: string;
-  skills: string[];
+  skills?: string[]; // left out for the paper: the author list says who did it
+
   links: { label: string; href: string }[];
   // The right column from top to bottom. The first text blocks sit above a hairline;
   // after that, text and images alternate so no two images touch.
@@ -67,6 +73,32 @@ export const projectPages: Record<string, ProjectPage> = {
         alt: "Check-in demo video: one student takes a desk lamp from a rough sketch to a plan for building it",
         note: { lines: ["all of it was made with chatgpt,", "my first time trying that.", "there's a lot I'd redo now,", "but for a first go I'm happy with it"], to: { x: 96, y: 20 } },
       },
+    ],
+  },
+  "enigma-paper": {
+    // Facts only from the paper itself (Journal of Illusion 2026, 6: 13666) and Ziwen's words
+    // (Hiroyuki Ito is Ziwen's tutor). Written in the shape of Ziwen's CDE5312 paper reviews.
+    title: "Fast positive motion aftereffect arising in the afterimage of rotating \u2018Enigma\u2019",
+    context: "Kyushu University / Journal of Illusion",
+    links: [{ label: "Paper", href: "https://doi.org/10.47691/joi.v6.13666" }],
+    intro: [
+      "A Phenomenal Report in the Journal of Illusion (2026), written with my tutor at Kyushu University, Professor Hiroyuki Ito, and with Waipieng Tong and Sheryl Anne Manaligod de Jesus.",
+    ],
+    story: [
+      { section: "Motivation" },
+      { text: "*Enigma* (Leviant, 1996) is an Op art painting: rings on a radial sunburst, in which an illusory flow appears. Earlier work showed that after the pattern rotates, the flow in the still pattern tends to follow the rotation. But the still pattern makes a flow of its own, so the effect could only be measured as a bias." },
+      { section: "Contribution" },
+      { text: "We removed the pattern after it rotated. The sunburst leaves no afterimage, but the purple-magenta rings leave a yellow-green one, and that afterimage alone appears to rotate, in the same direction and faster, although the ring areas never moved." },
+      { text: "Try it below. Look at the red cross and press play. The pattern holds still for 2 seconds, rotates for 6, then disappears. Keep looking at the cross." },
+      { demo: "enigma", credit: "A recreation from the paper\u2019s parameters. Colours depend on your screen; the original movies are on the paper\u2019s page." },
+      { section: "Approach" },
+      { text: "Eleven observers watched the pattern rotate for 6 seconds, then pressed a button for the direction the afterimage turned and estimated its speed. A control replaced the sunburst with random dots." },
+      { src: "/projects/enigma-paper/fig2-conditions.jpg", alt: "Fig. 2: the Enigma and random-dot stimuli, and the trial sequence: 2 s still, 6 s rotation, 8 s test period", w: 1979, h: 1297, credit: "Fig. 2, Ito et al., Journal of Illusion 2026, CC BY-NC-ND 4.0" },
+      { section: "Findings" },
+      { text: "With the rotation\u2019s speed set at 10, the afterimage averaged 13.1, significantly faster. With random dots it was 2.9. Movies varying the rays, contrast, adaptation time and speed suggest the effect appears only within a certain range of spatial frequencies." },
+      { src: "/projects/enigma-paper/fig3-results.jpg", alt: "Fig. 3: button-press responses over time, and the estimated speed of the afterimage for Enigma and random dots", w: 2037, h: 1367, credit: "Fig. 3, Ito et al., Journal of Illusion 2026, CC BY-NC-ND 4.0" },
+      { section: "Open questions" },
+      { text: "Relative motion adaptation is a likely but incomplete explanation. Whether the flow in the still pattern and the flow in the afterimage are the same illusion is left to future study." },
     ],
   },
 };

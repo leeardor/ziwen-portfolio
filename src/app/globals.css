@@ -186,7 +186,10 @@ html[data-splash] body { overflow: hidden; }
 /* Cursor: a small rose dot everywhere, on links too (mouse and trackpad only). */
 @media (hover: hover) and (pointer: fine) {
   html, html * {
-    cursor: url("/cursor.svg") 8 8, auto !important;
+    /* PNG at 1x and 2x: Safari kept dropping the SVG cursor for the system arrow while scrolling. */
+    cursor: url("/cursor.png") 8 8, auto !important;
+    cursor: -webkit-image-set(url("/cursor.png") 1x, url("/cursor@2x.png") 2x) 8 8, auto !important;
+    cursor: image-set(url("/cursor.png") 1x, url("/cursor@2x.png") 2x) 8 8, auto !important;
   }
 }
 

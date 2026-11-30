@@ -6,10 +6,12 @@ import Footer from "@/components/Footer";
 import Copy from "@/components/Copy";
 import MarginNote from "@/components/MarginNote";
 import TextNote from "@/components/TextNote";
+import EnigmaDemo from "@/components/EnigmaDemo";
 import VideoPlayer from "@/components/VideoPlayer";
 import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplines, projects } from "@/lib/content";
 import {
+  type Demo,
   type Figure,
   type TextBlock,
   type Video,
@@ -25,12 +27,17 @@ export function generateStaticParams() {
 
 // One image or video, the full width of the article column (about 668px at a 1440 window),
 // framed by a 1px hairline with 12px corners; Ziwen's handwritten note sits in the right
-// margin (from 1280px) or under it. Videos wait for a click and play with sound.
-function Shot({ f, priority }: { f: Figure | Video; priority?: boolean }) {
+// margin (from 1280px) or under it. Videos wait for a click and play with sound. A credit
+// (figures from the paper) sits under the frame in Caption 12, ink like the rest.
+function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean }) {
+  const note = "note" in f ? f.note : undefined;
+  const credit = "credit" in f ? f.credit : undefined;
   return (
-    <MarginNote note={f.note}>
+    <MarginNote note={note}>
       <div className="overflow-hidden rounded-xl border border-hairline">
-        {"video" in f ? (
+        {"demo" in f ? (
+          <EnigmaDemo />
+        ) : "video" in f ? (
           <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
         ) : f.zoom ? (
           <ZoomImage src={f.src} alt={f.alt} to={f.zoom} />
@@ -38,8 +45,8 @@ function Shot({ f, priority }: { f: Figure | Video; priority?: boolean }) {
           <Image
             src={f.src}
             alt={f.alt}
-            width={1512}
-            height={982}
+            width={f.w ?? 1512}
+            height={f.h ?? 982}
             priority={priority}
             // All load up front (a handful per page), so Safari does not stop to fetch and
             // decode an image mid-scroll, which made scrolling stutter.
@@ -51,6 +58,7 @@ function Shot({ f, priority }: { f: Figure | Video; priority?: boolean }) {
           />
         )}
       </div>
+      {credit && <p className="mt-2 text-caption">{credit}</p>}
     </MarginNote>
   );
 }
@@ -77,7 +85,7 @@ export default async function ProjectPage({
   const page = projectPages[project];
   const title = (
     <p>
-      {capitalise(p.title)}
+      {page?.title ?? capitalise(p.title)}
       {p.year && <span className="tabular"> / {p.year}</span>}
     </p>
   );
@@ -91,16 +99,20 @@ export default async function ProjectPage({
           facts={[
             { label: "Discipline", value: capitalise(d.label) },
             { label: "Context", value: page.context },
-            {
-              label: "Skills",
-              value: (
-                <ul>
-                  {page.skills.map((k) => (
-                    <li key={k}>{k}</li>
-                  ))}
-                </ul>
-              ),
-            },
+            ...(page.skills
+              ? [
+                  {
+                    label: "Skills",
+                    value: (
+                      <ul>
+                        {page.skills.map((k) => (
+                          <li key={k}>{k}</li>
+                        ))}
+                      </ul>
+                    ),
+                  },
+                ]
+              : []),
             {
               label: "Links",
               value: (
