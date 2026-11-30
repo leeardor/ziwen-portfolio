@@ -110,7 +110,7 @@ Figma：Ziwen Portfolio Site → 🎨 Foundations。代码：`src/app/globals.cs
 |---|---|---|---|
 | 主字体 | Schibsted Grotesk | `font/sans` | `--font-sans` |
 | 点缀 | EB Garamond | `font/serif` | `--font-serif` |
-| 手写（占位） | Nanum Pen Script（Figma 里叫 Nanum Pen） | `font/hand` | `--font-hand` |
+| 手写（占位） | Homemade Apple（Ziwen 选的，像页边随手写的连笔） | `font/hand` | `--font-hand` |
 
 ### 使用规则 [已定]
 

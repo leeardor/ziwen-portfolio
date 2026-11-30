@@ -7,6 +7,14 @@ import Copy from "@/components/Copy";
 import MarginNote from "@/components/MarginNote";
 import TextNote from "@/components/TextNote";
 import EnigmaDemo from "@/components/EnigmaDemo";
+import AskSprout from "@/components/farmily/AskSprout";
+import Homes from "@/components/farmily/Homes";
+import Identity from "@/components/farmily/Identity";
+import SproutCharacter from "@/components/farmily/SproutCharacter";
+import Dashboards from "@/components/farmily/Dashboards";
+import Swipe from "@/components/farmily/Swipe";
+import BrandLooks from "@/components/farmily/BrandLooks";
+import Growth from "@/components/farmily/Growth";
 import VideoPlayer from "@/components/VideoPlayer";
 import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplines, projects } from "@/lib/content";
@@ -36,7 +44,7 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
     <MarginNote note={note}>
       <div className="overflow-hidden rounded-xl border border-hairline">
         {"demo" in f ? (
-          <EnigmaDemo />
+          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth /> }[f.demo]
         ) : "video" in f ? (
           <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
         ) : f.zoom ? (
