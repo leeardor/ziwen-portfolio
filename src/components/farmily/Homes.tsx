@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DemoStage, Sprout, useLookAround } from "./shared";
 import { Icon, type IconName } from "./icons";
 import "./farmily.css";
@@ -702,14 +702,46 @@ type Side = { name: string; aria: string; body: ReactNode; live?: string };
 
 // The real prototype in the phone. The rebuilt home shows first, so the phone is never blank,
 // and the live app fades in over it once it has loaded and drawn.
+// The prototype reports what colour is at its top and whether it has scrolled (embedReport.ts in
+// the team repo). The status bar takes that colour, with white text on a dark or bright one, as
+// iOS does, and the blur under the status bar shows only while something has scrolled under it.
+const darkEnough = (rgb: string) => {
+  const [r, g, b] = (rgb.match(/[\d.]+/g) ?? []).map(Number);
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.7;
+};
+
 function LiveScreen({ src, title, children }: { src: string; title: string; children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      const d = e.data as { type?: string; color?: string; scrolled?: boolean } | null;
+      if (e.source !== frame.current?.contentWindow || d?.type !== "farmily:top") return;
+      const screen = box.current?.closest<HTMLElement>(".fm-screen");
+      if (!screen || !box.current) return;
+      if (typeof d.color === "string" && /^rgba?\([\d.,\s]+\)$/.test(d.color)) {
+        screen.style.setProperty("--fm-bar", d.color);
+        screen.classList.add("fm-bar");
+        screen.classList.toggle("fm-bar-light", darkEnough(d.color));
+      }
+      box.current.classList.toggle("fm-scrolled", d.scrolled === true);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
   return (
-    <div className="fm-live">
+    <div className="fm-live" ref={box}>
       <div className="fm-live-under" aria-hidden={ready}>
         {children}
       </div>
-      <iframe src={src} title={title} className={ready ? "fm-live-on" : undefined} onLoad={() => window.setTimeout(() => setReady(true), 700)} />
+      <iframe ref={frame} src={src} title={title} className={ready ? "fm-live-on" : undefined} onLoad={() => window.setTimeout(() => setReady(true), 700)} />
+      <span className="fm-live-edge" aria-hidden>
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
     </div>
   );
 }

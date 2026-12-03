@@ -213,7 +213,7 @@
 .fm-solo { --fm-w: 260px; --fm-ht: 549px; --fm-z: 0.6119; }
 .fm-homes { width: 100%; container-type: inline-size; --fm-w: 260px; --fm-ht: 549px; --fm-z: 0.6119; }
 /* Customer / Farmer: one segmented control, the thumb sliding to the chosen side (200ms). */
-.fm-sides { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 220px; margin: 0 auto 20px; padding: 3px; border-radius: 10px; background: #e8e8e3; }
+.fm-sides { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: var(--fm-w); margin: 0 auto 20px; padding: 3px; border-radius: 10px; background: #e8e8e3; }
 .fm-sides::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 7px; background: var(--fm-card); box-shadow: 0 1px 2px rgb(26 26 24 / 0.12); transition: transform 200ms var(--fm-ease); }
 .fm-homes[data-side="sell"] .fm-sides::before { transform: translateX(100%); }
 .fm-sides button { position: relative; padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
@@ -520,6 +520,22 @@
 .fm-live iframe { position: absolute; top: 0; left: 0; width: 402px; height: calc(100% / var(--fm-z)); border: 0; transform: scale(var(--fm-z)); transform-origin: 0 0; background: var(--fm-screen); opacity: 0; transition: opacity 200ms var(--fm-ease); }
 .fm-live iframe.fm-live-on { opacity: 1; }
 .fm-live-under { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* The status bar takes the colour at the top of the live app (reported by the app), with white
+   text on a dark or bright colour, as iOS does. */
+.fm-bar > .fm-status { background: var(--fm-bar); }
+.fm-bar-light > .fm-status { color: #fcfcfa; }
+/* While the app has scrolled, what slides under the status bar blurs away, more the closer it
+   gets to the top, as iOS does at a scroll edge: layered backdrop blurs, each masked to a band,
+   and only the last few pixels meet the bar's colour. At rest the edge is gone, so it never
+   covers the app's own header. */
+.fm-live-edge { position: absolute; top: 0; left: 0; right: 0; z-index: 1; height: calc(24px * var(--fm-z)); pointer-events: none; opacity: 0; transition: opacity 200ms var(--fm-ease); }
+.fm-scrolled > .fm-live-edge { opacity: 1; }
+.fm-live-edge > i { position: absolute; inset: 0; }
+.fm-live-edge::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 25%; background: linear-gradient(var(--fm-bar, var(--fm-screen)), transparent); }
+.fm-live-edge > i:nth-child(1) { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask: linear-gradient(to top, transparent 0%, #000 25%, #000 50%, transparent 75%); }
+.fm-live-edge > i:nth-child(2) { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); mask: linear-gradient(to top, transparent 25%, #000 50%, #000 75%, transparent 100%); }
+.fm-live-edge > i:nth-child(3) { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); mask: linear-gradient(to top, transparent 50%, #000 75%, #000 100%); }
+.fm-live-edge > i:nth-child(4) { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); mask: linear-gradient(to top, transparent 75%, #000 100%); }
 
 /* Adding a product (AddProduct.tsx): the prototype's Add product v2 screens, at its own sizes
    (add-product-v2.css), played as a short film. Screens cross-fade in 200ms. */
