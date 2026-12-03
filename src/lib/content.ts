@@ -17,7 +17,7 @@ export const disciplines: Record<string, Discipline> = {
   "products-and-research": {
     slug: "products-and-research",
     label: "products and research",
-    preview: "#3B2A35", image: "/keywords/products-and-research.jpg",
+    preview: "#074226", image: "/keywords/products-and-research.jpg",
   },
 };
 
@@ -34,7 +34,7 @@ export type Project = {
 };
 
 export const projects: Record<string, Project> = {
-  farmily: { slug: "farmily", title: "Farmily", discipline: "products-and-research", preview: "#2F3A2C", image: "/projects/farmily.jpg", wash: 0.6, type: "AI / Strategy / Brand & UX/UI Design", context: "NUS", year: "2026" },
+  farmily: { slug: "farmily", title: "Farmily", discipline: "products-and-research", preview: "#074226", image: "/projects/farmily.jpg", chip: "/projects/farmily-chip.jpg", type: "AI / Strategy / Brand & UX/UI Design", context: "NUS", year: "2026" },
   "check-in": { slug: "check-in", title: "Check-in", discipline: "products-and-research", preview: "#FAFAFA", image: "/projects/check-in-preview-paper.png", light: true, chip: "/projects/check-in-chip.jpg", wash: 0.55, type: "AI / Strategy / UX/UI Design", context: "NUS", year: "2026" },
   "within-reach": { slug: "within-reach", title: "Within Reach", discipline: "products-and-research", preview: "#263A4A", image: "/projects/within-reach.jpg", type: "Strategy / Product Concept / UX/UI Design", context: "NUS", year: "Ongoing" },
   oceanfeel: { slug: "oceanfeel", title: "OceanFeel", discipline: "products-and-research", preview: "#1F2F3D", image: "/projects/oceanfeel.jpg", type: "Experience Design", context: "NUS / OceanX", year: "Ongoing" },

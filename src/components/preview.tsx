@@ -28,12 +28,10 @@ export function usePreview() {
   const show = (k: Keyword) => {
     const el = ref.current;
     if (!el || !window.matchMedia("(hover: hover)").matches) return;
-    // No grey wash on the preview. Photos get a soft shadow at the bottom behind the off-white
-    // caption; a light image gets none (over it the shadow read as a grey band), an ink caption
-    // and a hairline so it keeps its edge over the text; a flat dark image needs neither.
+    // The image as it is, with no wash or shadow over it (Ziwen, 2026-12-03). A light image gets
+    // an ink caption and a hairline so it keeps its edge over the text.
     const img = k.image ? `url(${k.image}) center / cover, ` : "";
-    const shadow = k.light || k.plain ? "" : "linear-gradient(to top, rgb(18 18 18 / 0.45), transparent 35%), ";
-    el.style.background = `${shadow}${img}${k.preview}`;
+    el.style.background = `${img}${k.preview}`;
     el.style.color = k.light ? "var(--foreground)" : "";
     el.style.border = k.light ? "1px solid var(--hairline)" : "none";
     el.textContent = k.caption ?? capitalise(k.label);
