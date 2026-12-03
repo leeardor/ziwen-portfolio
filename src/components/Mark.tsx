@@ -10,16 +10,6 @@
 // .note-arrow dash animation (pathLength 1) over `ms`.
 export type MarkKind = "underline" | "wavy" | "circle" | "strike" | "asterisk" | "bracket";
 
-export const markMeaning: Record<MarkKind | "arrow", string> = {
-  underline: "a finding",
-  wavy: "a doubt",
-  circle: "the key word",
-  strike: "tried and dropped",
-  asterisk: "a favourite part",
-  bracket: "a passage, in one line",
-  arrow: "why it looks like this",
-};
-
 function paths(kind: MarkKind, w: number, h: number): string[] {
   switch (kind) {
     case "underline":

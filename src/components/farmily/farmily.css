@@ -33,7 +33,6 @@
 .fm-colour { transition: color 200ms var(--fm-ease), stroke 200ms var(--fm-ease); }
 
 .fm-phone { width: 100%; max-width: 360px; }
-.fm-wide { width: 100%; max-width: 560px; }
 
 .fm-head {
   font-family: var(--fm-head), system-ui, sans-serif;
@@ -42,7 +41,6 @@
   line-height: 26px;
   letter-spacing: -0.01em;
 }
-.fm-sub { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--fm-muted); }
 .fm-small { font-size: 12px; line-height: 16px; color: var(--fm-muted); }
 .fm-num { font-family: var(--fm-head), system-ui, sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
 
@@ -524,8 +522,6 @@
 /* Adding a product (AddProduct.tsx): the prototype's Add product v2 screens, at its own sizes
    (add-product-v2.css), played as a short film. Screens cross-fade in 200ms. */
 .fm-status { transition: background-color 200ms var(--fm-ease), color 200ms var(--fm-ease); }
-.fm-status-dark { background: var(--fm-dark); color: #fcfcfa; }
-.fm-screen:has(.fm-status-dark) .fm-home-bar { background: #fcfcfa; }
 .fm-ap { zoom: var(--fm-z); width: 402px; flex: 1; min-height: 0; position: relative; overflow: hidden; color: var(--fm-ink); }
 .fm-ap-screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--fm-screen); opacity: 0; visibility: hidden; transition: opacity 200ms var(--fm-ease), visibility 0s 200ms; }
 .fm-ap-screen.on { opacity: 1; visibility: visible; transition: opacity 200ms var(--fm-ease), visibility 0s; }
@@ -622,7 +618,6 @@
 .fm-bl-pick small { font-size: 12px; line-height: 16px; color: #55554f; }
 .fm-bl-pick em { font-size: 12px; line-height: 16px; color: var(--fm-muted); }
 .fm-bl-typeSample { font-size: 26px; line-height: 1.2; color: var(--fm-ink); }
-.fm-bl-markSample { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; }
 .fm-bl-patSample { position: relative; display: block; width: 44px; height: 44px; flex: none; border-radius: 6px; overflow: hidden; }
 .fm-bl-patSample img { position: absolute; width: 18px; height: 18px; transform: rotate(20deg); }
 .fm-bl-patSample img.fm-bl-leafB { width: 19px; height: 19px; transform: rotate(-30deg); }
