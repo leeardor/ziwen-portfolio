@@ -42,7 +42,7 @@ export default function Identity() {
             ))}
           </div>
           <p className="fm-id-note">
-            White #FFFFFF
+            White #FAFAFA
             <br />
             Near-black #1A1A18
           </p>

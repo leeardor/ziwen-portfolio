@@ -19,7 +19,7 @@ export type Figure = { src: string; alt: string; note?: Note; zoom?: Zoom; credi
 // Farmily's demos rebuild one real piece of the prototype each, in the manner of the demos on
 // emilkowal.ski: the two homes, the visual identity, Sprout, brand looks, Ask Sprout, and the
 // sales projection (see components/farmily).
-export type Demo = { demo: "enigma" | "farmily-homes" | "farmily-identity" | "farmily-character" | "farmily-dashboards" | "farmily-swipe" | "farmily-brand" | "farmily-sprout" | "farmily-growth"; credit?: string };
+export type Demo = { demo: "enigma" | "farmily-homes" | "farmily-identity" | "farmily-character" | "farmily-dashboards" | "farmily-swipe" | "farmily-brand" | "farmily-sprout" | "farmily-growth" | "farmily-add"; credit?: string };
 export type Video = { video: string; poster?: string; alt: string; note?: Note };
 // note: handwritten lines in the margin about the _underlined_ phrase.
 // mark: how the phrase is marked (default underline; see components/Mark for the meanings).
@@ -54,39 +54,43 @@ export const projectPages: Record<string, ProjectPage> = {
     skills: ["Research", "Brand identity", "UX/UI Design", "Prototype and testing"],
     links: [{ label: "Prototype", href: "https://farmily-sg.vercel.app" }],
     intro: [
-      "Created with a team of four for CDE5311 at NUS, Farmily is an app where small farms turn their story into *packaging* with AI, and sell to shoppers nearby.",
+      "Farmily helps local farmers turn their story into *packaging* and verified product info with AI, and gives them a marketplace where shoppers can discover and choose with confidence. I designed it with a team of four for CDE5311 at NUS.",
     ],
     story: [
-      { demo: "farmily-homes", credit: "The team\u2019s live prototype, open on both homes. Scroll and tap as you would on a phone." },
+      { demo: "farmily-homes", credit: "The shopper and farmer homes, in the live prototype." },
       { section: "Research" },
       { text: "Singapore has over 200 local farms. Their food is fresher and travels less, yet without eye-catching packaging or a marketing budget, shoppers walk right past it." },
-      { text: "We visited farms and ran interviews, and I ran the survey: six interviews and 35 responses in all. Farms sell through direct contact. \u201cYou can call or you can come here and ask us,\u201d one farm worker told us. Shoppers come across farm products by chance, and an unfamiliar label leaves them unsure about ingredients, allergens and origin." },
+      { text: "We visited farms and interviewed the people working there and the visitors who came, and ran a survey with shoppers. Farms sell through direct contact: \u201cYou can call or you can come here and ask us,\u201d one farm worker told us. Shoppers, in turn, come across farm products by chance, and an unfamiliar label leaves them unsure about ingredients, allergens and origin." },
       { section: "Concept" },
-      { text: "Coming from design, I saw packaging as the link between the two sides. It lets a farmer show who they are, and makes product information easier for shoppers to read. Sprout, Farmily\u2019s AI, helps with the parts farmers find unfamiliar: the brand, the packaging, the words." },
+      { text: "Coming from design, I saw packaging as the link between the two sides. It lets a farmer show who they are, and makes product information easier for shoppers to read. Farmily\u2019s AI helps with the parts farmers find unfamiliar: the brand, the packaging, the words. Beyond packaging, the two sides meet through what they share: what shoppers like and what farms grow." },
       { section: "Design" },
-      { text: "I drew the first farmer-side wireframes in Figma and set the brand guidelines, and Jordan built the flow in code. Sprout reads the farm\u2019s story and what it grows, then offers *three looks*. The farmer picks one and changes anything." },
-      { demo: "farmily-brand", credit: "Pick a look. The farm name stays; its colours, type and pattern change." },
-      { text: "Two pairs built the two sides, and they looked very different. Once the main functions worked, I brought them together under one set of components, type and colour rules." },
-      { demo: "farmily-identity", credit: "Farmily\u2019s colours, type and visual language, set again from the brand guidelines." },
-      // Ziwen's reflection, 2.4 and 3.
-      { text: "For this refinement I connected Claude to Figma and Git. Claude kept a components page and separate colour and type guidelines: existing components were reused, and new ones were recorded. We talked through options first, then I reviewed each preview and gave detailed feedback. A change in one place sometimes broke another screen, so I checked the results step by step. The round took less than a week, and it showed me the value of *shared rules* before generating anything." },
+      { text: "Designing the app meant three things: the packaging process, the ways the AI connects farmers and shoppers, and the interface both sides use." },
+      { text: "The process has two steps. First the AI reads the farm\u2019s story and what it grows, then suggests *brand styles* that fit it. The farmer picks one and refines it by talking to Sprout, Farmily\u2019s AI. I drew the first wireframes for this flow, then developed it in code with the team." },
+      { demo: "farmily-brand", credit: "Making a brand for one farm." },
+      { text: "With the brand in place, adding a product starts from one photo. The AI fills in the details, including the ingredients and allergens for the farmer to check, then designs packaging in each of the farm\u2019s brand styles." },
+      { demo: "farmily-add", credit: "Adding a product, from one photo to its packaging." },
+      { text: "Farmily also links the two sides through what they have in common. Shoppers swipe through farms picked for their interests, so each farm reaches the people who like what it grows. Shoppers can also ask Sprout for meal ideas and get products from the farms to cook with." },
+      { demo: "farmily-swipe", credit: "Farm match, where shoppers swipe through farms." },
+      { text: "On the farmer side, Sprout reads what customers order and suggests ways to sell more, such as selling two products as a set, each with the evidence behind it. Choosing one shows how the next four weeks might change against the current trend. The projection leaves out costs, so the decision stays with the farmer." },
+      { demo: "farmily-growth", credit: "Sprout\u2019s ideas for selling more, and the next four weeks with them." },
+      { text: "For the interface, I set Farmily\u2019s brand guidelines. The shopper and farmer sides were built in two pairs, and they looked very different. Once the main functions worked, I brought them together under one set of components, type and colour rules." },
       // The two tones are Ziwen's account of the design; the details are the Figma file's.
-      { text: "The two sides share one set of rules, but not one mood. Shoppers come across farm products by chance, so their side is made for discovery and plays a little: farms are swiped like a match, and Sprout\u2019s notes sit at an angle like stickers, swapping as each card arrives. Farmers are running a business, so theirs stays *rational*: numbers first, plain cards, and every idea from Sprout comes with its evidence." },
-      { demo: "farmily-swipe", credit: "Drag the card, or tap Pass or Like. \u201cWhy this farm?\u201d turns it over." },
+      { text: "The two sides share one set of rules, each with its own mood. Shoppers come across farm products by chance, so their side is built for discovery. Farmers are running a business, so theirs stays *rational*: numbers first, plain cards, and every AI suggestion comes with its evidence." },
+      { demo: "farmily-identity", credit: "Farmily\u2019s colours, type and visual language." },
+      // Ziwen's reflection, 2.4 and 3.
+      { text: "For this round of bringing the sides together, I connected Claude to Figma and Git. It worked from a components page and separate colour and type guidelines, reusing existing components and recording new ones. Before each change I talked through options with Claude, then reviewed every preview and gave detailed feedback. A change in one place sometimes broke another screen, so I checked the results step by step. The round took less than a week, and it showed me the value of *shared rules* before generating anything." },
       { section: "Sprout" },
       // From Ziwen's Figma sessions with Claude (31 Oct to 10 Nov 2026) and the Sprout component.
-      { text: "Sprout began as a side idea. I wanted the shopper\u2019s AI to feel more playful, and among the styles Claude sketched was a small green face with a leaf, called Sprout. We picked another style, but I asked to keep it for later." },
-      { text: "It soon became the *face of the AI* on both sides. I wanted it on the welcome screen too, on dark green, with eyes that look around and the leaf on its head the way I pictured it. On the dark green its leaf disappeared, so that Sprout got a light one." },
-      { demo: "farmily-character", credit: "Tap Sprout, or move the pointer near it." },
-      { text: "Its looks are one Figma component with five states, which loop in the prototype so Sprout seems to be watching. It shows up wherever the AI acts: beside its answers, in the wordmark, and when a product goes live." },
-      { text: "When a shopper asks something, Sprout answers from what the farm has told it, and says so. What it cannot answer goes to the farmer, with replies to send in *one tap*." },
-      { demo: "farmily-sprout", credit: "It plays on its own. Sprout answers the first question and hands the second to the farmer." },
-      { text: "On the sales screen, Sprout suggests ways to sell more, each with the evidence behind it. Choosing one shows how the next four weeks might change against the current trend. Costs are not included, and the farmer decides." },
-      { demo: "farmily-growth", credit: "Tick an idea to see the projection change." },
+      { text: "I wanted the shopper\u2019s AI to feel more playful. Claude sketched a small green face with a leaf and suggested the name Sprout, and I kept both." },
+      { text: "It became the *face of the AI* on both sides. Giving the AI a face makes it feel friendly rather than artificial, for farmers and shoppers alike." },
+      { demo: "farmily-character", credit: "Sprout, Farmily\u2019s AI." },
+      { text: "Wherever the AI acts, Sprout appears: beside its answers, in the wordmark, and when it designs a product\u2019s packaging." },
+      { text: "When a shopper asks something, Sprout answers from what the farm has told it and marks the reply as its own. What it cannot answer goes to the farmer, with replies to send in *one tap*." },
+      { demo: "farmily-sprout", credit: "Sprout answers a shopper, and hands the farmer what it can\u2019t answer." },
       { section: "Testing" },
-      { text: "We tested the shopper side in six remote sessions. Jordan and I interviewed two farmers: the owner of a dairy farm and a vegetable farm\u2019s operations staff. They wanted sales and stock first, the sales trend next to the totals, and customer reviews, so we moved those up the dashboard." },
-      { demo: "farmily-dashboards", credit: "The farmer dashboard before and after testing. Version 2 puts sales, products and Sprout\u2019s ideas first." },
-      { text: "Some of the AI was simulated and the samples were small, so this is a direction, not proof. The next round would test whether farmers can refine a brand and catch what Sprout gets wrong." },
+      { text: "I interviewed two farmers with a teammate: the owner of a dairy farm and the operations staff of a vegetable farm. They wanted sales and stock first, the sales trend next to the totals, and customer reviews, so we moved those up the dashboard." },
+      { demo: "farmily-dashboards", credit: "The farmer dashboard before and after testing." },
+      { text: "Some of the AI was simulated and the samples were small, so the results point to a direction worth testing further. The next round would check whether farmers can refine a brand and catch what Sprout gets wrong." },
       { section: "Video" },
       { text: "Our promotion video, shown at the final presentation." },
       { video: "/projects/farmily/promo.mp4", poster: "/projects/farmily/promo-poster.jpg", alt: "Farmily promotion video: a farmer snaps a photo and Sprout fills in the product, then a shopper asks Sprout what to cook" },

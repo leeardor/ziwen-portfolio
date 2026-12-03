@@ -73,7 +73,6 @@ export default function AskSprout() {
     list: string[];
   }>({ turn: "shopper", list: [Q1, Q2] });
   const [tapped, setTapped] = useState<string | null>(null);
-  const [sent, setSent] = useState<string[]>([]);
   const timers = useRef<number[]>([]);
   const root = useRef<HTMLDivElement>(null);
   const id = useRef(0);
@@ -119,7 +118,6 @@ export default function AskSprout() {
       setLog([]);
       setDraft("");
       setTapped(null);
-      setSent([]);
       setOptions({ turn: "shopper", list: [Q1, Q2] });
       let at = 900;
       const at_ = (ms: number, fn: () => void) => {
@@ -135,7 +133,6 @@ export default function AskSprout() {
         at_(260, () => {
           setDraft("");
           add({ from, text });
-          setSent((s) => [...s, text]);
         });
       };
       say(Q1, "shopper");
@@ -150,7 +147,6 @@ export default function AskSprout() {
       at_(500, () => setOptions({ turn: "farmer", list: REPLIES }));
       at_(1600, () => {});
       say(CHOSEN, "farmer");
-      at_(0, () => setSent((s) => [...s, ...REPLIES]));
       at_(4000, play);
     };
 
@@ -192,35 +188,43 @@ export default function AskSprout() {
             </div>
 
             <div className="fm-c-dock">
-              <p className="fm-c-hint" key={turn}>
-                {turn === "farmer" ? (
-                  <>
-                    <Sprout size={14} /> Sprout AI suggestions
-                  </>
-                ) : (
-                  "Suggested questions"
-                )}
-              </p>
-              <div className="fm-c-options" key={`${turn}-options`} aria-hidden>
-                {options.list.map((o, i) => (
+              {/* The dock keeps one size the whole time: a tapped suggestion stays in place, and
+                  each turn's set simply replaces the last one. */}
+              <div className="fm-c-sugg">
+                <div className="fm-c-sugg-in">
+                  <p className="fm-c-hint" key={turn}>
+                    {turn === "farmer" ? (
+                      <>
+                        <Sprout size={14} /> Sprout AI suggestions
+                      </>
+                    ) : (
+                      "Suggested questions"
+                    )}
+                  </p>
                   <div
-                    key={o}
-                    className={
-                      sent.includes(o) ? "fm-opt fm-opt-gone" : "fm-opt"
-                    }
+                    className="fm-c-options"
+                    key={`${turn}-options`}
+                    aria-hidden
                   >
-                    <div className="fm-opt-in">
-                      <span
-                        className={
-                          tapped === o ? "fm-chip fm-chip-tap" : "fm-chip"
-                        }
-                        style={{ animationDelay: `${i * 40}ms` }}
+                    {options.list.map((o, i) => (
+                      <div
+                        key={o}
+                        className="fm-opt"
                       >
-                        {o}
-                      </span>
-                    </div>
+                        <div className="fm-opt-in">
+                          <span
+                            className={
+                              tapped === o ? "fm-chip fm-chip-tap" : "fm-chip"
+                            }
+                            style={{ animationDelay: `${i * 40}ms` }}
+                          >
+                            {o}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
               </div>
               <div className="fm-c-box">
                 <span

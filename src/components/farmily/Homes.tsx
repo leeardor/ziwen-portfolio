@@ -599,7 +599,7 @@ function Farmer() {
           </div>
         </div>
         <div className="fm-h-review">
-          <p className="fm-h-name fm-h-name-xs">Mei L.</p>
+          <p className="fm-h-name fm-h-name-xs">Sarah W.</p>
           <p className="fm-h-farm">Wildflower Honey</p>
           <p className="fm-h-quote">
             &ldquo;Light and floral, lovely in my morning tea.&rdquo;
@@ -662,9 +662,9 @@ function Farmer() {
 // Both phones at once on a wide column; one at a time, with a Customer / Farmer switch, on a
 // narrow one. The screen slides across in 200ms so the switch reads as the other side of
 // the same app, not a new page.
-function StatusBar() {
+function StatusBar({ top }: { top?: "orange" | "dark" }) {
   return (
-    <div className="fm-status" aria-hidden>
+    <div className={top ? `fm-status fm-status-${top}` : "fm-status"} aria-hidden>
       <span>9:41</span>
       <span className="fm-status-icons">
         <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
@@ -715,11 +715,12 @@ function LiveScreen({ src, title, children }: { src: string; title: string; chil
 }
 
 // The phone every Farmily screen sits in: status bar on top, home indicator at the bottom.
-export function Phone({ children }: { children: ReactNode }) {
+// `top` colours the status bar to match the top of the screen beneath it, as iOS does.
+export function Phone({ children, top }: { children: ReactNode; top?: "orange" | "dark" }) {
   return (
     <div className="fm-device">
       <div className="fm-screen">
-        <StatusBar />
+        <StatusBar top={top} />
         {children}
         <span className="fm-home-bar" aria-hidden />
       </div>

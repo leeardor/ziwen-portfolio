@@ -85,12 +85,11 @@ export default function Swipe() {
 
   const x = out ? out * 520 : dx;
   const cardStyle = { transform: `translateX(${x}px) rotate(${x / 22}deg)`, transition: drag ? "none" : undefined };
-  const lean = Math.max(-1, Math.min(1, dx / FLING));
 
   return (
     <DemoStage label="Farmily Farm match, swipe to like or pass" id="farmily-swipe">
       <div className="fm-solo">
-        <Phone>
+        <Phone top="orange">
           <div className="fm-s">
             <div className="fm-s-head">
               <p className="fm-s-title">Fresh picks</p>
@@ -114,7 +113,6 @@ export default function Swipe() {
             <div className="fm-s-deck">
               {done ? (
                 <div className="fm-s-done fm-swapin">
-                  <Sprout size={56} look="Happy" />
                   {liked.length ? (
                     <>
                       <p className="fm-s-done-title">You liked {liked.length} farm{liked.length > 1 ? "s" : ""}</p>
@@ -127,7 +125,7 @@ export default function Swipe() {
                     </>
                   )}
                   <button type="button" className="fm-s-btn fm-s-like" onClick={() => { setI(0); setLiked([]); }}>
-                    Go through again
+                    Back to home
                   </button>
                 </div>
               ) : (
@@ -150,8 +148,6 @@ export default function Swipe() {
                     <div className="fm-s-front">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`${IMG}/${farm.img}.jpg`} alt={`${farm.name}, the farm`} draggable={false} />
-                      <span className="fm-s-stamp fm-s-stamp-like" style={{ opacity: Math.max(0, lean) }}>Like</span>
-                      <span className="fm-s-stamp fm-s-stamp-pass" style={{ opacity: Math.max(0, -lean) }}>Pass</span>
                       <div className="fm-s-info">
                         <span className="fm-s-tag">
                           <Sprout size={14} /> Organic certified
