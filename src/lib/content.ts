@@ -6,13 +6,14 @@ import type { Keyword } from "@/components/preview";
 export type Discipline = {
   slug: string;
   label: string; // the highlighted word in the home intro
+  name?: string; // the discipline's name everywhere else (list, page title, facts); defaults to the label
   preview: string; // fallback colour while the image loads
   image: string; // keyword fill and hover preview (temporary crops from the 2026 PDFs)
 };
 
 export const disciplines: Record<string, Discipline> = {
   brand: { slug: "brand", label: "brand identities", preview: "#2E3A33", image: "/keywords/brand.jpg" },
-  "art-direction": { slug: "art-direction", label: "campaigns", preview: "#3A2F2B", image: "/keywords/art-direction.jpg" },
+  "art-direction": { slug: "art-direction", label: "campaigns", name: "Art direction", preview: "#3A2F2B", image: "/keywords/art-direction.jpg" },
   production: { slug: "production", label: "productions", preview: "#26303D", image: "/keywords/production.jpg" },
   "products-and-research": {
     slug: "products-and-research",
@@ -22,8 +23,11 @@ export const disciplines: Record<string, Discipline> = {
 };
 
 export const disciplineKeyword = (d: Discipline): Keyword => ({
-  label: d.label, href: `/${d.slug}`, preview: d.preview, image: d.image,
+  label: d.label, href: `/${d.slug}`, preview: d.preview, image: d.image, caption: disciplineName(d),
 });
+
+// "Art direction", "Brand identities": the name shown for a discipline outside the home sentence.
+export const disciplineName = (d: Discipline) => d.name ?? d.label.charAt(0).toUpperCase() + d.label.slice(1);
 
 // Projects. A project is listed under one discipline page. Images are temporary frames
 // from the project videos and renders; the paper's is the Enigma pattern redrawn from its parameters.

@@ -18,7 +18,7 @@ import BrandLooks from "@/components/farmily/BrandLooks";
 import Growth from "@/components/farmily/Growth";
 import VideoPlayer from "@/components/VideoPlayer";
 import ZoomImage from "@/components/ZoomImage";
-import { capitalise, disciplines, projects } from "@/lib/content";
+import { capitalise, disciplineName, disciplines, projects } from "@/lib/content";
 import {
   type Demo,
   type Figure,
@@ -101,12 +101,12 @@ export default async function ProjectPage({
 
   return (
     <main className="relative flex min-h-svh flex-col px-4 pb-8 pt-24 md:px-10 md:pb-10 md:pt-32">
-      <BackLink href={`/${d.slug}`} label={`Back to ${d.label}`} />
+      <BackLink href={`/${d.slug}`} label={`Back to ${disciplineName(d).toLowerCase()}`} />
       {page ? (
         <Facts
           title={title}
           facts={[
-            { label: "Discipline", value: capitalise(d.label) },
+            { label: "Discipline", value: disciplineName(d) },
             { label: "Context", value: page.context },
             ...(page.skills
               ? [

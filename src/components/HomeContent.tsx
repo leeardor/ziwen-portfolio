@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { capitalise, disciplineKeyword, disciplines, indexLine, indexOrder, intro } from "@/lib/content";
+import { disciplineKeyword, disciplineName, disciplines, indexLine, indexOrder, intro } from "@/lib/content";
 import { useMode } from "@/lib/mode";
 import KeywordParagraph, { type Part } from "./KeywordParagraph";
 import { usePreview } from "./preview";
@@ -29,7 +29,7 @@ function IndexList() {
                 className={`${grid} rise-host py-3`}
               >
                 <span className="rise tabular col-span-1 justify-self-start">{String(i + 1).padStart(2, "0")}</span>
-                <span className="col-span-3 md:col-span-11"><span className="rise">{capitalise(d.label)}</span></span>
+                <span className="col-span-3 md:col-span-11"><span className="rise">{disciplineName(d)}</span></span>
               </Link>
             </li>
           );
