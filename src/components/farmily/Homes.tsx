@@ -486,15 +486,15 @@ function Farmer() {
           <p className="fm-h-farm">Orders to prepare</p>
         </div>
       </div>
-      {/* On the farmer's home this card opens the growth ideas; here it goes to that demo. */}
-      <a href="#farmily-growth" className="fm-h-brief">
+      {/* On the farmer's home this card opens the growth ideas; here it is only shown. */}
+      <div className="fm-h-brief">
         <Sprout size={40} look={look} leaf="#94D9AE" />
         <span>
           <strong>Sprout AI has 2 opportunities for you</strong>
           <small>Explore sales opportunities</small>
         </span>
         <Icon name="chevronRight" />
-      </a>
+      </div>
       <Header title="Your products" more="See all (4)" />
       <div className="fm-h-scroll">
         {PRODUCTS.map((p) => (

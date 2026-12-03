@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // A project video that waits to be played: the poster with a plain play icon in the middle
 // (a 1px ink outline on paper, like the Top pill; outline and triangle turn rose on hover). Clicking it plays the video with sound and hands over to the browser's
@@ -8,6 +8,13 @@ import { useRef, useState } from "react";
 export default function VideoPlayer({ src, poster, alt }: { src: string; poster?: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
+
+  // Leaving the page pauses the video. Next keeps a page you leave alive but hidden, and a
+  // playing video in it would go on sounding; this cleanup runs when the page is hidden.
+  useEffect(() => {
+    const v = ref.current;
+    return () => v?.pause();
+  }, []);
 
   const play = () => {
     setStarted(true);

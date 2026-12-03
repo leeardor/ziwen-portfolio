@@ -150,7 +150,7 @@
 /* A sent option folds away, so the rest slide up into place. */
 .fm-opt { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 240ms var(--fm-ease), opacity 160ms var(--fm-ease); }
 .fm-opt-in { min-height: 0; overflow: hidden; padding: 2px 2px 6px; }
-.fm-c-options .fm-chip { display: inline-block; animation: fm-in 200ms var(--fm-ease) both; text-align: left; cursor: default; }
+.fm-c-options .fm-chip { display: inline-block; animation: fm-in 200ms var(--fm-ease) both; text-align: left; cursor: default; pointer-events: none; } /* the film plays itself: no hover */
 .fm-chip-tap { border-color: var(--fm-dark); background: #e2f5e9; transform: scale(0.97); }
 .fm-c-box { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 16px; border: 1px solid var(--fm-line); border-radius: 22px; background: var(--fm-screen); }
 .fm-c-draft { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }
@@ -349,9 +349,7 @@
 .fm-h-up { color: var(--fm-green); font-weight: 600; }
 .fm-h-brief {
   display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--fm-dark); color: #fcfcfa !important;
-  transition: transform 150ms var(--fm-ease);
 }
-.fm-h-brief:active { transform: scale(0.98); }
 .fm-h-brief > span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .fm-h-brief strong { font-weight: 600; font-size: 14px; line-height: 20px; }
 .fm-h-brief small { font-size: 12px; opacity: 0.85; }
