@@ -62,8 +62,8 @@ export default function DisciplineContent({ label, notes }: { label: string; not
   if (!notes)
     return (
       <section className={grid}>
-        <div className={`col-span-4 md:col-span-8 xl:col-span-6 ${mode === "notes" ? "md:col-start-3 xl:col-start-4" : ""}`}>
-          <p className="text-intro md:text-intro-lg">{label}</p>
+        <div className={mode === "notes" ? "notes-column" : "col-span-full"}>
+          <p className="text-intro">{label}</p>
           <p className="mt-4">Notes and projects for this page are on the way.</p>
         </div>
       </section>
