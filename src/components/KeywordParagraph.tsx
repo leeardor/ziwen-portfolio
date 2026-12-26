@@ -87,8 +87,10 @@ export default function KeywordParagraph({ parts }: { parts: Part[] }) {
 
   return (
     <>
-      {/* One continuous balanced paragraph: lines stay close in length, no forced breaks. */}
-      <p className="col-span-4 text-intro [text-wrap:balance] md:col-span-8 md:text-intro-lg">
+      {/* One continuous balanced paragraph: lines stay close in length, no forced breaks. Centred
+          from tablets up; on wide screens it is the same column as a project page (see Facts). The
+          back arrow, the contacts and the pill stay in the corners. */}
+      <p className="col-span-4 text-intro [text-wrap:balance] md:col-span-8 md:col-start-3 md:text-intro-lg xl:col-span-6 xl:col-start-4">
         {groups.map((g, gi) => (
           <span key={gi}>
             {gi > 0 && " "}

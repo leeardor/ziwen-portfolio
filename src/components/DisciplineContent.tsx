@@ -56,8 +56,18 @@ function ProjectIndex({ label, projects }: { label: string; projects: Keyword[] 
   );
 }
 
-export default function DisciplineContent({ label, notes }: { label: string; notes: Part[] }) {
+export default function DisciplineContent({ label, notes }: { label: string; notes?: Part[] }) {
   const mode = useMode();
+  // Placeholder until this discipline gets its notes, in the same column as the notes would be.
+  if (!notes)
+    return (
+      <section className={grid}>
+        <div className={`col-span-4 md:col-span-8 xl:col-span-6 ${mode === "notes" ? "md:col-start-3 xl:col-start-4" : ""}`}>
+          <p className="text-intro md:text-intro-lg">{label}</p>
+          <p className="mt-4">Notes and projects for this page are on the way.</p>
+        </div>
+      </section>
+    );
   const projects = notes.flatMap((p) => (typeof p === "object" && "keyword" in p ? [p.keyword] : []));
   if (mode === "index") return <ProjectIndex label={label} projects={projects} />;
   return (

@@ -17,15 +17,7 @@ export default async function DisciplinePage({ params }: PageProps<"/[discipline
   return (
     <main className="relative flex min-h-svh flex-col px-4 pb-8 pt-24 md:px-10 md:pb-10 md:pt-32">
       <BackLink href="/" label="Back to home" />
-      {notes ? (
-        <DisciplineContent label={disciplineName(d)} notes={notes} />
-      ) : (
-        // Placeholder until this discipline gets its notes.
-        <>
-          <p className="text-intro md:text-intro-lg">{disciplineName(d)}</p>
-          <p className="mt-4">Notes and projects for this page are on the way.</p>
-        </>
-      )}
+      <DisciplineContent label={disciplineName(d)} notes={notes} />
       <Footer />
     </main>
   );
