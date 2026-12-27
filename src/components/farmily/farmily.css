@@ -241,7 +241,6 @@
 .fm-status::before { content: ""; position: absolute; left: 50%; top: 11px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: var(--fm-ink); }
 .fm-status-orange { background: var(--fm-orange); color: #fcfcfa; }
 .fm-status-orange::before { background: var(--fm-ink); }
-.fm-status-icons { display: flex; align-items: center; gap: 6px; }
 .fm-home-bar { position: absolute; left: 50%; bottom: 6px; width: 34%; height: 4px; margin-left: -17%; border-radius: 2px; background: var(--fm-ink); pointer-events: none; }
 .fm-device-scroll {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;

@@ -19,12 +19,13 @@ export type Figure = { src: string; alt: string; note?: Note; zoom?: Zoom; credi
 // Farmily's demos rebuild one real piece of the prototype each, in the manner of the demos on
 // emilkowal.ski: the two homes, the visual identity, Sprout, brand looks, Ask Sprout, and the
 // sales projection (see components/farmily).
-export type Demo = { demo: "enigma" | "farmily-homes" | "farmily-identity" | "farmily-character" | "farmily-dashboards" | "farmily-swipe" | "farmily-brand" | "farmily-sprout" | "farmily-growth" | "farmily-add"; credit?: string };
+export type Demo = { demo: "enigma" | "farmily-homes" | "farmily-identity" | "farmily-character" | "farmily-dashboards" | "farmily-swipe" | "farmily-brand" | "farmily-sprout" | "farmily-growth" | "farmily-add" | "wr-voices" | "wr-week" | "wr-logic" | "wr-join" | "wr-homes" | "wr-map" | "wr-fall" | "wr-timeline"; credit?: string };
 export type Video = { video: string; poster?: string; alt: string; note?: Note };
 // note: handwritten lines in the margin about the _underlined_ phrase.
 // mark: how the phrase is marked (default underline; see components/Mark for the meanings).
 // sketch: a small pen drawing in the note instead of (or after) its lines.
-export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch?: "lamp-parts" };
+export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch?: "lamp-parts"; n?: number };
+// n: a number in front, when the text names a few main points (1., 2.).
 // section: a small label that opens a group of blocks (Research, Concept, ...), set like the
 // fact labels: Small 13, ink, regular.
 export type Section = { section: string };
@@ -36,7 +37,7 @@ export type ProjectPage = {
   skills?: string[]; // left out for the paper: the author list says who did it
   authors?: string[]; // the paper's author list, in its order, in place of Skills
 
-  links: { label: string; href: string }[];
+  links?: { label: string; href: string }[]; // left out while there is nothing public to open
   // The right column from top to bottom. The first text blocks sit above a hairline;
   // after that, text and images alternate so no two images touch.
   intro: (string | TextBlock)[];
@@ -131,6 +132,52 @@ export const projectPages: Record<string, ProjectPage> = {
         alt: "Check-in demo video: one student takes a desk lamp from a rough sketch to a plan for building it",
         note: { lines: ["all of it was made with chatgpt,", "my first time trying that.", "there's a lot I'd redo now,", "but for a first go I'm happy with it"], to: { x: 96, y: 20 } },
       },
+    ],
+  },
+  "within-reach": {
+    // An ongoing project. Facts only from the team's deck (V4, 3 Dec 2026), Ziwen's assignments and
+    // notes, and the Figma file "Within Reach". The story (why people don't keep a device on, the
+    // material, a band for the whole family) is Ziwen's own telling, 2026-12-27. The uncle
+    // in the first picture is a team member's uncle (Ziwen, 2026-12-27). The band, the fall
+    // detection and the screens are concepts, not yet tested.
+    context: "NUS",
+    skills: ["Research", "Product concept", "UX/UI Design"],
+    intro: [
+      "Within Reach is a wristband and an app for families, starting with older people who live alone. If someone falls, the band asks if they are okay, and tells their family if they don\u2019t answer. I\u2019m working on it with a team of four for CDE5301 at NUS, and it is still in progress.",
+    ],
+    story: [
+      { src: "/projects/within-reach/uncle.jpg", alt: "Illustration of an older man lying on a wet toilet floor after a fall, with a clock showing three to four hours alone", w: 1536, h: 1024, credit: "A teammate\u2019s uncle fell in his HDB toilet. It took hours to get help." },
+      { section: "Research" },
+      { text: "There are already watches and alarms that can detect a fall. We talked to older people and their families to understand why many of them don\u2019t wear one." },
+      { demo: "wr-voices", credit: "Quotes from the people we interviewed." },
+      { text: "Some found smartwatches too complicated. When we asked three people to sort possible features, two of them called step tracking \u201ccreepy\u201d. They did want help in an emergency: all three put the help button and fall detection first." },
+      { text: "Family usually visits at weekends, so a fall during the week may not be noticed for hours." },
+      { demo: "wr-week", credit: "When family usually visits, from our interviews." },
+      { section: "Concept" },
+      { text: "We want to make a band that people are happy to wear every day, for a long time. Two things matter most to me." },
+      { n: 1, text: "*The material*. It should be comfortable enough that you don\u2019t feel something foreign on your wrist, and it should look good. Silicone can feel cheap, so we plan to try *fabric* and *leather*." },
+      { src: "/projects/within-reach/material.jpg", alt: "Two bands with the same dark face and metal clasp, one with a tan leather strap, one with a woven blue fabric strap", w: 1536, h: 1024, credit: "Concept image of a leather and a fabric strap." },
+      { n: 2, text: "*Equality*. Everyone in the family can wear one, including young children and grown-up children. If one of them needs help, the others know." },
+      { src: "/projects/within-reach/family.jpg", alt: "The same small dark module on three straps of different lengths, the shortest for a child", w: 1536, h: 1024, credit: "Concept image: the same module on straps of different lengths." },
+      { section: "How it works" },
+      { text: "This is our first idea, and we haven\u2019t tested it yet. We want to keep the band simple, without a screen." },
+      { text: "Each line below is a moment of movement on the wrist. The tall orange one is a fall. The band asks if they are okay, and what happens next depends on the person wearing it." },
+      { demo: "wr-logic" },
+      { section: "The app" },
+      { text: "The screens follow an example family: Rose, who lives alone, her daughter Anna, and Anna\u2019s daughter Mia, who is still at school. Mia calls Rose Grandma, so that is the name on her phone." },
+      { text: "Everyone in the family uses the same app, with or without a band. One person shares a code and the rest of the family joins with it. Anyone who has a band connects it here." },
+      { demo: "wr-join" },
+      { text: "Rose sees Mia on her home page, the same way Mia sees Rose. From there they can call or leave a voice note." },
+      { demo: "wr-homes" },
+      { text: "The map shows the places each person has chosen to share, like home or the market. Each person decides what the others can see, and can change it at any time." },
+      { demo: "wr-map" },
+      { section: "After a fall" },
+      { text: "Rose\u2019s family sees where she is and what has happened. When someone taps \u201cI\u2019m on it\u201d, everyone can see that help is on the way. They can also send a short message that plays on her band." },
+      { text: "When Rose is okay, she lets them know herself." },
+      { demo: "wr-fall", credit: "Concept screens, not yet tested." },
+      { section: "Next" },
+      { text: "Next semester we will ask families to wear a band for six weeks, to see if they keep it on. We are also thinking about small everyday uses, like sending each other a light buzz." },
+      { demo: "wr-timeline" },
     ],
   },
   "enigma-paper": {

@@ -16,6 +16,11 @@ import Swipe from "@/components/farmily/Swipe";
 import AddProduct from "@/components/farmily/AddProduct";
 import BrandLooks from "@/components/farmily/BrandLooks";
 import Growth from "@/components/farmily/Growth";
+import AfterFall from "@/components/within-reach/AfterFall";
+import { Voices, Week } from "@/components/within-reach/Research";
+import { Homes as WrHomes, Join, MapAndShare } from "@/components/within-reach/AppScreens";
+import Logic from "@/components/within-reach/Logic";
+import Timeline from "@/components/within-reach/Timeline";
 import VideoPlayer from "@/components/VideoPlayer";
 import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplineName, disciplines, projects } from "@/lib/content";
@@ -41,11 +46,13 @@ export function generateStaticParams() {
 function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean }) {
   const note = "note" in f ? f.note : undefined;
   const credit = "credit" in f ? f.credit : undefined;
+  // The timeline is part of the text, so it has no frame.
+  const bare = "demo" in f && f.demo === "wr-timeline";
   return (
     <MarginNote note={note}>
-      <div className="overflow-hidden rounded-xl border border-hairline">
+      <div className={bare ? undefined : "overflow-hidden rounded-xl border border-hairline"}>
         {"demo" in f ? (
-          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct /> }[f.demo]
+          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline /> }[f.demo]
         ) : "video" in f ? (
           <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
         ) : f.zoom ? (
@@ -67,7 +74,7 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
           />
         )}
       </div>
-      {credit && <p className="mt-2 text-caption">{credit}</p>}
+      {credit && <p className="mt-2 text-pretty text-caption">{credit}</p>}
     </MarginNote>
   );
 }
@@ -77,6 +84,12 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
 function Text({ b }: { b: TextBlock }) {
   return b.note ? (
     <TextNote text={b.text} note={b.note} mark={b.mark} sketch={b.sketch} />
+  ) : b.n ? (
+    // The number sits in the text column and the lines hang beside it.
+    <div className="flex gap-2">
+      <span className="tabular">{b.n}.</span>
+      <Copy text={b.text} />
+    </div>
   ) : (
     <Copy text={b.text} />
   );
@@ -137,30 +150,34 @@ export default async function ProjectPage({
                   },
                 ]
               : []),
-            {
-              label: "Links",
-              value: (
-                <ul>
-                  {page.links.map((l) => (
-                    <li key={l.href}>
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rise-host"
-                      >
-                        <span className="rise">{l.label}</span>
-                        {/* The usual mark for a link that opens elsewhere, so it reads as clickable. */}
-                        <svg aria-hidden viewBox="0 0 12 12" className="rise-arrow ml-1 inline-block size-[0.75em] align-[-0.05em]" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M3 9L9 3M4 3H9V8" vectorEffect="non-scaling-stroke" />
-                        </svg>
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ),
-            },
+            ...(page.links
+              ? [
+                  {
+                    label: "Links",
+                    value: (
+                      <ul>
+                        {page.links.map((l) => (
+                          <li key={l.href}>
+                            <a
+                              href={l.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rise-host"
+                            >
+                              <span className="rise">{l.label}</span>
+                              {/* The usual mark for a link that opens elsewhere, so it reads as clickable. */}
+                              <svg aria-hidden viewBox="0 0 12 12" className="rise-arrow ml-1 inline-block size-[0.75em] align-[-0.05em]" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3 9L9 3M4 3H9V8" vectorEffect="non-scaling-stroke" />
+                              </svg>
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ),
+                  },
+                ]
+              : []),
           ]}
         >
           <div className="space-y-6">

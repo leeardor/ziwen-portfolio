@@ -74,12 +74,12 @@ Figma：Ziwen Portfolio Site → 🎨 Foundations。代码：`src/app/globals.cs
 | Rose | `#D1245E` | `color/accent/rose` | `--accent` | 强调色 |
 | On rose | `#FAFAFA` | `color/text/on-accent` | `--on-accent` | 放在玫瑰红上的文字 |
 | Hairline | `#E6E6E6` | `color/border/default` | `--hairline` | 分隔线，以及图片和浅色预览的 1px 细边 |
-| Quote | `#6B6B6B` | `color/text/quote` | `--quote` | 只用于引用 |
+| Quote | `#6B6B6B` | `color/text/quote` | `--quote` | 只用于引用，和演示里没选中的步骤 |
 
 ### 使用规则 [已定]
 
 - 中性色必须是纯中性，不带黄、不带暖。
-- 不用灰色文字来分层级，层级靠字号和位置。**唯一例外是引用**（`#6B6B6B`）。
+- 不用灰色文字来分层级，层级靠字号和位置。**例外只有两个：引用，和演示里没选中的步骤**（`#6B6B6B`）。
 - 玫瑰红要大块、饱满地用，不要只是细线或小点缀。
 - 不把同一个颜色的浅色和深色放在一起（比如浅粉底配玫瑰红字）。
 - 不用纯白 `#FFFFFF`、纯黑 `#000000`。
@@ -117,7 +117,7 @@ Figma：Ziwen Portfolio Site → 🎨 Foundations。代码：`src/app/globals.cs
 - **全站只用常规体（Regular 400），不用粗体。** 标题、选中状态、标签都不加粗。
 - 正文用 Schibsted Grotesk。
 - **Garamond 只有两种用法：**
-  1. 强调：正文里一个 1 到 3 个词的关键词组，用斜体。比如 “small roaster”。不能是整句话，每段最多一处。
+  1. 强调：正文里一个 1 到 3 个词的关键词组，用斜体。比如 “small roaster”。不能是整句话，每段最多一处（例外：Within Reach 的 Concept，第 1 点有三处，The material、fabric、leather）。
   2. 引用：Garamond 正体，和正文一样大，灰色 `#6B6B6B`，出处那一行用 Schibsted 灰色。
 - Garamond 不用在标题、项目列表、导航和界面文字上。
 - 不用首字下沉。

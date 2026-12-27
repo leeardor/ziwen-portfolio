@@ -7,7 +7,7 @@
   --hairline: #e6e6e6;
   --accent: #d1245e;
   --on-accent: #fafafa;
-  --quote: #6b6b6b; /* quotes only: the one grey text on the site */
+  --quote: #6b6b6b; /* the one grey text on the site: quotes, and steps not selected in a demo */
 }
 
 /* Locked type scale (docs/design-rules.md §2). Tailwind's default sizes are removed,
