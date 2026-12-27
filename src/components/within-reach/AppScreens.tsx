@@ -68,7 +68,7 @@ function PairBand() {
       <p className="wr-h1">Pair your band</p>
       <p className="wr-sub">Hold the button on your band until the light turns on.</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <div className="wr-render"><img src="/projects/within-reach/band-leather.webp" alt="" width={360} height={788} /></div>
+      <div className="wr-render"><img src="/projects/within-reach/band-magnetic.webp" alt="" width={410} height={701} /></div>
       <div className="wr-found"><i /><span className="wr-strong">Band found</span>WR-24A7</div>
       <div className="wr-foot">
         <span className="wr-btn">Pair this band</span>
@@ -113,7 +113,7 @@ const MiaHome = () => (
         <p className="wr-hero-t">Always within reach</p>
         <p>Grandma&rsquo;s band</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/projects/within-reach/band-leather.webp" alt="" width={360} height={788} />
+        <img src="/projects/within-reach/band-magnetic.webp" alt="" width={410} height={701} />
       </div>
     }
   />
