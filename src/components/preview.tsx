@@ -12,6 +12,7 @@ export type Keyword = {
   wash?: number; // ink wash over the image in the chip, 0 to 1; light images need more (default 0.35)
   caption?: string; // text in the hover preview; defaults to the label
   light?: boolean; // a light image on page-coloured paper (Check-in): no shadow, caption in ink, hairline edge
+  ink?: boolean; // the bottom left corner of the image is light (OceanFeel: a white sleeve): caption in ink
   plain?: boolean; // a flat dark image the caption reads on as it is (the paper's Enigma): no shadow
 };
 
@@ -32,7 +33,7 @@ export function usePreview() {
     // an ink caption and a hairline so it keeps its edge over the text.
     const img = k.image ? `url(${k.image}) center / cover, ` : "";
     el.style.background = `${img}${k.preview}`;
-    el.style.color = k.light ? "var(--foreground)" : "";
+    el.style.color = k.light || k.ink ? "var(--foreground)" : "";
     el.style.border = k.light ? "1px solid var(--hairline)" : "none";
     el.textContent = k.caption ?? capitalise(k.label);
     el.style.transition = performance.now() - hidAt.current < 250 ? "none" : "";

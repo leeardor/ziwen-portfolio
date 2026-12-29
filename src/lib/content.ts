@@ -33,7 +33,7 @@ export const disciplineName = (d: Discipline) => d.name ?? d.label.charAt(0).toU
 // from the project videos and renders; the paper's is the Enigma pattern redrawn from its parameters.
 // type, context and year fill the Index columns (years confirmed by Ziwen 2026-11-26).
 export type Project = {
-  slug: string; title: string; discipline: string; preview: string; image?: string; chip?: string; wash?: number; light?: boolean; plain?: boolean;
+  slug: string; title: string; discipline: string; preview: string; image?: string; chip?: string; wash?: number; light?: boolean; ink?: boolean; plain?: boolean;
   type: string; context: string; year?: string;
 };
 
@@ -41,14 +41,14 @@ export const projects: Record<string, Project> = {
   farmily: { slug: "farmily", title: "Farmily", discipline: "products-and-research", preview: "#074226", image: "/projects/farmily.jpg", chip: "/projects/farmily-chip.jpg", type: "AI / Strategy / Brand & UX/UI Design", context: "NUS", year: "2026" },
   "check-in": { slug: "check-in", title: "Check-in", discipline: "products-and-research", preview: "#FAFAFA", image: "/projects/check-in-preview-paper.png", light: true, chip: "/projects/check-in-chip.jpg", wash: 0.55, type: "AI / Strategy / UX/UI Design", context: "NUS", year: "2026" },
   "within-reach": { slug: "within-reach", title: "Within Reach", discipline: "products-and-research", preview: "#263A4A", image: "/projects/within-reach-magnetic.jpg", chip: "/projects/within-reach-chip.jpg", type: "Strategy / Product Concept / UX/UI Design", context: "NUS", year: "Ongoing" },
-  oceanfeel: { slug: "oceanfeel", title: "OceanFeel", discipline: "products-and-research", preview: "#1F2F3D", image: "/projects/oceanfeel-glove.jpg", chip: "/projects/oceanfeel-chip.jpg", type: "Experience Design", context: "NUS / OceanX", year: "2026" },
+  oceanfeel: { slug: "oceanfeel", title: "OceanFeel", discipline: "products-and-research", preview: "#1F2F3D", image: "/projects/oceanfeel-glove.jpg", chip: "/projects/oceanfeel-chip.jpg", ink: true, type: "Experience Design", context: "NUS / OceanX", year: "2026" },
   mediatek: { slug: "mediatek", title: "MediaTek", discipline: "products-and-research", preview: "#3A3328", image: "/projects/mediatek.jpg", type: "Business Strategy", context: "NUS / MediaTek", year: "2026" },
   "enigma-paper": { slug: "enigma-paper", title: "paper", discipline: "products-and-research", preview: "#393A37", image: "/projects/enigma-paper-preview.jpg", chip: "/projects/enigma-paper-chip.jpg", wash: 0.6, plain: true, type: "Perception Research", context: "Kyushu University / Journal of Illusion", year: "2025–2026" },
 };
 
 const project = (slug: string): { keyword: Keyword } => {
   const p = projects[slug];
-  return { keyword: { label: p.title, href: `/${p.discipline}/${p.slug}`, preview: p.preview, image: p.image, chip: p.chip, wash: p.wash, light: p.light, plain: p.plain } };
+  return { keyword: { label: p.title, href: `/${p.discipline}/${p.slug}`, preview: p.preview, image: p.image, chip: p.chip, wash: p.wash, light: p.light, ink: p.ink, plain: p.plain } };
 };
 
 // Discipline pages, Notes mode: one paragraph like the home intro; project names are the keywords.
