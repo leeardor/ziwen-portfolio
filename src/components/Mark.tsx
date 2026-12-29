@@ -56,7 +56,7 @@ function paths(kind: MarkKind, w: number, h: number): string[] {
   }
 }
 
-export default function Mark({ kind, w, h, ms }: { kind: MarkKind; w: number; h: number; ms: number }) {
+export default function Mark({ kind, w, h, ms, start = 0 }: { kind: MarkKind; w: number; h: number; ms: number; start?: number }) {
   const ps = paths(kind, w, h);
   return (
     <svg
@@ -72,7 +72,7 @@ export default function Mark({ kind, w, h, ms }: { kind: MarkKind; w: number; h:
         <path
           key={i}
           pathLength={1}
-          style={{ transitionDuration: `${ms / ps.length}ms`, transitionDelay: `${(i * ms) / ps.length}ms` }}
+          style={{ transitionDuration: `${ms / ps.length}ms`, transitionDelay: `${start + (i * ms) / ps.length}ms` }}
           d={d}
         />
       ))}

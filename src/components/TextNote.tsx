@@ -4,20 +4,23 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { queueNote } from "@/lib/note-queue";
 import Copy from "./Copy";
 import LampParts from "./LampParts";
+import SeaCucumber from "./SeaCucumber";
 import Mark, { type MarkKind } from "./Mark";
 
 // A paragraph Ziwen marked by hand and a few handwritten lines about it, the way you mark up
 // an article you are reading. One phrase (_like this_ in the text) gets the mark (underline,
 // wavy line, circle, strike or asterisk; see Mark for what each means); a bracket marks the
-// whole paragraph instead. From 1280px the note sits in the right margin at the height of the
+// whole paragraph instead. A second phrase (~like this~) is underlined after it. From 1280px the note sits in the right margin at the height of the
 // mark; below that it sits under the paragraph. When the paragraph scrolls into view (after
 // the first scroll, one note at a time) the mark draws itself, then the note is written out
 // line by line (or drawn, for a sketch). Plays once; with reduced motion it is all there.
-export default function TextNote({ text, note, mark = "underline", sketch }: { text: string; note: string[]; mark?: MarkKind; sketch?: "lamp-parts" }) {
+export default function TextNote({ text, note, mark = "underline", sketch }: { text: string; note: string[]; mark?: MarkKind; sketch?: "lamp-parts" | "sea-cucumber" }) {
   const box = useRef<HTMLDivElement>(null);
   const phrase = useRef<HTMLSpanElement>(null);
+  const phrase2 = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);
   const [size, setSize] = useState({ w: 0, h: 0, top: 0 });
+  const [size2, setSize2] = useState({ w: 0, h: 0 });
   const whole = mark === "bracket";
 
   useEffect(() => {
@@ -45,6 +48,7 @@ export default function TextNote({ text, note, mark = "underline", sketch }: { t
     const b = box.current, m = phrase.current;
     if (!b) return;
     const measure = () => {
+      if (phrase2.current) setSize2({ w: phrase2.current.offsetWidth, h: phrase2.current.offsetHeight });
       // A bracket spans the paragraph only (not the note under it on small screens). Below
       // 1280px the text runs to the 16px gutter, so the bracket moves in closer to stay on screen.
       if (whole || !m) {
@@ -61,13 +65,15 @@ export default function TextNote({ text, note, mark = "underline", sketch }: { t
     return () => ro.disconnect();
   }, [whole]);
 
-  const lead = mark === "circle" ? 420 : 320; // ms to draw the mark
+  const first = mark === "circle" ? 420 : 320; // ms to draw the mark
+  const lead = first + (size2.w > 0 ? 320 : 0); // and the second underline, if there is one
   const perLine = 360; // ms to write one line
-  const drawn = size.w > 0 && <Mark kind={mark} w={size.w} h={size.h} ms={lead} />;
+  const drawn = size.w > 0 && <Mark kind={mark} w={size.w} h={size.h} ms={first} />;
+  const drawn2 = size2.w > 0 && <Mark kind="underline" w={size2.w} h={size2.h} ms={320} start={first} />;
 
   return (
     <div ref={box} className={`relative ${on ? "note-on" : ""}`}>
-      <Copy text={text} markRef={phrase} underline={whole ? null : drawn} />
+      <Copy text={text} markRef={phrase} underline={whole ? null : drawn} secondRef={phrase2} second={drawn2} />
       {whole && drawn}
       <p
         aria-hidden
@@ -91,6 +97,7 @@ export default function TextNote({ text, note, mark = "underline", sketch }: { t
         ))}
         {/* A small drawing in place of (or after) the lines. */}
         {sketch === "lamp-parts" && <LampParts start={lead + 60 + note.length * perLine} perLine={perLine} />}
+        {sketch === "sea-cucumber" && <SeaCucumber start={lead + 60 + note.length * perLine} />}
       </p>
     </div>
   );

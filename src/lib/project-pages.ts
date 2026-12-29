@@ -25,7 +25,7 @@ export type Video = { video: string; poster?: string; alt: string; note?: Note }
 // note: handwritten lines in the margin about the _underlined_ phrase.
 // mark: how the phrase is marked (default underline; see components/Mark for the meanings).
 // sketch: a small pen drawing in the note instead of (or after) its lines.
-export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch?: "lamp-parts"; n?: number; dot?: true };
+export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch?: "lamp-parts" | "sea-cucumber"; n?: number; dot?: true };
 // n: a number in front, when the text names a few main points (1., 2.).
 // section: a small label that opens a group of blocks (Research, Concept, ...), set like the
 // fact labels: Small 13, ink, regular.
@@ -198,7 +198,7 @@ export const projectPages: Record<string, ProjectPage> = {
       { src: "/projects/oceanfeel/glove-on-model.jpg", alt: "A hand in the haptic glove resting on the large copper-covered model, with the small blue model beside it and wires running to the control box", w: 1415, h: 943 },
       { section: "Research" },
       { text: "In 2025, the NUS and OceanX expedition Into the Deep: Monsoon Rise sent remotely operated vehicles down to 5,000 metres and recorded animals such as sea cucumbers and whip corals. These discoveries reach the public mainly as images and videos, so visually impaired visitors have few ways to understand their shape and texture." },
-      { text: "We interviewed Jason from the Singapore Association of the Visually Handicapped, who lost his sight later in life. At the aquarium, the animals were behind glass and he could only listen to other people describe them. The visit became meaningful at the touch pool, where he held a sea cucumber and a starfish. He set one condition for any exhibit: visitors must be able to use it *on their own*." },
+      { text: "We interviewed Jason from the Singapore Association of the Visually Handicapped, who lost his sight later in life. At the aquarium, the animals were behind glass and he could only listen to other people describe them. The visit became meaningful at the touch pool, where he held a sea cucumber and a starfish. He set one condition for any exhibit: visitors must be able to use it _*on their own*_.", note: ["if blind visitors can't use it", "independently, it fails"] },
       { src: "/projects/oceanfeel/interview.jpg", alt: "Jason, in dark glasses, talking across a table with two members of the team", w: 2000, h: 1333, credit: "Our interview with Jason." },
       { text: "Some museums already pair touchable models with audio. The model still feels like the plastic it is printed in, and audio can only describe a texture. Other research shows that a wearable can change how soft or stiff a real object feels. OceanFeel brings the two together." },
       { section: "Concept" },
@@ -206,18 +206,18 @@ export const projectPages: Record<string, ProjectPage> = {
       { src: "/projects/oceanfeel/exhibit.jpg", alt: "The whole prototype on white: the large black sea pig model, a small turquoise one, three coral models, the glove, the control box and a laptop", w: 2000, h: 1336, credit: "The final model is the large black one. The small turquoise one was for testing the audio, and the corals were printed for the display." },
       { section: "Design" },
       { n: 1, text: "Touch to listen. Copper tape on the mouth, body and rear senses the finger. One touch starts the description, and it keeps playing after the finger lifts, so visitors can listen while their hands explore the rest of the model." },
-      { src: "/projects/oceanfeel/copper.jpg", alt: "Close-up of the black sea pig model, with copper tape on the touch areas", w: 1500, h: 1000 },
-      { n: 2, text: "Touch to feel. The glove turns three processes inside the animal into sensations. Vibration at the mouth represents feeding. Vibration and air pressure along the body represent food moving through it. Air pressure at the rear represents breathing. Each pattern repeats for as long as the finger stays, so visitors decide how long to feel it." },
+      { src: "/projects/oceanfeel/models.jpg", alt: "Close-up of the large black sea pig model and the small turquoise one, with copper tape on the touch areas and wires running between them", w: 1800, h: 1200, credit: "The final model, with the small turquoise one we used to test the audio." },
+      { n: 2, text: "Touch to feel. The glove turns three processes inside the animal into sensations. Vibration at the mouth represents feeding. Vibration and air pressure along the body represent food moving through it. Air pressure at the _rear_ represents breathing. Each pattern repeats for as long as the finger stays, so visitors decide how long to feel it.", note: ["many sea cucumbers really do", "breathe through their bottom"], mark: "asterisk", sketch: "sea-cucumber" },
       { src: "/projects/oceanfeel/touch.jpg", alt: "A gloved hand exploring the large model, beside the corals and a laptop", w: 2000, h: 1336 },
       { text: "We first built and tested these separately, on two models. The final version is one larger model where they work *together*: a touch starts the description and the feeling at the same time." },
-      { text: "The index and ring fingers carry the airbags and motors. The middle finger stays free, to touch the model and trigger each part." },
+      { text: "The index and ring fingers carry the airbags and motors. The _middle finger_ stays free, to touch the model and trigger each part.", note: ["we started with three airbags,", "then freed a finger to touch"], mark: "circle" },
       { src: "/projects/oceanfeel/feel.jpg", alt: "The haptic glove on the blue model, with a silicone airbag under the index finger and copper tape on the body", w: 2000, h: 1333, credit: "The glove on an earlier, smaller model. The index and ring fingers press through their airbags, while the middle finger touches the copper tape." },
       { text: "The model and the glove each have their own ESP32, a small microcontroller. The one in the model senses the touch and sends it wirelessly to the one for the glove, which drives two pumps and two vibration motors. The audio plays from a laptop, because sending it over Bluetooth at the same time caused delays." },
       { demo: "of-wiring", credit: "How the prototype is wired. The ground and 3.3 V lines are left out." },
       { section: "Airbags" },
       { text: "I designed and made the silicone airbags. When one inflates, it puts a layer of air between the finger and the hard model, and the surface feels softer. How soft it feels depends on the amount of air." },
       { demo: "of-airbag" },
-      { text: "The first version was moulded to curve around the finger, but it was hard to seal and too large for our small pumps. The final version is smaller and flat, and for this prototype I left it as a simple rectangle. Testers described it as *\u201csquishy\u201d*." },
+      { text: "The first version was moulded to curve around the finger, but it was _hard to seal_ and too large for our small pumps. The final version is smaller and flat, and for this prototype I left it as a simple rectangle. Testers described it as *\u201csquishy\u201d*.", note: ["we didn't need", "the bigger shape anyway"] },
       { src: "/projects/oceanfeel/gloves.jpg", alt: "Two gloves side by side: the first with an airbag on three fingers, and the second with tubes to two fingers", w: 1336, h: 880, credit: ["The first glove, with three airbags.", "The second glove, with two airbags. The middle finger is free."] },
       { section: "Testing" },
       { text: "Five sighted participants tried OceanFeel blindfolded, in two rounds, before we combined sound and feeling." },
@@ -225,7 +225,7 @@ export const projectPages: Record<string, ProjectPage> = {
       { dot: true, text: "In the second round, the rating for feeling firmness rose from 1.0 to 4.7 out of 5, and for feeling texture from 2.0 to 4.0." },
       { text: "The groups were small, so we read this as early feedback." },
       { section: "Next" },
-      { text: "OceanFeel was selected for further development with OceanX. The next steps are testing with visually impaired visitors, a finger-only wearable that is easier to clean and share, feedback that follows the hand as it moves, and more species." },
+      { text: "OceanFeel was _selected_ for further development ~with OceanX~. The next steps are testing with visually impaired visitors, a finger-only wearable that is easier to clean and share, feedback that follows the hand as it moves, and more species.", note: ["yes!!"], mark: "circle" },
       { src: "/projects/oceanfeel/team.jpg", alt: "The five team members outdoors, holding the models, a laptop, the control box and the glove", w: 2000, h: 1335, credit: "The OceanFeel team with the prototype." },
     ],
   },

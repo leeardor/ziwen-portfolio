@@ -88,16 +88,19 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
 // A text block, as wide as the images so edges line up. With a note, one phrase is
 // underlined by hand and the note sits in the margin beside it.
 function Text({ b }: { b: TextBlock }) {
-  return b.note ? (
+  const copy = b.note ? (
     <TextNote text={b.text} note={b.note} mark={b.mark} sketch={b.sketch} />
-  ) : b.n || b.dot ? (
-    // The number or dot sits in the text column and the lines hang beside it.
-    <div className="flex gap-2">
-      <span className="tabular">{b.n ? `${b.n}.` : "\u2022"}</span>
-      <Copy text={b.text} />
-    </div>
   ) : (
     <Copy text={b.text} />
+  );
+  // The number or dot sits in the text column and the lines hang beside it.
+  return b.n || b.dot ? (
+    <div className="flex gap-2">
+      <span className="tabular">{b.n ? `${b.n}.` : "\u2022"}</span>
+      <div className="min-w-0 flex-1">{copy}</div>
+    </div>
+  ) : (
+    copy
   );
 }
 
