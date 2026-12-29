@@ -90,10 +90,10 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
 function Text({ b }: { b: TextBlock }) {
   return b.note ? (
     <TextNote text={b.text} note={b.note} mark={b.mark} sketch={b.sketch} />
-  ) : b.n ? (
-    // The number sits in the text column and the lines hang beside it.
+  ) : b.n || b.dot ? (
+    // The number or dot sits in the text column and the lines hang beside it.
     <div className="flex gap-2">
-      <span className="tabular">{b.n}.</span>
+      <span className="tabular">{b.n ? `${b.n}.` : "\u2022"}</span>
       <Copy text={b.text} />
     </div>
   ) : (
@@ -205,7 +205,7 @@ export default async function ProjectPage({
                     : prev && "section" in prev
                       ? "mt-4"
                       : "text" in b && prev && "text" in prev
-                        ? "mt-6"
+                        ? b.dot && prev.dot ? "mt-4" : "mt-6"
                         : "mt-12 md:mt-16";
               return (
                 <div key={i} className={gap}>

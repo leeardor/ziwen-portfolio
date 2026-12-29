@@ -25,7 +25,7 @@ export type Video = { video: string; poster?: string; alt: string; note?: Note }
 // note: handwritten lines in the margin about the _underlined_ phrase.
 // mark: how the phrase is marked (default underline; see components/Mark for the meanings).
 // sketch: a small pen drawing in the note instead of (or after) its lines.
-export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch?: "lamp-parts"; n?: number };
+export type TextBlock = { text: string; note?: string[]; mark?: MarkKind; sketch?: "lamp-parts"; n?: number; dot?: true };
 // n: a number in front, when the text names a few main points (1., 2.).
 // section: a small label that opens a group of blocks (Research, Concept, ...), set like the
 // fact labels: Small 13, ink, regular.
@@ -202,17 +202,17 @@ export const projectPages: Record<string, ProjectPage> = {
       { src: "/projects/oceanfeel/interview.jpg", alt: "Jason, in dark glasses, talking across a table with two members of the team", w: 2000, h: 1333, credit: "Our interview with Jason." },
       { text: "Some museums already pair touchable models with audio. The model still feels like the plastic it is printed in, and audio can only describe a texture. Other research shows that a wearable can change how soft or stiff a real object feels. OceanFeel brings the two together." },
       { section: "Concept" },
-      { text: "OceanFeel combines a 3D-printed sea pig, a deep-sea sea cucumber, with a haptic glove and touch-triggered audio. The model gives the shape. The glove adds what hard plastic cannot hold: softness, bumps and *movement*. The audio explains what each part is and what the animal does with it. Visitors choose where to touch, in what order and for how long." },
+      { text: "OceanFeel combines a 3D-printed sea pig, a deep-sea sea cucumber, with a haptic glove and touch-triggered audio. The model gives the shape. The glove adds what hard plastic cannot hold: softness, bumps and movement. The audio explains what each part is and what the animal does with it. Visitors choose where to touch, in what order and for how long." },
       { src: "/projects/oceanfeel/exhibit.jpg", alt: "The whole prototype on white: the large black sea pig model, a small turquoise one, three coral models, the glove, the control box and a laptop", w: 2000, h: 1336, credit: "The final model is the large black one. The small turquoise one was for testing the audio, and the corals were printed for the display." },
       { section: "Design" },
       { n: 1, text: "Touch to listen. Copper tape on the mouth, body and rear senses the finger. One touch starts the description, and it keeps playing after the finger lifts, so visitors can listen while their hands explore the rest of the model." },
       { src: "/projects/oceanfeel/copper.jpg", alt: "Close-up of the black sea pig model, with copper tape on the touch areas", w: 1500, h: 1000 },
-      { n: 2, text: "Touch to feel. The glove turns three processes inside the animal into sensations. Vibration at the mouth represents feeding. Vibration and air pressure along the body represent food moving through it. Air pressure at the rear represents breathing. Each pattern repeats for as long as the finger stays, so visitors decide *how long* to feel it." },
+      { n: 2, text: "Touch to feel. The glove turns three processes inside the animal into sensations. Vibration at the mouth represents feeding. Vibration and air pressure along the body represent food moving through it. Air pressure at the rear represents breathing. Each pattern repeats for as long as the finger stays, so visitors decide how long to feel it." },
       { src: "/projects/oceanfeel/touch.jpg", alt: "A gloved hand exploring the large model, beside the corals and a laptop", w: 2000, h: 1336 },
       { text: "We first built and tested these separately, on two models. The final version is one larger model where they work *together*: a touch starts the description and the feeling at the same time." },
       { text: "The index and ring fingers carry the airbags and motors. The middle finger stays free, to touch the model and trigger each part." },
       { src: "/projects/oceanfeel/feel.jpg", alt: "The haptic glove on the blue model, with a silicone airbag under the index finger and copper tape on the body", w: 2000, h: 1333, credit: "The glove on an earlier, smaller model. The index and ring fingers press through their airbags, while the middle finger touches the copper tape." },
-      { text: "The model and the glove each have their own ESP32, a small microcontroller. The one in the model senses the touch and sends it wirelessly to the one for the glove, which drives two pumps and two vibration motors. The audio plays from a laptop, because sending it over Bluetooth at the same time caused *delays*." },
+      { text: "The model and the glove each have their own ESP32, a small microcontroller. The one in the model senses the touch and sends it wirelessly to the one for the glove, which drives two pumps and two vibration motors. The audio plays from a laptop, because sending it over Bluetooth at the same time caused delays." },
       { demo: "of-wiring", credit: "How the prototype is wired. The ground and 3.3 V lines are left out." },
       { section: "Airbags" },
       { text: "I designed and made the silicone airbags. When one inflates, it puts a layer of air between the finger and the hard model, and the surface feels softer. How soft it feels depends on the amount of air." },
@@ -221,9 +221,9 @@ export const projectPages: Record<string, ProjectPage> = {
       { src: "/projects/oceanfeel/gloves.jpg", alt: "Two gloves side by side: the first with an airbag on three fingers, and the second with tubes to two fingers", w: 1336, h: 880, credit: ["The first glove, with three airbags.", "The second glove, with two airbags. The middle finger is free."] },
       { section: "Testing" },
       { text: "Five sighted participants tried OceanFeel blindfolded, in two rounds, before we combined sound and feeling." },
-      { text: "In the first round, the audio was clear, but the air pressure could barely be felt and the wires limited the hand. We reduced the air leaks and made the pumps and vibration stronger." },
-      { text: "In the second round, the rating for feeling firmness rose from 1.0 to 4.7 out of 5, and for feeling texture from 2.0 to 4.0." },
-      { text: "The groups were small, so we read this as *early feedback*." },
+      { dot: true, text: "In the first round, the audio was clear, but the air pressure could barely be felt and the wires limited the hand. We reduced the air leaks and made the pumps and vibration stronger." },
+      { dot: true, text: "In the second round, the rating for feeling firmness rose from 1.0 to 4.7 out of 5, and for feeling texture from 2.0 to 4.0." },
+      { text: "The groups were small, so we read this as early feedback." },
       { section: "Next" },
       { text: "OceanFeel was selected for further development with OceanX. The next steps are testing with visually impaired visitors, a finger-only wearable that is easier to clean and share, feedback that follows the hand as it moves, and more species." },
       { src: "/projects/oceanfeel/team.jpg", alt: "The five team members outdoors, holding the models, a laptop, the control box and the glove", w: 2000, h: 1335, credit: "The OceanFeel team with the prototype." },
