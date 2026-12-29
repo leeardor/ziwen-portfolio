@@ -21,6 +21,7 @@ import { Voices, Week } from "@/components/within-reach/Research";
 import { Homes as WrHomes, Join, MapAndShare } from "@/components/within-reach/AppScreens";
 import Logic from "@/components/within-reach/Logic";
 import Timeline from "@/components/within-reach/Timeline";
+import { Airbag, Wiring } from "@/components/oceanfeel/Diagrams";
 import VideoPlayer from "@/components/VideoPlayer";
 import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplineName, disciplines, projects } from "@/lib/content";
@@ -52,7 +53,7 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
     <MarginNote note={note}>
       <div className={bare ? undefined : "overflow-hidden rounded-xl border border-hairline"}>
         {"demo" in f ? (
-          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline /> }[f.demo]
+          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline />, "of-wiring": <Wiring />, "of-airbag": <Airbag /> }[f.demo]
         ) : "video" in f ? (
           <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
         ) : f.zoom ? (
@@ -74,7 +75,12 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
           />
         )}
       </div>
-      {credit && <p className="mt-2 text-pretty text-caption">{credit}</p>}
+      {typeof credit === "string" && <p className="mt-2 text-pretty text-caption">{credit}</p>}
+      {Array.isArray(credit) && (
+        <div className="mt-2 grid grid-cols-2 gap-2 text-pretty text-caption">
+          {credit.map((c) => <p key={c}>{c}</p>)}
+        </div>
+      )}
     </MarginNote>
   );
 }

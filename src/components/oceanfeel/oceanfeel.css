@@ -1,0 +1,26 @@
+/* OceanFeel's line drawings: ink lines, and one colour for each kind of wire. */
+.of-wiring { display: grid; gap: 48px; justify-items: center; padding: 32px 16px; }
+.of-wiring figure { width: 100%; max-width: 300px; }
+.of-wiring svg, .of-airbag svg { display: block; width: 100%; height: auto; overflow: visible; }
+.of-wiring figcaption { margin-bottom: 16px; }
+.of-wiring text, .of-airbag text { font-size: 12px; fill: var(--foreground); }
+.of-airbag { display: grid; gap: 48px; justify-items: center; padding: 32px 16px; }
+.of-airbag li { width: 100%; max-width: 240px; }
+.of-airbag p { margin-top: 8px; text-wrap: pretty; }
+@media (min-width: 768px) {
+  .of-wiring { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: space-between; gap: 32px; padding: 32px 24px; }
+  .of-airbag { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; padding: 32px 24px; }
+}
+.of-line, .of-touch, .of-pump, .of-motor, .of-guide, .of-silicone, .of-edge, .of-paper-line { fill: none; stroke: var(--foreground); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.of-guide { stroke-dasharray: 2 4; }
+.of-silicone { stroke-width: 3; }
+.of-touch { stroke: #7a4cc2; stroke-width: 1.5; }
+.of-pump { stroke: #1e88e5; stroke-width: 1.5; }
+.of-motor { stroke: #f2701d; stroke-width: 1.5; }
+.of-body, .of-edge { fill: var(--background); }
+.of-paper { fill: #f2701d; }
+.of-paper-line { stroke: #f2701d; stroke-width: 2; }
+.of-copper { fill: #c9774a; }
+.of-air { fill: #1e88e5; }
+.of-model, .of-dot { fill: var(--foreground); }
+.of-airbag text.of-on { fill: var(--background); }
