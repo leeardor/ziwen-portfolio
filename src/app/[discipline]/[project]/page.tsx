@@ -15,6 +15,10 @@ import Dashboards from "@/components/farmily/Dashboards";
 import Swipe from "@/components/farmily/Swipe";
 import AddProduct from "@/components/farmily/AddProduct";
 import BrandLooks from "@/components/farmily/BrandLooks";
+import Numbers from "@/components/farmily/Numbers";
+import Process from "@/components/farmily/Process";
+import Flow from "@/components/farmily/Flow";
+import Tools from "@/components/farmily/Tools";
 import Growth from "@/components/farmily/Growth";
 import AfterFall from "@/components/within-reach/AfterFall";
 import { Voices, Week } from "@/components/within-reach/Research";
@@ -22,13 +26,16 @@ import { Homes as WrHomes, Join, MapAndShare } from "@/components/within-reach/A
 import Logic from "@/components/within-reach/Logic";
 import Timeline from "@/components/within-reach/Timeline";
 import { Airbag, Wiring } from "@/components/oceanfeel/Diagrams";
+import LoopVideo from "@/components/LoopVideo";
 import VideoPlayer from "@/components/VideoPlayer";
+import { phoneSrc } from "@/lib/phone-src";
 import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplineName, disciplines, projects } from "@/lib/content";
 import {
   type Demo,
   type Figure,
   type TextBlock,
+  type Loop,
   type Video,
   projectPages,
 } from "@/lib/project-pages";
@@ -44,7 +51,7 @@ export function generateStaticParams() {
 // framed by a 1px hairline with 12px corners; Ziwen's handwritten note sits in the right
 // margin (from 1280px) or under it. Videos wait for a click and play with sound. A credit
 // (figures from the paper) sits under the frame in Caption 12, ink like the rest.
-function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean }) {
+function Shot({ f, priority }: { f: Figure | Video | Loop | Demo; priority?: boolean }) {
   const note = "note" in f ? f.note : undefined;
   const credit = "credit" in f ? f.credit : undefined;
   // The timeline is part of the text, so it has no frame.
@@ -53,26 +60,32 @@ function Shot({ f, priority }: { f: Figure | Video | Demo; priority?: boolean })
     <MarginNote note={note}>
       <div className={bare ? undefined : "overflow-hidden rounded-xl border border-hairline"}>
         {"demo" in f ? (
-          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline />, "of-wiring": <Wiring />, "of-airbag": <Airbag /> }[f.demo]
+          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "farmily-tools": <Tools />, "farmily-process": <Process />, "farmily-flow": <Flow />, "farmily-flow-farmer": <Flow side="farmer" />, "farmily-numbers": <Numbers />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline />, "of-wiring": <Wiring />, "of-airbag": <Airbag /> }[f.demo]
+        ) : "loop" in f ? (
+          <LoopVideo src={f.loop} poster={f.poster} alt={f.alt} w={f.w} h={f.h} />
         ) : "video" in f ? (
           <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
         ) : f.zoom ? (
           <ZoomImage src={f.src} alt={f.alt} to={f.zoom} />
         ) : (
+          <picture>
+          {/* Phones get a copy at their own pixel width (scripts/phone-images.mjs). */}
+          <source media="(max-width: 767px)" srcSet={phoneSrc(f.src)} type="image/webp" />
           <Image
             src={f.src}
             alt={f.alt}
             width={f.w ?? 1512}
             height={f.h ?? 982}
-            priority={priority}
             // All load up front (a handful per page), so Safari does not stop to fetch and
             // decode an image mid-scroll, which made scrolling stutter.
-            loading={priority ? undefined : "eager"}
+            loading="eager"
+            fetchPriority={priority ? "high" : "low"}
             // Served as exported (2x screens, about 3000px wide): resized copies made small
             // interface text soft, especially in Safari.
             unoptimized
             className="block h-auto w-full"
           />
+          </picture>
         )}
       </div>
       {typeof credit === "string" && <p className="mt-2 text-pretty text-caption">{credit}</p>}
@@ -138,6 +151,20 @@ export default async function ProjectPage({
                       <ul>
                         {page.skills.map((k) => (
                           <li key={k}>{k}</li>
+                        ))}
+                      </ul>
+                    ),
+                  },
+                ]
+              : []),
+            ...(page.tools
+              ? [
+                  {
+                    label: "Tools",
+                    value: (
+                      <ul>
+                        {page.tools.map((t) => (
+                          <li key={t}>{t}</li>
                         ))}
                       </ul>
                     ),

@@ -1,20 +1,21 @@
 import { Archivo, Bree_Serif, Bricolage_Grotesque, Caprasimo, Figtree, Fraunces, Instrument_Sans } from "next/font/google";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import "./farmily.css";
 
 // Farmily's own type (team final presentation, slide 9): Bricolage Grotesque for titles and
 // numbers, Figtree for body and controls. The three brand looks use the display faces of the
-// prototype's themes (Figma "Brand v3 / Pick a look"). Only these demos use them;
+// prototype's themes (Figma "Brand v3 / Pick a look"). Only these demos use them, and every
+// project shares one route, so preloading would send them to all project pages;
 // the browser fetches a face only when text in it is on screen.
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--fm-head", weight: ["500", "600", "700"] });
-const figtree = Figtree({ subsets: ["latin"], variable: "--fm-body", weight: ["400", "500", "600"] });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--fm-fraunces", axes: ["SOFT", "opsz"] });
-const caprasimo = Caprasimo({ subsets: ["latin"], variable: "--fm-caprasimo", weight: "400" });
-const archivo = Archivo({ subsets: ["latin"], variable: "--fm-archivo", axes: ["wdth"] });
+const bricolage = Bricolage_Grotesque({ preload: false, subsets: ["latin"], variable: "--fm-head", weight: ["500", "600", "700"] });
+const figtree = Figtree({ preload: false, subsets: ["latin"], variable: "--fm-body", weight: ["400", "500", "600"] });
+const fraunces = Fraunces({ preload: false, subsets: ["latin"], variable: "--fm-fraunces", axes: ["SOFT", "opsz"] });
+const caprasimo = Caprasimo({ preload: false, subsets: ["latin"], variable: "--fm-caprasimo", weight: "400" });
+const archivo = Archivo({ preload: false, subsets: ["latin"], variable: "--fm-archivo", axes: ["wdth"] });
 // Orchard warmth sets everything that is not the farm name in Instrument Sans.
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--fm-instrument", weight: ["600"] });
+const instrument = Instrument_Sans({ preload: false, subsets: ["latin"], variable: "--fm-instrument", weight: ["600"] });
 // The first farmer dashboard (version 1, team final presentation slide 24) was set in a slab serif.
-const bree = Bree_Serif({ subsets: ["latin"], variable: "--fm-bree", weight: "400" });
+const bree = Bree_Serif({ preload: false, subsets: ["latin"], variable: "--fm-bree", weight: "400" });
 
 // The frame every Farmily demo sits in: like the demos on emilkowal.ski, one real piece of the
 // product rebuilt in code, centred on the page colour inside the usual hairline frame.
@@ -106,4 +107,22 @@ export function useLookAround(on = true) {
     return () => window.clearTimeout(t);
   }, [on, k]);
   return on ? LOOP[k][0] : "Center";
+}
+
+// A graphic that starts when it is scrolled to. `on` stays true after the first time; `live` is
+// true only while it is on screen, so a loop stops when nobody can see it.
+export function useSeen<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [live, setLive] = useState(false);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver(([e]) => {
+      setLive(e.isIntersecting);
+      if (e.isIntersecting) setOn(true);
+    }, { threshold: 0.4 });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return { ref, on, live };
 }

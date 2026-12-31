@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { type Keyword, usePreview } from "./preview";
 
 // Plain text, a highlighted keyword link, or { em } for the one Garamond italic phrase a
@@ -20,6 +21,18 @@ const isKeyword = (p: Part | undefined): p is { keyword: Keyword } =>
 // The Notes-mode paragraph used on the home page and the discipline pages.
 export default function KeywordParagraph({ parts }: { parts: Part[] }) {
   const { show, move, hide, box } = usePreview();
+
+  // Where there is a mouse, fetch the hover pictures once the page has loaded, so the first
+  // hover shows its picture at once. Phones never show them and never fetch them.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    const fetchAll = () => parts.forEach((p) => {
+      if (isKeyword(p) && p.keyword.image) new Image().src = p.keyword.image;
+    });
+    if (document.readyState === "complete") return fetchAll();
+    window.addEventListener("load", fetchAll, { once: true });
+    return () => window.removeEventListener("load", fetchAll);
+  }, [parts]);
 
   // The word before a keyword is glued to it, unless it ends a sentence: a keyword that
   // starts a sentence may begin a line on its own.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DemoStage, Sprout, useLookAround } from "./shared";
 import { Icon, type IconName } from "./icons";
 import "./farmily.css";
@@ -714,9 +714,20 @@ type Side = { name: string; aria: string; body: ReactNode; live?: string };
 function LiveScreen({ src, title, children }: { src: string; title: string; children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [url, setUrl] = useState<string>();
-  useEffect(() => setUrl(src), [src]);
+  // It also waits until its phone is about to be seen: each one is a whole app, and on a narrow
+  // screen the second phone is hidden until it is chosen.
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setUrl(src);
+      io.disconnect();
+    }, { rootMargin: "300px 0px" });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, [src]);
   return (
-    <div className="fm-live">
+    <div ref={ref} className="fm-live">
       <div className="fm-live-under" aria-hidden={ready}>
         {children}
       </div>

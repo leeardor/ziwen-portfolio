@@ -692,3 +692,90 @@
   .fm-ap-body, .fm-bl-track, .fm-bl-tabs i { transition: none; }
   .fm-bl-panel, .fm-bl-tune { animation: none; }
 }
+
+/* Process: the steps as a list, with something real from the current step beside it (above it on phones). */
+.fm-steps, .fm-counts { width: 100%; list-style: none; }
+.fm-steps { display: grid; gap: 16px; }
+.fm-steps-view { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; }
+.fm-steps-view::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(18 18 18 / 0.08); }
+.fm-steps-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; opacity: 0; transition: opacity 200ms var(--fm-ease), visibility 200ms; }
+.fm-steps-view img.on { visibility: visible; opacity: 1; }
+.fm-steps ol { list-style: none; min-height: 316px; }
+.fm-steps button { display: flex; align-items: baseline; width: 100%; height: 44px; padding: 0; text-align: left; cursor: pointer; font-family: var(--fm-head), sans-serif; font-weight: 600; font-size: 20px; line-height: 44px; letter-spacing: -0.01em; color: #6b6b6b; transition: color 200ms var(--fm-ease); }
+.fm-steps button span { flex: none; width: 24px; font-family: var(--fm-body), sans-serif; font-weight: 500; font-size: 13px; letter-spacing: 0; }
+.fm-steps li.on button { color: var(--fm-ink); }
+.fm-steps-more { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 200ms var(--fm-ease), opacity 200ms var(--fm-ease), visibility 200ms; }
+.fm-steps li.on .fm-steps-more { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.fm-steps-more p { overflow: hidden; min-height: 0; padding-left: 24px; font-size: 15px; line-height: 20px; text-wrap: pretty; }
+.fm-steps-more p::after { content: ""; display: block; height: 12px; }
+
+.fm-counts { display: grid; gap: 24px; }
+.fm-counts li { display: grid; grid-template-columns: 72px 1fr; align-items: center; }
+.fm-counts-n { font-family: var(--fm-head), sans-serif; font-weight: 600; font-size: 44px; line-height: 48px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fm-counts-name { font-size: 15px; line-height: 20px; font-weight: 500; }
+.fm-counts-who { margin-top: 2px; font-size: 13px; line-height: 18px; text-wrap: pretty; }
+
+@container fm-stage (min-width: 480px) {
+  .fm-steps { grid-template-columns: 176px 1fr; gap: 24px; }
+  .fm-steps-view { order: 1; align-self: start; }
+  .fm-steps ol { min-height: 292px; margin-top: -8px; }
+  .fm-steps button { height: 36px; line-height: 36px; }
+  .fm-steps-more p { font-size: 13px; line-height: 18px; }
+  .fm-counts { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .fm-counts li { display: block; padding-right: 16px; }
+  .fm-counts-n { margin-bottom: 8px; font-size: 56px; line-height: 60px; }
+}
+
+/* Made with AI: a 320 x 278 board, 1.3 times larger on wide screens. Small orange dots leave the
+   team, reach the AI, go on to Figma and GitHub, then from GitHub to Vercel. */
+.fm-made { width: 320px; height: 278px; margin-inline: -8px; }
+.fm-made-board { position: relative; width: 320px; height: 278px; transform-origin: 0 0; font-size: 12px; line-height: 16px; font-weight: 500; }
+.fm-made-lines { position: absolute; inset: 0; width: 320px; height: 278px; fill: none; stroke: #94d9ae; stroke-width: 2; stroke-linecap: round; }
+.fm-made-us { position: absolute; left: 50%; top: 4px; translate: -50% 0; width: 164px; height: 36px; border-radius: 12px; background: var(--fm-dark); color: #fcfcfa; font-family: var(--fm-head), sans-serif; font-weight: 600; font-size: 12px; line-height: 36px; text-align: center; white-space: nowrap; }
+/* As wide as the bar above; the icons sit 28px from each side and from each other. Corners: 12px on
+   screen, as the card around the graphic. */
+.fm-made-ai { position: absolute; left: 78px; top: 76px; width: 164px; height: 98px; display: flex; justify-content: space-evenly; padding-top: 20px; box-shadow: inset 0 0 0 1.5px var(--fm-green); border-radius: 12px; background: var(--fm-card); }
+.fm-made-ai div { width: 40px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fm-made-tool { position: absolute; top: 214px; translate: -50% 0; display: grid; justify-items: center; gap: 6px; }
+/* Small light app icons with a little depth: a faint shade towards the bottom and a soft shadow. */
+.fm-app { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9px; background: linear-gradient(180deg, #fcfcfa, #f3f3f1); box-shadow: 0 0 0 0.5px rgb(18 18 18 / 0.12), 0 1px 1px rgb(18 18 18 / 0.05), 0 3px 6px -2px rgb(18 18 18 / 0.12); }
+.fm-made-dot { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--fm-orange); offset-rotate: 0deg; opacity: 0; }
+.fm-made-d1 { offset-path: path("M160 40V76"); }
+.fm-made-d2 { offset-path: path("M160 174C160 202 64 186 64 214"); }
+.fm-made-d3 { offset-path: path("M160 174V214"); }
+.fm-made-d4 { offset-path: path("M180 234H236"); }
+.fm-made-live .fm-made-d1 { animation: fm-go-1 4s linear infinite; }
+.fm-made-live .fm-made-d2, .fm-made-live .fm-made-d3 { animation: fm-go-2 4s linear infinite; }
+.fm-made-live .fm-made-d4 { animation: fm-go-3 4s linear infinite; }
+@keyframes fm-go-1 { 0% { offset-distance: 0%; opacity: 0; } 3% { opacity: 1; } 17% { opacity: 1; } 20%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes fm-go-2 { 0%, 28% { offset-distance: 0%; opacity: 0; } 31% { opacity: 1; } 52% { opacity: 1; } 55%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes fm-go-3 { 0%, 62% { offset-distance: 0%; opacity: 0; } 65% { opacity: 1; } 82% { opacity: 1; } 85%, 100% { offset-distance: 100%; opacity: 0; } }
+@container fm-stage (min-width: 480px) {
+  .fm-made { width: 416px; height: 361px; margin-inline: 0; }
+  .fm-made-board { transform: scale(1.3); font-size: 10.5px; line-height: 14px; }
+  .fm-made-us, .fm-made-ai { border-radius: 9.25px; }
+  .fm-app { border-radius: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-made-dot { display: none; }
+}
+
+/* The dotted canvas behind the flows and the AI graphic. */
+.fm-stage:has(.fm-flow, .fm-made) { background: radial-gradient(circle, rgb(18 18 18 / 0.1) 0.75px, transparent 1px) 0 0 / 16px 16px; }
+
+/* The two flows: the Figma screens on one canvas, which fills the card and pans sideways when it is
+   wider than the card. Dark is the main path. */
+.fm-stage:has(.fm-flow) { padding: 0; }
+.fm-flow { width: 100%; overflow-x: auto; }
+.fm-flow:focus-visible { outline: 2px solid var(--fm-ink); outline-offset: -4px; }
+.fm-flow-board { position: relative; width: 584px; height: 585px; margin: 0 auto; }
+.fm-flow-board svg { position: absolute; inset: 0; }
+.fm-flow-board path { opacity: 0; transition: opacity 200ms var(--fm-ease) 1000ms; stroke-linecap: round; stroke-linejoin: round; }
+.fm-flow-board marker path { opacity: 1; }
+.fm-flow.on path { opacity: 1; }
+.fm-flow .side { stroke: #94d9ae; stroke-width: 1.5; }
+.fm-flow .main { stroke: var(--fm-dark); stroke-width: 2; }
+.fm-flow figure { position: absolute; width: 64px; margin: 0; }
+.fm-flow figcaption { height: 20px; font-weight: 500; font-size: 11px; line-height: 16px; white-space: nowrap; }
+.fm-flow figure div { width: 64px; height: 139px; border-radius: 8px; overflow: hidden; background: var(--fm-screen); box-shadow: 0 0 0 1px rgb(18 18 18 / 0.1); }
+.fm-flow img { max-width: none; height: 139px; }

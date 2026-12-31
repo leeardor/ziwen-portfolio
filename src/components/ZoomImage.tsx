@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { phoneSrc } from "@/lib/phone-src";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 
 // A whole-screen image that moves in on the part the text talks about, so small interface
@@ -167,6 +168,8 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
         !fine ? "" : !zoomed ? "cursor-zoom-in" : dragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >
+      <picture>
+      <source media="(max-width: 767px)" srcSet={phoneSrc(src)} type="image/webp" />
       <Image
         src={src}
         alt={fine ? "" : alt}
@@ -174,6 +177,7 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
         height={1964}
         unoptimized // full resolution, so the detail stays sharp when zoomed in
         loading="eager"
+        fetchPriority="low"
         draggable={false}
         onTransitionEnd={() => {
           if (!zoomed) setRest(true);
@@ -189,6 +193,7 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
               }
         }
       />
+      </picture>
     </div>
   );
 }

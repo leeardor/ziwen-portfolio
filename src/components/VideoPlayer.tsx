@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // A project video that waits to be played: the poster with a plain play icon in the middle
 // (a 1px ink outline on paper, like the Top pill; outline and triangle turn rose on hover). Clicking it plays the video with sound and hands over to the browser's
-// own controls. Nothing loads but the poster and the video's first bytes until then.
+// own controls. Nothing loads but the poster until then.
 export default function VideoPlayer({ src, poster, alt }: { src: string; poster?: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -28,7 +28,7 @@ export default function VideoPlayer({ src, poster, alt }: { src: string; poster?
         src={src}
         poster={poster}
         aria-label={alt}
-        preload="metadata"
+        preload={poster ? "none" : "metadata"}
         playsInline
         controls={started}
         className="block h-auto w-full"

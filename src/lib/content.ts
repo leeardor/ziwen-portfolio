@@ -8,22 +8,23 @@ export type Discipline = {
   label: string; // the highlighted word in the home intro
   name?: string; // the discipline's name everywhere else (list, page title, facts); defaults to the label
   preview: string; // fallback colour while the image loads
-  image: string; // keyword fill and hover preview (temporary crops from the 2026 PDFs)
+  image: string; // hover preview (temporary crops from the 2026 PDFs)
+  chip: string; // keyword fill: the middle strip of the image, small
 };
 
 export const disciplines: Record<string, Discipline> = {
-  brand: { slug: "brand", label: "brand identities", preview: "#2E3A33", image: "/keywords/brand.jpg" },
-  "art-direction": { slug: "art-direction", label: "campaigns", name: "Art direction", preview: "#3A2F2B", image: "/keywords/art-direction.jpg" },
-  production: { slug: "production", label: "productions", preview: "#26303D", image: "/keywords/production.jpg" },
+  brand: { slug: "brand", label: "brand identities", preview: "#2E3A33", image: "/keywords/brand.jpg", chip: "/keywords/brand-chip.webp" },
+  "art-direction": { slug: "art-direction", label: "campaigns", name: "Art direction", preview: "#3A2F2B", image: "/keywords/art-direction.jpg", chip: "/keywords/art-direction-chip.webp" },
+  production: { slug: "production", label: "productions", preview: "#26303D", image: "/keywords/production.jpg", chip: "/keywords/production-chip.webp" },
   "products-and-research": {
     slug: "products-and-research",
     label: "products and research",
-    preview: "#074226", image: "/keywords/products-and-research.jpg",
+    preview: "#074226", image: "/keywords/products-and-research.jpg", chip: "/keywords/products-and-research-chip.webp",
   },
 };
 
 export const disciplineKeyword = (d: Discipline): Keyword => ({
-  label: d.label, href: `/${d.slug}`, preview: d.preview, image: d.image, caption: disciplineName(d),
+  label: d.label, href: `/${d.slug}`, preview: d.preview, image: d.image, chip: d.chip, caption: disciplineName(d),
 });
 
 // "Art direction", "Brand identities": the name shown for a discipline outside the home sentence.
@@ -38,12 +39,12 @@ export type Project = {
 };
 
 export const projects: Record<string, Project> = {
-  farmily: { slug: "farmily", title: "Farmily", discipline: "products-and-research", preview: "#074226", image: "/projects/farmily.jpg", chip: "/projects/farmily-chip.jpg", type: "AI / Strategy / Brand & UX/UI Design", context: "NUS", year: "2026" },
-  "check-in": { slug: "check-in", title: "Check-in", discipline: "products-and-research", preview: "#FAFAFA", image: "/projects/check-in-preview-paper.png", light: true, chip: "/projects/check-in-chip.jpg", wash: 0.55, type: "AI / Strategy / UX/UI Design", context: "NUS", year: "2026" },
-  "within-reach": { slug: "within-reach", title: "Within Reach", discipline: "products-and-research", preview: "#263A4A", image: "/projects/within-reach-magnetic.jpg", chip: "/projects/within-reach-chip.jpg", type: "Strategy / Product Concept / UX/UI Design", context: "NUS", year: "Ongoing" },
-  oceanfeel: { slug: "oceanfeel", title: "OceanFeel", discipline: "products-and-research", preview: "#1F2F3D", image: "/projects/oceanfeel-glove.jpg", chip: "/projects/oceanfeel-chip.jpg", ink: true, type: "Experience Design", context: "NUS / OceanX", year: "2026" },
-  mediatek: { slug: "mediatek", title: "MediaTek", discipline: "products-and-research", preview: "#3A3328", image: "/projects/mediatek.jpg", type: "Business Strategy", context: "NUS / MediaTek", year: "2026" },
-  "enigma-paper": { slug: "enigma-paper", title: "paper", discipline: "products-and-research", preview: "#393A37", image: "/projects/enigma-paper-preview.jpg", chip: "/projects/enigma-paper-chip.jpg", wash: 0.6, plain: true, type: "Perception Research", context: "Kyushu University / Journal of Illusion", year: "2025–2026" },
+  farmily: { slug: "farmily", title: "Farmily", discipline: "products-and-research", preview: "#074226", image: "/projects/farmily.jpg", chip: "/projects/farmily-chip.webp", type: "AI / Strategy / Brand & UX/UI Design", context: "NUS", year: "2026" },
+  "check-in": { slug: "check-in", title: "Check-in", discipline: "products-and-research", preview: "#FAFAFA", image: "/projects/check-in-preview-paper.png", light: true, chip: "/projects/check-in-chip.webp", wash: 0.55, type: "AI / Strategy / UX/UI Design", context: "NUS", year: "2026" },
+  "within-reach": { slug: "within-reach", title: "Within Reach", discipline: "products-and-research", preview: "#263A4A", image: "/projects/within-reach-magnetic.jpg", chip: "/projects/within-reach-chip.webp", type: "Strategy / Product Concept / UX/UI Design", context: "NUS", year: "Ongoing" },
+  oceanfeel: { slug: "oceanfeel", title: "OceanFeel", discipline: "products-and-research", preview: "#1F2F3D", image: "/projects/oceanfeel-glove.jpg", chip: "/projects/oceanfeel-chip.webp", ink: true, type: "Experience Design", context: "NUS / OceanX", year: "2026" },
+  mediatek: { slug: "mediatek", title: "MediaTek", discipline: "products-and-research", preview: "#3A3328", image: "/projects/mediatek.jpg", chip: "/projects/mediatek-chip.webp", type: "Business Strategy", context: "NUS / MediaTek", year: "2026" },
+  "enigma-paper": { slug: "enigma-paper", title: "paper", discipline: "products-and-research", preview: "#393A37", image: "/projects/enigma-paper-preview.jpg", chip: "/projects/enigma-paper-chip.webp", wash: 0.6, plain: true, type: "Perception Research", context: "Kyushu University / Journal of Illusion", year: "2025–2026" },
 };
 
 const project = (slug: string): { keyword: Keyword } => {

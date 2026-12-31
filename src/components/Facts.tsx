@@ -48,7 +48,7 @@ export default function Facts({
       </aside>
       <article className="col-span-4 md:col-span-10 md:col-start-2 xl:col-span-6 xl:col-start-4 xl:row-start-1">
         {title}
-        <div ref={row} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-x-6">
+        <div ref={row} className={`mt-8 grid grid-cols-2 gap-x-4 gap-y-6 md:gap-x-6 ${facts.length > 4 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
           {facts.map(item)}
         </div>
         <div className="mt-8 border-t border-hairline pt-8">{children}</div>

@@ -28,7 +28,7 @@ export const LEAF = "M12 21v-9M12 14c-4.5 0-7-2.3-7-6.5 4.5 0 7 2.3 7 6.5ZM12 11
 
 // Within Reach's own type (Figma "Within Reach" > Fonts). Only the phone screens use it; labels
 // around them are the site's.
-const dm = DM_Sans({ subsets: ["latin"], variable: "--wr-font" });
+const dm = DM_Sans({ preload: false, subsets: ["latin"], variable: "--wr-font" });
 
 // A phone at the size of the Farmily ones. Screens keep their Figma size (390 wide) and are scaled
 // with zoom, so every size in the CSS is Figma's own.
