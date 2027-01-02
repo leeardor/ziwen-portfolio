@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 // A silent screen recording that plays on a loop while it is on screen and rests when it is
 // not. A click (or Enter) pauses it and plays it again. With reduced motion it waits on the
-// poster for that click. Nothing loads but the poster until it is reached.
-export default function LoopVideo({ src, poster, alt, w, h }: { src: string; poster: string; alt: string; w: number; h: number }) {
+// poster for that click. Nothing loads but the poster until it is reached. `startAt` is how much
+// of it must be visible before it plays.
+export default function LoopVideo({ src, poster, alt, w, h, startAt = 0.35 }: { src: string; poster: string; alt: string; w: number; h: number; startAt?: number }) {
   const ref = useRef<HTMLVideoElement>(null);
   const held = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -20,14 +21,14 @@ export default function LoopVideo({ src, poster, alt, w, h }: { src: string; pos
         if (!e.isIntersecting) v.pause();
         else if (!held.current) v.play().catch(() => {});
       },
-      { threshold: 0.35 },
+      { threshold: startAt },
     );
     io.observe(v);
     return () => {
       io.disconnect();
       v.pause();
     };
-  }, []);
+  }, [startAt]);
 
   const toggle = () => {
     const v = ref.current;
