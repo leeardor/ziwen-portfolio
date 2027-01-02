@@ -20,7 +20,7 @@ export type Figure = { src: string; alt: string; note?: Note; zoom?: Zoom; credi
 // Farmily's demos rebuild one real piece of the prototype each, in the manner of the demos on
 // emilkowal.ski: the two homes, the visual identity, Sprout, brand looks, Ask Sprout, and the
 // sales projection (see components/farmily).
-export type Demo = { demo: "enigma" | "farmily-homes" | "farmily-identity" | "farmily-character" | "farmily-dashboards" | "farmily-swipe" | "farmily-brand" | "farmily-sprout" | "farmily-growth" | "farmily-add" | "farmily-tools" | "farmily-process" | "farmily-flow" | "farmily-flow-farmer" | "farmily-numbers" | "wr-voices" | "wr-week" | "wr-logic" | "wr-join" | "wr-homes" | "wr-map" | "wr-fall" | "wr-timeline" | "of-wiring" | "of-airbag"; credit?: string };
+export type Demo = { demo: "mt-people" | "mt-loss" | "mt-hub" | "mt-quotes" | "mt-heard" | "mt-truck" | "mt-results" | "mt-narrowing" | "mt-ratings" | "mt-cash" | "mt-split" | "enigma" | "farmily-homes" | "farmily-identity" | "farmily-character" | "farmily-dashboards" | "farmily-swipe" | "farmily-brand" | "farmily-sprout" | "farmily-growth" | "farmily-add" | "farmily-tools" | "farmily-process" | "farmily-flow" | "farmily-flow-farmer" | "farmily-numbers" | "wr-voices" | "wr-week" | "wr-logic" | "wr-join" | "wr-homes" | "wr-map" | "wr-fall" | "wr-timeline" | "of-wiring" | "of-airbag"; credit?: string };
 export type Video = { video: string; poster?: string; alt: string; note?: Note };
 // loop: a silent screen recording that plays by itself while it is on screen.
 export type Loop = { loop: string; poster: string; alt: string; w: number; h: number; credit?: string };
@@ -193,6 +193,51 @@ export const projectPages: Record<string, ProjectPage> = {
       { section: "Next" },
       { text: "Next semester we will ask families to wear a band for six weeks, to see if they keep it on. We are also thinking about small everyday uses, like sending each other a light buzz." },
       { demo: "wr-timeline" },
+    ],
+  },
+  mediatek: {
+    // Structure from the team's final presentation (MT5920, v2). The business figures are from the
+    // final report, which replaced the presentation's plan for a new chip. 60 interviews: Ziwen,
+    // 2027-01-02 (the last ones were never added to the slides). The notes are drafted from Ziwen's reflection.
+    context: "NUS / MediaTek",
+    skills: ["User research", "Market analysis", "Business strategy", "Storytelling", "Deck design"],
+    // The team's final report. It names interviewees and says 57 interviews: see Ziwen before it goes live.
+    links: [{ label: "Report", href: "/projects/mediatek/MediaTek-report.pdf" }],
+    // Text and numbers follow the final report. 60 interviews: Ziwen, 2 Jan 2027 (the report lists 57).
+    // Notes hold only what the text does not say, from Ziwen's own reflection paper.
+    intro: [
+      "MediaTek makes chips for phones and smart devices. For MT5920 at NUS, our team of five looked for a new use for its existing Genio chips. We proposed equipment monitoring for heavy industry, starting with mining trucks.",
+      "I worked on strategy: choosing the opportunity, positioning it, and planning how MediaTek would reach customers.",
+    ],
+    story: [
+      { section: "Research" },
+      { demo: "mt-people" },
+      { text: "people interviewed, in mining, industry, agriculture, semiconductors, automotive and investment, and at MediaTek. _The interviews_ shaped two decisions: which problem to work on, and how MediaTek could reach the people who have it.", note: ["at first I asked a teammate", "to join mine, in case I asked", "the wrong questions.", "later I ran them myself"] },
+      { demo: "mt-heard", credit: "Words from four of the interviews, and the decision each one led to." },
+      { section: "Choosing a market" },
+      { text: "We started from what MediaTek\u2019s chips can already do, and looked for a problem they could solve. We screened the ideas by customer need, market potential, difficulty and fit with MediaTek." },
+      { demo: "mt-narrowing" },
+      { text: "We rated the last three side by side. The need for _AR glasses_ was unclear, and it was hard to tell how much farms could pay. Industrial equipment rated highest.", note: ["AR was the only one", "I knew a little about,", "so I guessed everyone", "was already doing it"] },
+      { demo: "mt-ratings", credit: "Our ratings of market potential." },
+      { text: "Mining gave us a specific problem. One truck failure caused three to four days of disruption, and one bearing failure in a plant meant months of reduced capacity. We chose trucks because a fleet has many similar machines, so a design can be tested on a few and then used on the rest." },
+      { section: "The problem" },
+      { demo: "mt-loss", credit: "Cost of unplanned downtime, estimated by Siemens. Photo: Peabody Energy, CC BY 3.0." },
+      { text: "Mines already collect data from their equipment, but the warnings can come too late or be hard to read. Sensors leave blind spots, their signals sit in separate systems, and remote sites can\u2019t always count on a connection." },
+      { demo: "mt-quotes" },
+      { section: "The idea" },
+      { text: "We proposed a small hub that links the sensors a truck already has and looks for early signs of failure. MediaTek would supply the modules inside it, made with its existing chips. Computer makers would build them into a rugged device, and equipment makers would develop the monitoring software." },
+      { demo: "mt-hub", credit: "Concept image of the hub and the modules inside it." },
+      { section: "Business" },
+      { text: "MediaTek would sell a $640 set of modules for each truck. For the mine, that is about the cost of 15 minutes of downtime on one truck." },
+      { demo: "mt-truck", credit: "What each company earns from one truck, and what the mine saves. Estimates from our financial model." },
+      { text: "Our first plan assumed a new $60M chip. After more interviews, we rebuilt it around the chips MediaTek already has. We also compared selling chips alone with selling modules. In 2031, chips would bring in $6.5M and modules $50.7M, and only the modules would pay back within seven years." },
+      { demo: "mt-results", credit: "The plan over seven years, before tax." },
+      { demo: "mt-cash", credit: "Running total of money in and out, in US dollars. Estimates from our financial model." },
+      { text: "Market share was the number we could confirm least, so we tested it. With 40% less share than planned, the plan still just covers its costs." },
+      { section: "Conclusion" },
+      { text: "Mining is where to start, and _the growth is outside it_. In 2031 mining would bring in $1.9M of the $50.7M. The rest would come from construction and other heavy industry, using the same modules.", note: ["a costly problem for the mine", "looked like a big market to us,", "until we did the numbers"] },
+      { demo: "mt-split", credit: "Projected sales in 2031. Estimates from our financial model." },
+      { text: "We recommended a $4M investment in two stages. The first $2.5M tests whether the hardware survives heat, cold and vibration, and whether the warnings are accurate. The next $1.5M pays for a trial on 10 to 20 trucks at one mine. Each stage has to pass before the next one starts." },
     ],
   },
   oceanfeel: {

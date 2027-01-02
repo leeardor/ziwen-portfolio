@@ -4,7 +4,9 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import sharp from "sharp";
 
-const srcs = [...readFileSync("src/lib/project-pages.ts", "utf8").matchAll(/src: "(\/[^"]+\.(?:jpg|png))"/g)].map((m) => m[1]);
+// The MediaTek figures hold one photo of their own (the mine).
+const files = ["src/lib/project-pages.ts", "src/components/mediatek/Figures.tsx"];
+const srcs = [...files.map((f) => readFileSync(f, "utf8")).join("").matchAll(/src[:=] ?"(\/[^"]+\.(?:jpg|png))"/g)].map((m) => m[1]);
 await Promise.all(
   [...new Set(srcs)].map(async (src) => {
     const from = `public${src}`;

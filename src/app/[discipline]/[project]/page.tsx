@@ -26,6 +26,7 @@ import { Homes as WrHomes, Join, MapAndShare } from "@/components/within-reach/A
 import Logic from "@/components/within-reach/Logic";
 import Timeline from "@/components/within-reach/Timeline";
 import { Airbag, Wiring } from "@/components/oceanfeel/Diagrams";
+import { Cash, Count, Heard, Hub, Loss, Narrowing, Quotes, Ratings, Results, Split, Truck } from "@/components/mediatek/Figures";
 import LoopVideo from "@/components/LoopVideo";
 import VideoPlayer from "@/components/VideoPlayer";
 import { phoneSrc } from "@/lib/phone-src";
@@ -54,13 +55,13 @@ export function generateStaticParams() {
 function Shot({ f, priority }: { f: Figure | Video | Loop | Demo; priority?: boolean }) {
   const note = "note" in f ? f.note : undefined;
   const credit = "credit" in f ? f.credit : undefined;
-  // The timeline is part of the text, so it has no frame.
-  const bare = "demo" in f && f.demo === "wr-timeline";
+  // The timeline, big numbers and quotes are part of the text, so they have no frame.
+  const bare = "demo" in f && ["wr-timeline", "mt-people", "mt-quotes"].includes(f.demo);
   return (
     <MarginNote note={note}>
       <div className={bare ? undefined : "overflow-hidden rounded-xl border border-hairline"}>
         {"demo" in f ? (
-          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "farmily-tools": <Tools />, "farmily-process": <Process />, "farmily-flow": <Flow />, "farmily-flow-farmer": <Flow side="farmer" />, "farmily-numbers": <Numbers />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline />, "of-wiring": <Wiring />, "of-airbag": <Airbag /> }[f.demo]
+          { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "farmily-tools": <Tools />, "farmily-process": <Process />, "farmily-flow": <Flow />, "farmily-flow-farmer": <Flow side="farmer" />, "farmily-numbers": <Numbers />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline />, "mt-people": <Count to={60} />, "mt-loss": <Loss />, "mt-hub": <Hub />, "mt-quotes": <Quotes />, "mt-heard": <Heard />, "mt-truck": <Truck />, "mt-results": <Results />, "mt-narrowing": <Narrowing />, "mt-ratings": <Ratings />, "mt-cash": <Cash />, "mt-split": <Split />, "of-wiring": <Wiring />, "of-airbag": <Airbag /> }[f.demo]
         ) : "loop" in f ? (
           <LoopVideo src={f.loop} poster={f.poster} alt={f.alt} w={f.w} h={f.h} />
         ) : "video" in f ? (
@@ -229,14 +230,18 @@ export default async function ProjectPage({
               const prev = page.story[i - 1];
               const gap =
                 i === 0
-                  ? ""
+                  ? project === "mediatek" ? "mt-16 md:mt-24" : "" // opens with a section
                   : "section" in b
                     ? "mt-16 md:mt-24"
                     : prev && "section" in prev
                       ? "mt-4"
                       : "text" in b && prev && "text" in prev
                         ? b.dot && prev.dot ? "mt-4" : "mt-6"
-                        : "mt-12 md:mt-16";
+                        : b && "demo" in b && b.demo === "mt-quotes"
+                          ? "mt-6" // part of the text
+                        : "text" in b && prev && "demo" in prev && prev.demo === "mt-people"
+                          ? "mt-4" // the sentence carries on from the number
+                          : "mt-12 md:mt-16";
               return (
                 <div key={i} className={gap}>
                   {"section" in b ? (
