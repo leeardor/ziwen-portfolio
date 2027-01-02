@@ -30,9 +30,7 @@ const Caption = ({ children, className = "" }: { children: ReactNode; className?
 );
 
 // Words at the foot of a half, as in the PDF.
-const Foot = ({ children }: { children: ReactNode }) => (
-  <div className={`${words} mt-8 lg:mt-auto lg:max-w-2/3 lg:pt-16`}>{children}</div>
-);
+const Foot = ({ children }: { children: ReactNode }) => (<div className={`${words} mt-8 lg:mt-auto lg:max-w-2/3 lg:pt-16`}>{children}</div>);
 
 const facts = [
   { label: "Discipline", value: ["NGO"] },
@@ -71,16 +69,10 @@ export default function CyberstalkingPage({ title, year, back }: { title: string
           <div className="col-span-4 flex flex-col pt-24 md:pt-32 lg:col-span-6 lg:min-h-svh lg:pb-10 xl:col-span-7">
             <h1 className="text-display md:text-display-lg">{title}</h1>
             <p className="mt-6 text-pretty">We Say Stop: graphic design to combat violence against women</p>
-            <p>
-              Final synthesis
-              {year && <span className="tabular"> / {year}</span>}
-            </p>
+            <p>Final synthesis{year && <span className="tabular"> / {year}</span>}</p>
             <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-x-6 lg:grid-cols-2 xl:grid-cols-4">
               {facts.map((f) => (
-                <div key={f.label}>
-                  <p className="text-small">{f.label}</p>
-                  <ul className="mt-1">{f.value.map((v) => <li key={v}>{v}</li>)}</ul>
-                </div>
+                <div key={f.label}><p className="text-small">{f.label}</p><ul className="mt-1">{f.value.map((v) => <li key={v}>{v}</li>)}</ul></div>
               ))}
             </div>
             <div className={`${words} mt-12 lg:mt-auto lg:pt-12`}>
@@ -277,9 +269,7 @@ export default function CyberstalkingPage({ title, year, back }: { title: string
           </div>
         </section>
       </article>
-      <div className="px-4 md:px-10">
-        <Footer toTop />
-      </div>
+      <div className="px-4 md:px-10"><Footer toTop /></div>
     </main>
   );
 }

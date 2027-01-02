@@ -36,20 +36,10 @@ export default function Splash() {
   }, []);
 
   return (
-    <div
-      ref={ref}
-      aria-hidden
-      className="splash fixed inset-0 z-50 items-center justify-center bg-background"
-    >
+    <div ref={ref} aria-hidden className="splash fixed inset-0 z-50 items-center justify-center bg-background">
       <svg viewBox={SPLASH_VIEWBOX} className="w-[80vw] max-w-[560px] text-accent">
         {SPLASH_STROKES.map((s, i) => (
-          <path
-            key={i}
-            d={s.d}
-            pathLength={1}
-            className="splash-stroke"
-            style={{ animationDelay: `${s.delay}ms`, animationDuration: `${s.dur}ms` }}
-          />
+          <path key={i} d={s.d} pathLength={1} className="splash-stroke" style={{ animationDelay: `${s.delay}ms`, animationDuration: `${s.dur}ms` }} />
         ))}
       </svg>
     </div>

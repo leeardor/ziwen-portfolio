@@ -15,8 +15,7 @@ const shade = (a = 0.35) => `linear-gradient(rgb(18 18 18 / ${a}), rgb(18 18 18 
 // No widows: the last two words of a paragraph never split.
 const noWidow = (s: string) => s.replace(/ (\S+\s*)$/, "\u00a0$1");
 
-const isKeyword = (p: Part | undefined): p is { keyword: Keyword } =>
-  typeof p === "object" && p !== null && "keyword" in p;
+const isKeyword = (p: Part | undefined): p is { keyword: Keyword } => typeof p === "object" && p !== null && "keyword" in p;
 
 // The Notes-mode paragraph used on the home page and the discipline pages.
 export default function KeywordParagraph({ parts }: { parts: Part[] }) {
@@ -57,11 +56,7 @@ export default function KeywordParagraph({ parts }: { parts: Part[] }) {
     if ("break" in part) return null;
     if ("em" in part) {
       // Garamond runs small next to Schibsted, so it is set 1.14 times larger.
-      return (
-        <em key={i} className="whitespace-nowrap font-serif italic [font-size:1.14em] [line-height:1]">
-          {part.em}
-        </em>
-      );
+      return (<em key={i} className="whitespace-nowrap font-serif italic [font-size:1.14em] [line-height:1]">{part.em}</em>);
     }
     const k = part.keyword;
     const prev = parts[i - 1];
@@ -101,14 +96,7 @@ export default function KeywordParagraph({ parts }: { parts: Part[] }) {
   return (
     <>
       {/* One continuous balanced paragraph: lines stay close in length, no forced breaks. */}
-      <p className="notes-column text-intro [text-wrap:balance]">
-        {groups.map((g, gi) => (
-          <span key={gi}>
-            {gi > 0 && " "}
-            {g}
-          </span>
-        ))}
-      </p>
+      <p className="notes-column text-intro [text-wrap:balance]">{groups.map((g, gi) => (<span key={gi}>{gi > 0 && " "}{g}</span>))}</p>
       {box}
     </>
   );

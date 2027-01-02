@@ -26,13 +26,7 @@ function ProjectIndex({ label, projects }: { label: string; projects: Keyword[] 
           const p = allProjects[k.href.split("/").pop() ?? ""];
           return (
             <li key={k.href} className="border-b border-hairline">
-              <Link
-                href={k.href}
-                onPointerEnter={() => show(k)}
-                onPointerMove={move}
-                onPointerLeave={hide}
-                className={`${row} rise-host py-3`}
-              >
+              <Link href={k.href} onPointerEnter={() => show(k)} onPointerMove={move} onPointerLeave={hide} className={`${row} rise-host py-3`}>
                 <span className="rise tabular col-start-1 row-start-1 justify-self-start">{String(i + 1).padStart(2, "0")}</span>
                 <span className="col-[2/4] row-start-1 md:col-[2/5]">
                   <span className="rise">{capitalise(k.label)}</span>
@@ -70,9 +64,5 @@ export default function DisciplineContent({ label, notes }: { label: string; not
     );
   const projects = notes.flatMap((p) => (typeof p === "object" && "keyword" in p ? [p.keyword] : []));
   if (mode === "index") return <ProjectIndex label={label} projects={projects} />;
-  return (
-    <section className={grid}>
-      <KeywordParagraph parts={notes} />
-    </section>
-  );
+  return (<section className={grid}><KeywordParagraph parts={notes} /></section>);
 }

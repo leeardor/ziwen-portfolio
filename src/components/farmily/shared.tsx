@@ -1,6 +1,5 @@
 import { Archivo, Bree_Serif, Bricolage_Grotesque, Caprasimo, Figtree, Fraunces, Instrument_Sans } from "next/font/google";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import "./farmily.css";
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
 // Farmily's own type (team final presentation, slide 9): Bricolage Grotesque for titles and
 // numbers, Figtree for body and controls. The three brand looks use the display faces of the
@@ -70,9 +69,7 @@ export function Sprout({ size = 16, look = "Center", leaf = "#074226", eyes }: {
           <path d={pos.map((p) => `M${p.cx - 0.7 * p.flat} ${p.cy + 0.26}h${1.4 * p.flat}`).join("")} />
         </g>
       ) : look === "Happy" ? (
-        <g stroke="#FAFAFA" strokeWidth="0.7" strokeLinecap="round" fill="none">
-          <path d="M5.06 6.1q.7-1 1.4 0M8.42 6.1q.7-1 1.4 0" />
-        </g>
+        <g stroke="#FAFAFA" strokeWidth="0.7" strokeLinecap="round" fill="none"><path d="M5.06 6.1q.7-1 1.4 0M8.42 6.1q.7-1 1.4 0" /></g>
       ) : (
         <g className="fm-eyes">
           {pos.map((p, i) => (
@@ -107,6 +104,49 @@ export function useLookAround(on = true) {
     return () => window.clearTimeout(t);
   }, [on, k]);
   return on ? LOOP[k][0] : "Center";
+}
+
+// A demo that plays by itself: it starts when the phone is mostly on screen, loops, and stops when
+// scrolled away. `film` sets the steps, each timed from the one before; `press` shows a button being
+// tapped, then goes on. With reduced motion it only shows `rest` and does not move.
+type Cue = { step: (ms: number, fn?: () => void) => void; press: (label: string, next: () => void) => void; setTap: (label: string | null) => void; again: () => void };
+export function useFilm(film: (cue: Cue) => void, rest: () => void) {
+  const root = useRef<HTMLDivElement>(null);
+  const [tap, setTap] = useState<string | null>(null);
+  const start = useEffectEvent(film);
+  const show = useEffectEvent(rest);
+  useEffect(() => {
+    let timers: number[] = [];
+    const clear = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    const play = () => {
+      clear();
+      setTap(null);
+      let at = 0;
+      const step: Cue["step"] = (ms, fn = () => {}) => timers.push(window.setTimeout(fn, (at += ms)));
+      const press: Cue["press"] = (label, next) => {
+        step(0, () => setTap(label));
+        step(260, () => setTap(null));
+        step(160, next);
+      };
+      start({ step, press, setTap, again: play });
+    };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? (still ? show() : play()) : clear()), { threshold: 0.6 });
+    if (root.current) io.observe(root.current);
+    return () => {
+      io.disconnect();
+      clear();
+    };
+  }, []);
+  return { root, tap };
+}
+
+// One screen of a film; the ones that are not on wait beside it.
+export function Screen({ on, children }: { on: boolean; children: ReactNode }) {
+  return <section className={on ? "fm-ap-screen on" : "fm-ap-screen"}>{children}</section>;
 }
 
 // A graphic that starts when it is scrolled to. `on` stays true after the first time; `live` is

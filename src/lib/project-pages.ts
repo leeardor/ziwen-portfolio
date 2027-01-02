@@ -296,9 +296,7 @@ export const projectPages: Record<string, ProjectPage> = {
     // Initials, as the paper's own references abbreviate names; Ziwen chose this (2026-11-30).
     authors: ["H. Ito", "Z. Li", "W. Tong", "S. A. M. de Jesus"],
     links: [{ label: "Paper", href: "https://doi.org/10.47691/joi.v6.13666" }],
-    intro: [
-      "A Phenomenal Report in the Journal of Illusion (2026), written with my tutor at Kyushu University, Professor Hiroyuki Ito.",
-    ],
+    intro: ["A Phenomenal Report in the Journal of Illusion (2026), written with my tutor at Kyushu University, Professor Hiroyuki Ito."],
     story: [
       { section: "Motivation" },
       { text: "*Enigma* (Leviant, 1996) is an Op art painting: rings on a radial sunburst, in which an illusory flow appears. Earlier work showed that after the pattern rotates, the flow in the still pattern tends to follow the rotation. But the still pattern makes a flow of its own, so the effect could only be measured as a bias." },

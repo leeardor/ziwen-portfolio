@@ -13,11 +13,7 @@ import { queueNote } from "@/lib/note-queue";
 // by line, left to right. Plays once; with reduced motion everything is simply there.
 // From 1280px the note sits in the margin at about the height of its target; below that the
 // margin is too narrow, so the note sits under the image and the arrow flicks up to it.
-export type Note = {
-  lines: string[];
-  to: { x: number; y: number };
-  circle?: { x: number; y: number; w: number; h: number };
-};
+export type Note = { lines: string[]; to: { x: number; y: number }; circle?: { x: number; y: number; w: number; h: number }; };
 
 type Geo = { line: string; head: string };
 
@@ -79,10 +75,7 @@ export default function MarginNote({ note, children }: { note?: Note; children: 
       const a = Math.atan2(ey - c2[1], ex - c2[0]);
       const h = 6, s = 0.55;
       const p = (k: number) => `${ex - h * Math.cos(a + k)} ${ey - h * Math.sin(a + k)}`;
-      setGeo({
-        line: `M${sx} ${sy}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${ex} ${ey}`,
-        head: `M${p(s)}L${ex} ${ey}L${p(-s)}`,
-      });
+      setGeo({ line: `M${sx} ${sy}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${ex} ${ey}`, head: `M${p(s)}L${ex} ${ey}L${p(-s)}` });
     };
     draw();
     const ro = new ResizeObserver(draw);

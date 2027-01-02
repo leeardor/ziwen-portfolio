@@ -12,9 +12,7 @@ const GITHUB = "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6
 const VERCEL = "M24 22.525H0l12-21.05 12 21.05z";
 
 const Mark = ({ d, fill = "#1A1A18", size = 28 }: { d: string; fill?: string; size?: number }) => (
-  <svg aria-hidden viewBox="0 0 24 24" width={size} height={size} fill={fill}>
-    <path d={d} />
-  </svg>
+  <svg aria-hidden viewBox="0 0 24 24" width={size} height={size} fill={fill}><path d={d} /></svg>
 );
 
 export default function Tools() {
@@ -23,9 +21,7 @@ export default function Tools() {
     <DemoStage label="Our ideas and decisions go to Claude and ChatGPT, which work in Figma and GitHub. GitHub is connected to Vercel.">
       <div ref={ref} className={`fm-made${live ? " fm-made-live" : ""}`}>
         <div className="fm-made-board">
-          <svg aria-hidden viewBox="0 0 320 278" className="fm-made-lines">
-            <path d="M160 40V76M160 174C160 202 64 186 64 214M160 174V214M180 234H236" />
-          </svg>
+          <svg aria-hidden viewBox="0 0 320 278" className="fm-made-lines"><path d="M160 40V76M160 174C160 202 64 186 64 214M160 174V214M180 234H236" /></svg>
           <i className="fm-made-dot fm-made-d1" />
           <i className="fm-made-dot fm-made-d2" />
           <i className="fm-made-dot fm-made-d3" />

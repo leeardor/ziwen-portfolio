@@ -119,10 +119,7 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
     }
     // A box-width of movement is one detail-width of the image.
     const r = e.currentTarget.getBoundingClientRect();
-    setPos({
-      x: clamp(d.px - (dx / r.width) * to.w, max),
-      y: clamp(d.py - (dy / r.height) * to.w, max),
-    });
+    setPos({ x: clamp(d.px - (dx / r.width) * to.w, max), y: clamp(d.py - (dy / r.height) * to.w, max) });
   };
 
   const up = () => {
@@ -152,9 +149,7 @@ export default function ZoomImage({ src, alt, to }: { src: string; alt: string; 
       ref={box}
       role={fine ? "button" : undefined}
       tabIndex={fine ? 0 : undefined}
-      aria-label={
-        fine ? (zoomed ? `${alt}. Showing a detail; show the whole screen` : `${alt}. Showing the whole screen; zoom in`) : undefined
-      }
+      aria-label={ fine ? (zoomed ? `${alt}. Showing a detail; show the whole screen` : `${alt}. Showing the whole screen; zoom in`) : undefined }
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}

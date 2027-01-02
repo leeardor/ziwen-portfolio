@@ -69,12 +69,7 @@ export default function Mark({ kind, w, h, ms, start = 0 }: { kind: MarkKind; w:
       strokeLinejoin="round"
     >
       {ps.map((d, i) => (
-        <path
-          key={i}
-          pathLength={1}
-          style={{ transitionDuration: `${ms / ps.length}ms`, transitionDelay: `${start + (i * ms) / ps.length}ms` }}
-          d={d}
-        />
+        <path key={i} pathLength={1} style={{ transitionDuration: `${ms / ps.length}ms`, transitionDelay: `${start + (i * ms) / ps.length}ms` }} d={d} />
       ))}
     </svg>
   );

@@ -12,30 +12,20 @@ export default function Footer({ toTop = false }: { toTop?: boolean }) {
   const next = mode === "notes" ? "index" : "notes";
 
   if (toTop)
-    return (
-      <footer className="mt-auto pt-32">
-        <ToTop />
-      </footer>
-    );
+    return (<footer className="mt-auto pt-32"><ToTop /></footer>);
 
   return (
     <footer className="mt-auto flex items-end justify-between pt-32">
       <ul>
         {contact.map((link, i) => (
           <li key={link.label} className={i === 1 ? "mt-4" : undefined}>
-            <a
-              href={link.href}
-              {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="rise-host"
-            >
+            <a href={link.href} {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="rise-host">
               <span className="rise">{link.label}</span>
             </a>
           </li>
         ))}
       </ul>
-      {toTop ? (
-        <ToTop />
-      ) : (
+      {toTop ? (<ToTop />) : (
         <>
           {/* Pill sits 3px low so its text shares a baseline with "LinkedIn". */}
           <button

@@ -6,11 +6,7 @@ import Link from "next/link";
 // height (0.75em) with a stroke close to the letter stems, left edge on the text column.
 export default function BackLink({ href, label }: { href: string; label: string }) {
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="back absolute left-4 top-8 -m-2 p-2 md:left-10 md:top-10"
-    >
+    <Link href={href} aria-label={label} className="back absolute left-4 top-8 -m-2 p-2 md:left-10 md:top-10">
       <svg
         viewBox="3 3 18 18"
         aria-hidden

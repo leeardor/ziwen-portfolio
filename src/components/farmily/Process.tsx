@@ -40,7 +40,6 @@ export default function Process() {
       <div ref={ref} className="fm-steps">
         <div className="fm-steps-view">
           {STEPS.map((s, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
             <img key={s.id} src={`/projects/farmily/process/${s.id}.webp`} alt={s.alt} width={1100} height={825} loading="lazy" className={i === at ? "on" : undefined} />
           ))}
         </div>
@@ -51,9 +50,7 @@ export default function Process() {
                 <span>{i + 1}</span>
                 {s.name}
               </button>
-              <div className="fm-steps-more">
-                <p>{s.what}</p>
-              </div>
+              <div className="fm-steps-more"><p>{s.what}</p></div>
             </li>
           ))}
         </ol>

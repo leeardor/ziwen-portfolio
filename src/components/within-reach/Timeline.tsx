@@ -1,4 +1,3 @@
-import "./within-reach.css";
 
 // Where the project stands, as a ruler in the same ticks as the other figures: a tall blue tick opens
 // each stage, and the pale part is still to come.
@@ -16,15 +15,8 @@ export default function Timeline() {
     <ol className="wr-time">
       {STEPS.map((s) => (
         <li key={s.when} className={s.next ? "wr-next" : undefined}>
-          <span className="wr-ruler" aria-hidden>
-            {Array.from({ length: s.next ? 22 : 16 }, (_, i) => <i key={i} />)}
-          </span>
-          <div>
-            <p>{s.when}</p>
-            {s.what.map((w) => (
-              <p key={w} className="text-small">{w}</p>
-            ))}
-          </div>
+          <span className="wr-ruler" aria-hidden>{Array.from({ length: s.next ? 22 : 16 }, (_, i) => <i key={i} />)}</span>
+          <div><p>{s.when}</p>{s.what.map((w) => (<p key={w} className="text-small">{w}</p>))}</div>
         </li>
       ))}
     </ol>

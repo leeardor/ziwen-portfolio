@@ -5,14 +5,7 @@
 const STROKE = 260; // ms per part
 
 const parts: { label: string; y: number; d: string[] }[] = [
-  {
-    label: "shade",
-    y: 26,
-    d: [
-      "M17 44C19 20 42 8 60 8C79 8 101 21 103 45",
-      "M15 45C39 52 82 52 105 45C83 39 38 39 15 45",
-    ],
-  },
+  { label: "shade", y: 26, d: ["M17 44C19 20 42 8 60 8C79 8 101 21 103 45", "M15 45C39 52 82 52 105 45C83 39 38 39 15 45"] },
   {
     label: "stem",
     y: 84,
@@ -22,11 +15,7 @@ const parts: { label: string; y: number; d: string[] }[] = [
       "M47 97C45 103 46 109 49 111C56 114 65 114 71 111C74 109 75 103 73 97",
     ],
   },
-  {
-    label: "base",
-    y: 128,
-    d: ["M34 127C33 133 35 138 38 139C52 143 70 143 84 139C87 138 88 133 86 127C70 123 50 123 34 127Z"],
-  },
+  { label: "base", y: 128, d: ["M34 127C33 133 35 138 38 139C52 143 70 143 84 139C87 138 88 133 86 127C70 123 50 123 34 127Z"] },
 ];
 
 export default function LampParts({ start = 0, perLine = 360 }: { start?: number; perLine?: number }) {

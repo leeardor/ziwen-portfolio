@@ -73,7 +73,6 @@ export default function Flow({ side = "shopper" }: { side?: "shopper" | "farmer"
             <figure key={name} style={{ left: x(c), top: y(r) - 20 }}>
               <figcaption>{name}</figcaption>
               <div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" width={screens.length * 192} height={417} loading="lazy" style={{ width: W * screens.length, marginLeft: -W * i }} />
               </div>
             </figure>

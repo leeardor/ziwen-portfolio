@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DemoStage, Sprout, useLookAround, type Look } from "./shared";
-import "./farmily.css";
 
 // Sprout on the welcome screen (Figma "Farmily - UI" > Farmer Side v1 > Welcome, and the live
 // prototype): big, on dark green, with the light leaf, looking around on its own. Here its eyes also

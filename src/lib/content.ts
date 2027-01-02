@@ -159,12 +159,7 @@ export const intro: IntroPart[] = [
 export const indexLine = "Ziwen Li, multidisciplinary designer between Milan and Singapore.";
 
 // Order in the Index list (differs from the intro on purpose).
-export const indexOrder: (keyof typeof disciplines)[] = [
-  "products-and-research",
-  "brand",
-  "art-direction",
-  "production",
-];
+export const indexOrder: (keyof typeof disciplines)[] = ["products-and-research", "brand", "art-direction", "production"];
 
 export const contact = [
   { label: "Email", href: "mailto:li.ziwen.5201@gmail.com" },

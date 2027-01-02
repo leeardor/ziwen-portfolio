@@ -9,15 +9,7 @@ export type Fact = { label: string; value: React.ReactNode };
 // a hairline, then the story. Once the facts row has scrolled away, the title and the same
 // facts fade in (200ms) in the empty left margin and stay there while you read (wide screens
 // only).
-export default function Facts({
-  title,
-  facts,
-  children,
-}: {
-  title: React.ReactNode;
-  facts: Fact[];
-  children: React.ReactNode;
-}) {
+export default function Facts({ title, facts, children }: { title: React.ReactNode; facts: Fact[]; children: React.ReactNode; }) {
   const row = useRef<HTMLDivElement>(null);
   const [side, setSide] = useState(false);
 
@@ -29,12 +21,7 @@ export default function Facts({
     return () => io.disconnect();
   }, []);
 
-  const item = (f: Fact) => (
-    <div key={f.label}>
-      <p className="text-small">{f.label}</p>
-      <div className="mt-1">{f.value}</div>
-    </div>
-  );
+  const item = (f: Fact) => (<div key={f.label}><p className="text-small">{f.label}</p><div className="mt-1">{f.value}</div></div>);
 
   return (
     <div className="grid grid-cols-4 gap-x-4 md:grid-cols-12 md:gap-x-6">

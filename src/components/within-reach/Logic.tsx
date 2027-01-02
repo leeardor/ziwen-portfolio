@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { MOVE, Ticks, type Tick } from "./shared";
+import { MOVE, Ticks, useOnce, type Tick } from "./shared";
 
 // What happens after a fall, as movement on the wrist over time: one tick is one moment. The four rows
 // line up, so the fall sits in the same place and only what comes after it differs. Moving always looks
@@ -21,33 +20,12 @@ const ROWS = [
 ];
 
 export default function Logic() {
-  const ref = useRef<HTMLUListElement>(null);
-  const [state, setState] = useState<"still" | "wait" | "draw">("still");
-
   // The ticks arrive one after another, once, the first time the figure is reached.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => {
-      setState(e.isIntersecting ? "draw" : "wait");
-      if (e.isIntersecting) io.disconnect();
-    }, { threshold: 0.3 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
+  const [ref, state] = useOnce<HTMLUListElement>(0.3);
   return (
     <div className="wr-logic-box">
       <ul ref={ref} className={`wr-logic wr-logic-${state}`}>
-        {ROWS.map((r) => (
-          <li key={r.when}>
-            <Ticks ticks={r.ticks} ms={22} />
-            <div>
-              <p>{r.when}</p>
-              <p className="text-small">{r.then}</p>
-            </div>
-          </li>
-        ))}
+        {ROWS.map((r) => (<li key={r.when}><Ticks ticks={r.ticks} ms={22} /><div><p>{r.when}</p><p className="text-small">{r.then}</p></div></li>))}
       </ul>
     </div>
   );

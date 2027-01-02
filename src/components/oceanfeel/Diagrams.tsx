@@ -1,4 +1,3 @@
-import "./oceanfeel.css";
 
 // Two line drawings from the team's final report (CDE5312). The wiring follows Sections 4.1 to
 // 4.3 and Table E1, for the final combined version: one model, where a touch starts the audio
@@ -16,9 +15,7 @@ function Model({ x, y, s, id }: { x: number; y: number; s: number; id: string })
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <clipPath id={id}><path d={BODY} /></clipPath>
-      {[-38, -23, -8, 7, 22, 37].map((lx) => (
-        <path key={lx} className="of-line" d={`M${lx - 4}-1v6a4 4 0 0 0 8 0v-6`} />
-      ))}
+      {[-38, -23, -8, 7, 22, 37].map((lx) => (<path key={lx} className="of-line" d={`M${lx - 4}-1v6a4 4 0 0 0 8 0v-6`} />))}
       <path className="of-line" d="M-24-35C-26-44-32-48-40-48M16-35.500C16-44 11-49 3-50" />
       <path className="of-body" d={BODY} />
       <path className="of-copper" clipPath={`url(#${id})`} d="M-54-40H-34Q-39-18-34 2H-54ZM-10-40H12Q8-18 12 2H-10Q-14-18-10-40ZM54-40H34Q39-18 34 2H54Z" />
@@ -111,12 +108,7 @@ export function Wiring() {
 // The acrylic sheet seen from above at an angle, and a layer of silicone lying on it.
 const TOP = "matrix(1 0 -0.5 0.7 62 50)";
 function Sheet() {
-  return (
-    <>
-      <path className="of-body of-edge" d="M62 50H178V56L138 112H22V106Z" />
-      <path className="of-line" d="M22 106H138L178 50" />
-    </>
-  );
+  return (<><path className="of-body of-edge" d="M62 50H178V56L138 112H22V106Z" /><path className="of-line" d="M22 106H138L178 50" /></>);
 }
 function Layer({ y = 0 }: { y?: number }) {
   return (
@@ -133,10 +125,7 @@ function Paper() {
 // The finger from the side, resting on the airbag. lift: how far the air raises it.
 function Finger({ lift }: { lift: number }) {
   return (
-    <g transform={`translate(0 ${-lift})`}>
-      <path className="of-line" d="M200 104H72a22 22 0 0 1 0-44H200" />
-      <path className="of-line" d="M57 66q8-3 26 0" />
-    </g>
+    <g transform={`translate(0 ${-lift})`}><path className="of-line" d="M200 104H72a22 22 0 0 1 0-44H200" /><path className="of-line" d="M57 66q8-3 26 0" /></g>
   );
 }
 

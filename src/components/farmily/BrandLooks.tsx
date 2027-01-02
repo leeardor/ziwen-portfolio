@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Header } from "./AddProduct";
 import { Phone } from "./Homes";
 import { Icon } from "./icons";
-import { DemoStage, Sprout } from "./shared";
-import "./farmily.css";
+import { DemoStage, Screen, Sprout, useFilm } from "./shared";
 
 // Making a brand, as it runs in the live prototype (farmer side, Brand v3): Sprout AI reads the farm
 // story and suggests brand styles that fit it, the farmer browses them, tells Sprout what they want,
@@ -110,18 +109,8 @@ function PickSample({ s }: { s: Pick["sample"] }) {
     );
   return (
     <span className="fm-bl-patSample" style={{ backgroundColor: ORCHARD.main }}>
-      {s === "seeds" ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={ORCHARD.pattern} alt="" className="fm-bl-seeds" />
-      ) : (
-        (
-          [
-            ["a", 1, 6],
-            ["a", 31, 6],
-            ["b", 21, 31],
-          ] as const
-        ).map(([v, x, y]) => (
-          // eslint-disable-next-line @next/next/no-img-element
+      {s === "seeds" ? (<img src={ORCHARD.pattern} alt="" className="fm-bl-seeds" />) : (
+        ([["a", 1, 6], ["a", 31, 6], ["b", 21, 31]] as const).map(([v, x, y]) => (
           <img key={`${x}-${y}`} src={MARK(`leafline-${v}`)} alt="" className={v === "b" ? "fm-bl-leafB" : undefined} style={{ left: x, top: y }} />
         ))
       )}
@@ -139,60 +128,28 @@ function TuneBoard({ tab }: { tab: number }) {
           <span style={{ ...FRAUNCES_LOGO, fontSize: 32 }}>Delima Orchard</span>
           <span>Fraunces and Instrument Sans</span>
         </div>
-        <div style={{ background: red, color: CREAM }}>
-          <b>Aa</b>
-        </div>
-        <div style={{ background: CREAM, color: red }}>
-          <b className="fm-bl-abc">Abc 123</b>
-        </div>
-        <div style={{ background: CARD, color: red }}>
-          <b className="fm-bl-sans">Aa</b>
-          <span>Everything else</span>
-        </div>
+        <div style={{ background: red, color: CREAM }}><b>Aa</b></div>
+        <div style={{ background: CREAM, color: red }}><b className="fm-bl-abc">Abc 123</b></div>
+        <div style={{ background: CARD, color: red }}><b className="fm-bl-sans">Aa</b><span>Everything else</span></div>
       </div>
     );
   if (tab === 2)
     return (
       <div className="fm-bl-tune fm-bl-tuneLogo">
-        <div style={{ background: red, color: CREAM }}>
-          <span style={{ ...FRAUNCES_LOGO, fontSize: 30 }}>Delima Orchard</span>
-        </div>
-        {[
-          [CREAM, red],
-          [red, CREAM],
-          [CARD, red],
-        ].map(([bg, ink]) => (
-          <div key={bg} style={{ background: bg, color: ink }}>
-            <span style={{ ...FRAUNCES_LOGO, fontSize: 13 }}>Delima Orchard</span>
-          </div>
+        <div style={{ background: red, color: CREAM }}><span style={{ ...FRAUNCES_LOGO, fontSize: 30 }}>Delima Orchard</span></div>
+        {[[CREAM, red], [red, CREAM], [CARD, red]].map(([bg, ink]) => (
+          <div key={bg} style={{ background: bg, color: ink }}><span style={{ ...FRAUNCES_LOGO, fontSize: 13 }}>Delima Orchard</span></div>
         ))}
       </div>
     );
   if (tab === 3)
-    return (
-      <div className="fm-bl-tune fm-bl-tunePattern" style={{ background: red }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={ORCHARD.pattern} alt="" />
-      </div>
-    );
+    return (<div className="fm-bl-tune fm-bl-tunePattern" style={{ background: red }}><img src={ORCHARD.pattern} alt="" /></div>);
   return (
     <div className="fm-bl-tune">
-      <div style={{ background: red, color: CREAM }}>
-        <strong>Pomegranate</strong>
-        <span>Main colour</span>
-      </div>
-      <div style={{ background: CREAM, color: red }}>
-        <strong>Light</strong>
-        <span>Backgrounds</span>
-      </div>
-      <div style={{ background: red, color: CREAM }}>
-        <b>Aa</b>
-        <span>Easy to read</span>
-      </div>
-      <div style={{ background: CREAM, color: red }}>
-        <b>Aa</b>
-        <span>Easy to read</span>
-      </div>
+      <div style={{ background: red, color: CREAM }}><strong>Pomegranate</strong><span>Main colour</span></div>
+      <div style={{ background: CREAM, color: red }}><strong>Light</strong><span>Backgrounds</span></div>
+      <div style={{ background: red, color: CREAM }}><b>Aa</b><span>Easy to read</span></div>
+      <div style={{ background: CREAM, color: red }}><b>Aa</b><span>Easy to read</span></div>
     </div>
   );
 }
@@ -210,23 +167,12 @@ const SEAL_LENGTH: Record<string, number> = { "Orchard warmth": 48, "Made with c
 function Board({ l }: { l: Look }) {
   return (
     <div className="fm-board fm-bl-board">
-      <div className="fm-logo" style={{ background: l.main, color: l.onMain }}>
-        <span style={l.logo}>Delima Orchard</span>
-      </div>
-      <div className="fm-pattern" style={{ background: l.main }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="fm-patternTile" src={l.pattern} alt="" />
-      </div>
+      <div className="fm-logo" style={{ background: l.main, color: l.onMain }}><span style={l.logo}>Delima Orchard</span></div>
+      <div className="fm-pattern" style={{ background: l.main }}><img className="fm-patternTile" src={l.pattern} alt="" /></div>
       <div className="fm-bottom">
-        <div className="fm-palette">
-          <i style={{ background: l.main }} />
-          <i style={{ background: CREAM }} />
-          <i style={{ background: l.ink }} />
-        </div>
+        <div className="fm-palette"><i style={{ background: l.main }} /><i style={{ background: CREAM }} /><i style={{ background: l.ink }} /></div>
         <div className="fm-type">
-          <span className="fm-specimen" style={{ ...l.logo, textTransform: "none", letterSpacing: 0, color: l.main }}>
-            Aa
-          </span>
+          <span className="fm-specimen" style={{ ...l.logo, textTransform: "none", letterSpacing: 0, color: l.main }}>Aa</span>
           <span className="fm-small">{l.face}</span>
         </div>
         <div className="fm-seal" style={{ background: CREAM }}>
@@ -254,80 +200,36 @@ function Mic() {
   );
 }
 
-type Screen = 0 | 1 | 2;
+// How each screen opens.
+const scene = (screen: number) => ({ screen, card: 0, picked: screen > 0, typed: screen ? ASK : "", chip: false, tab: 0, kitScroll: false, askScroll: screen > 0 });
 
 export default function BrandLooks() {
-  const [screen, setScreen] = useState<Screen>(0);
-  const [card, setCard] = useState(0);
-  const [picked, setPicked] = useState(false);
-  const [typed, setTyped] = useState("");
-  const [chip, setChip] = useState(false);
-  const [tab, setTab] = useState(0);
-  const [kitScroll, setKitScroll] = useState(false);
-  const [askScroll, setAskScroll] = useState(false);
-  const [tap, setTap] = useState<string | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-  const timers = useRef<number[]>([]);
-
-  useEffect(() => {
-    const clear = () => {
-      timers.current.forEach(clearTimeout);
-      timers.current = [];
-    };
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reset = (s: Screen) => {
-      setScreen(s);
-      setCard(0);
-      setPicked(s > 0);
-      setTyped(s > 0 ? ASK : "");
-      setChip(false);
-      setTab(0);
-      setKitScroll(false);
-      setAskScroll(s > 0);
-      setTap(null);
-    };
-    const play = () => {
-      clear();
-      reset(0);
-      let at = 0;
-      const step = (ms: number, fn: () => void) => {
-        at += ms;
-        timers.current.push(window.setTimeout(fn, at));
-      };
-      const press = (label: string, next: () => void) => {
-        step(0, () => setTap(label));
-        step(260, () => setTap(null));
-        step(160, next);
-      };
-      // 1. The styles Sprout suggests for Delima Orchard: look through them, keep Orchard warmth.
-      step(1500, () => setCard(1));
-      step(1700, () => setCard(2));
-      step(1700, () => setCard(0));
-      step(700, () => setPicked(true));
-      // 2. Tell Sprout what you want: scroll to the box, and a suggestion fills it.
-      step(500, () => setAskScroll(true));
-      step(900, () => setChip(true));
-      step(300, () => setChip(false));
-      for (let i = 1; i <= ASK.length; i++) step(32, () => setTyped(ASK.slice(0, i)));
-      step(900, () => {});
-      press("customise", () => reset(1));
-      // 3. Make it yours: colour first, then the other parts of the look.
-      step(1600, () => setTab(1));
-      step(1900, () => setTab(2));
-      step(1900, () => setTab(3));
-      step(1900, () => {});
-      press("save", () => reset(2));
-      // 4. Saved as the brand kit, then where it shows.
-      step(2200, () => setKitScroll(true));
-      step(3600, play);
-    };
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? (still ? reset(2) : play()) : clear()), { threshold: 0.6 });
-    if (root.current) io.observe(root.current);
-    return () => {
-      io.disconnect();
-      clear();
-    };
-  }, []);
+  const [{ screen, card, picked, typed, chip, tab, kitScroll, askScroll }, set] = useState(scene(0));
+  const put = (part: Partial<ReturnType<typeof scene>>) => set((s) => ({ ...s, ...part }));
+  const { root, tap } = useFilm(({ step, press, again }) => {
+    set(scene(0));
+    // 1. The styles Sprout suggests for Delima Orchard: look through them, keep Orchard warmth.
+    step(1500, () => put({ card: 1 }));
+    step(1700, () => put({ card: 2 }));
+    step(1700, () => put({ card: 0 }));
+    step(700, () => put({ picked: true }));
+    // 2. Tell Sprout what you want: scroll to the box, and a suggestion fills it.
+    step(500, () => put({ askScroll: true }));
+    step(900, () => put({ chip: true }));
+    step(300, () => put({ chip: false }));
+    for (let i = 1; i <= ASK.length; i++) step(32, () => put({ typed: ASK.slice(0, i) }));
+    step(900);
+    press("customise", () => set(scene(1)));
+    // 3. Make it yours: colour first, then the other parts of the look.
+    step(1600, () => put({ tab: 1 }));
+    step(1900, () => put({ tab: 2 }));
+    step(1900, () => put({ tab: 3 }));
+    step(1900);
+    press("save", () => set(scene(2)));
+    // 4. Saved as the brand kit, then where it shows.
+    step(2200, () => put({ kitScroll: true }));
+    step(3600, again);
+  }, () => set(scene(2)));
 
   const btn = (label: string, text: string) => <span className={`fm-ap-primary${tap === label ? " fm-ap-tap" : ""}`}>{text}</span>;
 
@@ -337,7 +239,7 @@ export default function BrandLooks() {
         <Phone>
           <div className="fm-ap" aria-live="polite">
             {/* 1. The styles Sprout suggests */}
-            <section className={screen === 0 ? "fm-ap-screen on" : "fm-ap-screen"}>
+            <Screen on={screen === 0}>
               <Header back step={0} />
               <div className={askScroll ? "fm-ap-body fm-bl-body fm-bl-askScroll" : "fm-ap-body fm-bl-body"}>
                 <div>
@@ -352,12 +254,7 @@ export default function BrandLooks() {
                         <div className="fm-bl-copy">
                           <strong>{l.name}</strong>
                           <small>{l.meta}</small>
-                          <p>
-                            <Sprout size={16} />
-                            <span>
-                              Based on your {l.source}: &ldquo;{l.quote}&rdquo;
-                            </span>
-                          </p>
+                          <p><Sprout size={16} /><span>Based on your {l.source}: &ldquo;{l.quote}&rdquo;</span></p>
                         </div>
                       </div>
                     ))}
@@ -369,132 +266,74 @@ export default function BrandLooks() {
                     {typed ? <span>{typed}</span> : <span className="fm-bl-ph">e.g. Bring out our orchard colours</span>}
                     <Mic />
                   </div>
-                  <p className="fm-ap-picks fm-bl-picks">
-                    <Sprout size={16} /> Sprout AI suggestions
-                  </p>
+                  <p className="fm-ap-picks fm-bl-picks"><Sprout size={16} /> Sprout AI suggestions</p>
                   <div className="fm-bl-chips">
-                    {SUGGESTIONS.map((t, i) => (
-                      <span key={t} className={i === 0 && chip ? "fm-bl-chip on" : "fm-bl-chip"}>
-                        {t}
-                      </span>
-                    ))}
+                    {SUGGESTIONS.map((t, i) => (<span key={t} className={i === 0 && chip ? "fm-bl-chip on" : "fm-bl-chip"}>{t}</span>))}
                   </div>
                 </div>
               </div>
               <div className="fm-ap-foot">{btn("customise", "Customise this look")}</div>
-            </section>
+            </Screen>
 
             {/* 2. Make it yours */}
-            <section className={screen === 1 ? "fm-ap-screen on" : "fm-ap-screen"}>
+            <Screen on={screen === 1}>
               <Header back step={1} />
               <div className="fm-ap-body fm-bl-body">
-                <div>
-                  <h3 className="fm-ap-h1">Make it yours</h3>
-                  <p className="fm-ap-sub">Change anything, or tell Sprout AI what you want.</p>
-                </div>
+                <div><h3 className="fm-ap-h1">Make it yours</h3><p className="fm-ap-sub">Change anything, or tell Sprout AI what you want.</p></div>
                 <TuneBoard key={`board-${tab}`} tab={tab} />
                 <div className="fm-bl-tabs">
                   <i style={{ transform: `translateX(${tab * 100}%)` }} />
-                  {TABS.map((t, i) => (
-                    <span key={t} className={i === tab ? "on" : undefined}>
-                      {t}
-                    </span>
-                  ))}
+                  {TABS.map((t, i) => (<span key={t} className={i === tab ? "on" : undefined}>{t}</span>))}
                 </div>
                 {tab === 0 ? (
                   <div>
                     <p className="fm-ap-label">From your farm photos</p>
                     <p className="fm-bl-note">Pick the colour that feels most like your farm.</p>
                     <div className="fm-bl-swatches">
-                      {PHOTO_COLOURS.map((c) => (
-                        <i key={c} style={{ background: c, boxShadow: `0 0 0 3px #fcfcfa, 0 0 0 5px ${c}` }} />
-                      ))}
+                      {PHOTO_COLOURS.map((c) => (<i key={c} style={{ background: c, boxShadow: `0 0 0 3px #fcfcfa, 0 0 0 5px ${c}` }} />))}
                     </div>
                   </div>
                 ) : (
                   <div key={`panel-${tab}`} className="fm-bl-panel">
-                    <p className="fm-ap-picks fm-bl-picks">
-                      <Sprout size={16} /> Sprout AI picks for you
-                    </p>
+                    <p className="fm-ap-picks fm-bl-picks"><Sprout size={16} /> Sprout AI picks for you</p>
                     <div className="fm-bl-pickList">
                       {PICKS[TABS[tab]].map((p) => (
                         <div key={p.name} className={`fm-bl-pick${["pairing", "caprasimo", "wordmark", "sunlogo"].includes(p.sample) ? " fm-bl-pickType" : ""}${p.on ? " on" : ""}`}>
                           <PickSample s={p.sample} />
-                          <span>
-                            <strong>{p.name}</strong>
-                            <small>{p.desc}</small>
-                            <em>{p.from}</em>
-                          </span>
+                          <span><strong>{p.name}</strong><small>{p.desc}</small><em>{p.from}</em></span>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
-                <div>
-                  <p className="fm-ap-label">Tell Sprout AI what you want</p>
-                  <div className="fm-bl-input">
-                    <span>{ASK}</span>
-                    <Mic />
-                  </div>
-                </div>
+                <div><p className="fm-ap-label">Tell Sprout AI what you want</p><div className="fm-bl-input"><span>{ASK}</span><Mic /></div></div>
               </div>
               <div className="fm-ap-foot">{btn("save", "Save brand")}</div>
-            </section>
+            </Screen>
 
             {/* 3. Your brand kit */}
-            <section className={screen === 2 ? "fm-ap-screen on" : "fm-ap-screen"}>
-              <div className="fm-ap-head">
-                <span />
-                <span />
-                <Icon name="close" size={22} className="fm-ap-close" />
-              </div>
+            <Screen on={screen === 2}>
+              <div className="fm-ap-head"><span /><span /><Icon name="close" size={22} className="fm-ap-close" /></div>
               <div className={kitScroll ? "fm-ap-body fm-bl-body fm-bl-kitScroll" : "fm-ap-body fm-bl-body"}>
                 <div>
-                  <p className="fm-bl-saved">
-                    <Icon name="check" size={16} /> Saved to your profile
-                  </p>
+                  <p className="fm-bl-saved"><Icon name="check" size={16} /> Saved to your profile</p>
                   <h3 className="fm-ap-h1">Your brand kit</h3>
                   <p className="fm-ap-sub">Sprout AI uses it on your packaging, farm page and product cards.</p>
                 </div>
                 <div className="fm-bl-kitLogo">
-                  <div style={{ background: ORCHARD.main, color: CREAM }}>
-                    <span style={ORCHARD.logo}>Delima Orchard</span>
-                  </div>
-                  <div style={{ background: ORCHARD.main }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ORCHARD.pattern} alt="" />
-                  </div>
+                  <div style={{ background: ORCHARD.main, color: CREAM }}><span style={ORCHARD.logo}>Delima Orchard</span></div>
+                  <div style={{ background: ORCHARD.main }}><img src={ORCHARD.pattern} alt="" /></div>
                 </div>
-                <dl className="fm-ap-used">
-                  {KIT.map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>
-                        {v} <Icon name="chevronRight" size={18} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                <dl className="fm-ap-used">{KIT.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v} <Icon name="chevronRight" size={18} /></dd></div>))}</dl>
                 <div>
                   <p className="fm-ap-label">Where it shows</p>
                   <div className="fm-bl-where">
-                    {WHERE.map(([t, s]) => (
-                      <p key={t}>
-                        <span>
-                          <strong>{t}</strong>
-                          <small>{s}</small>
-                        </span>
-                        <Icon name="chevronRight" size={20} />
-                      </p>
-                    ))}
+                    {WHERE.map(([t, s]) => (<p key={t}><span><strong>{t}</strong><small>{s}</small></span><Icon name="chevronRight" size={20} /></p>))}
                   </div>
                 </div>
               </div>
-              <div className="fm-ap-foot">
-                {btn("x", "Add your first product")}
-                <p className="fm-ap-link fm-bl-center">Back to home</p>
-              </div>
-            </section>
+              <div className="fm-ap-foot">{btn("x", "Add your first product")}<p className="fm-ap-link fm-bl-center">Back to home</p></div>
+            </Screen>
           </div>
         </Phone>
       </div>

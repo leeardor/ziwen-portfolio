@@ -14,15 +14,10 @@ function Pair({ label, screens }: { label: string; screens: [string, ReactNode][
     <div className="wr-stage">
       <div className="wr-pair" role="group" aria-label={label} data-side={side}>
         <div className="wr-sides text-small" role="group" aria-label="Choose a screen">
-          {screens.map(([name], i) => (
-            <button key={name} type="button" aria-pressed={side === i} onClick={() => setSide(i)}>{name}</button>
-          ))}
+          {screens.map(([name], i) => (<button key={name} type="button" aria-pressed={side === i} onClick={() => setSide(i)}>{name}</button>))}
         </div>
         {screens.map(([name, screen], i) => (
-          <figure key={name} data-on={side === i}>
-            <figcaption className="text-small">{name}</figcaption>
-            <Phone>{screen}</Phone>
-          </figure>
+          <figure key={name} data-on={side === i}><figcaption className="text-small">{name}</figcaption><Phone>{screen}</Phone></figure>
         ))}
       </div>
     </div>
@@ -52,10 +47,7 @@ function Code() {
       <p className="wr-h1">Join your family</p>
       <p className="wr-sub">Enter the code someone in your family shared with you.</p>
       <div className="wr-code">{["R", "7", "K", "", "", ""].map((c, i) => <span key={i} className={i === 3 ? "wr-on" : undefined}>{c}</span>)}</div>
-      <div className="wr-foot">
-        <span className="wr-btn">Join</span>
-        <span className="wr-btn wr-btn-text">Start a new family instead</span>
-      </div>
+      <div className="wr-foot"><span className="wr-btn">Join</span><span className="wr-btn wr-btn-text">Start a new family instead</span></div>
     </div>
   );
 }
@@ -67,13 +59,9 @@ function PairBand() {
       <Steps n={3} />
       <p className="wr-h1">Pair your band</p>
       <p className="wr-sub">Hold the button on your band until the light turns on.</p>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <div className="wr-render"><img src="/projects/within-reach/band-magnetic.webp" alt="" width={410} height={701} /></div>
       <div className="wr-found"><i /><span className="wr-strong">Band found</span>WR-24A7</div>
-      <div className="wr-foot">
-        <span className="wr-btn">Pair this band</span>
-        <span className="wr-btn wr-btn-text">I don&rsquo;t have a band yet</span>
-      </div>
+      <div className="wr-foot"><span className="wr-btn">Pair this band</span><span className="wr-btn wr-btn-text">I don&rsquo;t have a band yet</span></div>
     </div>
   );
 }
@@ -92,10 +80,7 @@ function Home({ hi, names, card, place, tiles }: { hi: string; names: string[]; 
           <div key={name}><i className={tone}><Ico d={d} s={18} /></i><p className="wr-num">{value}</p><p>{name}</p></div>
         ))}
       </div>
-      <div className="wr-two">
-        <span className="wr-btn"><Ico d={PHONE} />Call</span>
-        <span className="wr-btn wr-btn-line"><Ico d={MIC} />Voice note</span>
-      </div>
+      <div className="wr-two"><span className="wr-btn"><Ico d={PHONE} />Call</span><span className="wr-btn wr-btn-line"><Ico d={MIC} />Voice note</span></div>
       <Tabs on="Home" />
     </div>
   );
@@ -112,7 +97,6 @@ const MiaHome = () => (
         <span className="wr-pill"><i />Band on</span>
         <p className="wr-hero-t">Always within reach</p>
         <p>Grandma&rsquo;s band</p>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/projects/within-reach/band-magnetic.webp" alt="" width={410} height={701} />
       </div>
     }

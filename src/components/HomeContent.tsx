@@ -40,16 +40,10 @@ function IndexList() {
   );
 }
 
-const introParts: Part[] = intro.map((p) =>
-  typeof p === "object" && "discipline" in p ? { keyword: disciplineKeyword(disciplines[p.discipline]) } : p,
-);
+const introParts: Part[] = intro.map((p) => typeof p === "object" && "discipline" in p ? { keyword: disciplineKeyword(disciplines[p.discipline]) } : p);
 
 export default function HomeContent() {
   const mode = useMode();
   if (mode === "index") return <IndexList />;
-  return (
-    <section className={grid}>
-      <KeywordParagraph parts={introParts} />
-    </section>
-  );
+  return (<section className={grid}><KeywordParagraph parts={introParts} /></section>);
 }

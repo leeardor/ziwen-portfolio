@@ -2,26 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Mark, { type MarkKind } from "../Mark";
-import { useSteps } from "../within-reach/shared";
-import "./mediatek.css";
-
-// Starts once, when it is scrolled to. "still" is the finished state: what the page is served with, and
-// what reduced motion keeps.
-function useOnce<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [state, setState] = useState<"still" | "wait" | "draw">("still");
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => {
-      setState(e.isIntersecting ? "draw" : "wait");
-      if (e.isIntersecting) io.disconnect();
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, state] as const;
-}
+import { useOnce, useSteps } from "../within-reach/shared";
 
 // A number in Display size; the sentence under it is the page's own text and carries on from it.
 // 60 interviews: Ziwen, 2 Jan 2027. $59M: Siemens, True Cost of Downtime 2024 (final presentation, slide 5).
@@ -153,10 +134,7 @@ export function Loss() {
         <source media="(max-width: 767px)" srcSet="/projects/mediatek/mine-m.webp" />
         <img src="/projects/mediatek/mine.jpg" width={1920} height={1280} alt="A mining truck being loaded in an open pit coal mine, with a cliff of rock behind it" />
       </picture>
-      <div>
-        <Count to={59} before="$" after="M" />
-        <p className="text-small">lost every year at one mining site</p>
-      </div>
+      <div><Count to={59} before="$" after="M" /><p className="text-small">lost every year at one mining site</p></div>
     </div>
   );
 }
@@ -188,9 +166,7 @@ export function Hub() {
       </div>
       <ol className="mt-hub-steps text-small">
         {HUB.map((h, i) => (
-          <li key={h.name}>
-            <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => pick(i)}><i aria-hidden />{h.name}</button>
-          </li>
+          <li key={h.name}><button type="button" aria-current={i === step ? "step" : undefined} onClick={() => pick(i)}><i aria-hidden />{h.name}</button></li>
         ))}
       </ol>
       <div className="mt-hub-text text-heading md:text-heading-lg">
@@ -226,19 +202,12 @@ export function Truck() {
 }
 
 // The results of the base case, seven years, before tax (final report, financial returns).
-const RESULTS = [
-  ["5 years", "to pay back"],
-  ["$15.6M", "value today (NPV)"],
-  ["32.7%", "yearly return (IRR)"],
-  ["$11.2M", "needed at the peak"],
-];
+const RESULTS = [["5 years", "to pay back"], ["$15.6M", "value today (NPV)"], ["32.7%", "yearly return (IRR)"], ["$11.2M", "needed at the peak"]];
 export function Results() {
   return (
     <div className="mt">
       <dl className="mt-results">
-        {RESULTS.map(([n, what]) => (
-          <div key={what}><dt className="text-small">{what}</dt><dd className="text-heading md:text-heading-lg">{n}</dd></div>
-        ))}
+        {RESULTS.map(([n, what]) => (<div key={what}><dt className="text-small">{what}</dt><dd className="text-heading md:text-heading-lg">{n}</dd></div>))}
       </dl>
     </div>
   );
@@ -307,10 +276,7 @@ export function Split() {
     <div className="mt">
       <div ref={ref} className="mt-split text-small">
         <div aria-hidden className={`mt-split-bar mt-${state}`}><i /><i /></div>
-        <ul>
-          <li>Mining $1.9M</li>
-          <li>Other heavy industry $48.8M</li>
-        </ul>
+        <ul><li>Mining $1.9M</li><li>Other heavy industry $48.8M</li></ul>
       </div>
     </div>
   );

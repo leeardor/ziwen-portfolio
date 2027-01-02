@@ -4,7 +4,6 @@ import { useRef, useState, type PointerEvent } from "react";
 import { Phone, TabBar } from "./Homes";
 import { Icon } from "./icons";
 import { DemoStage, Sprout } from "./shared";
-import "./farmily.css";
 
 // Farm match, the shopper's swipe (Figma "Farmily - UI" > Customer Side v2 > 4 Explore: Swipe,
 // Why this farm, Liked, All done, Nothing liked). Every line and both farms are the file's; the
@@ -93,20 +92,11 @@ export default function Swipe() {
           <div className="fm-s">
             <div className="fm-s-head">
               <p className="fm-s-title">Fresh picks</p>
-              <p className="fm-s-tabs">
-                <span>Products</span>
-                <span className="fm-s-tab-on">Farms</span>
-              </p>
-              <p className="fm-s-sub">
-                <Icon name="sparkle" size={16} /> Farms picked for your interests
-              </p>
+              <p className="fm-s-tabs"><span>Products</span><span className="fm-s-tab-on">Farms</span></p>
+              <p className="fm-s-sub"><Icon name="sparkle" size={16} /> Farms picked for your interests</p>
               <div className="fm-s-seg">
-                <span className="fm-s-seg-on">
-                  For you <b>{Math.max(0, FARMS.length - i)}</b>
-                </span>
-                <span>
-                  Liked <b>{liked.length}</b>
-                </span>
+                <span className="fm-s-seg-on">For you <b>{Math.max(0, FARMS.length - i)}</b></span>
+                <span>Liked <b>{liked.length}</b></span>
               </div>
             </div>
 
@@ -124,18 +114,11 @@ export default function Swipe() {
                       <p className="fm-s-done-text">Nothing caught your eye this time. Go through them again, or come back when farms add new picks.</p>
                     </>
                   )}
-                  <button type="button" className="fm-s-btn fm-s-like" onClick={() => { setI(0); setLiked([]); }}>
-                    Back to home
-                  </button>
+                  <button type="button" className="fm-s-btn fm-s-like" onClick={() => { setI(0); setLiked([]); }}>Back to home</button>
                 </div>
               ) : (
                 <>
-                  {FARMS[i + 1] && (
-                    <div className="fm-s-card fm-s-under" aria-hidden>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`${IMG}/${FARMS[i + 1].img}.jpg`} alt="" />
-                    </div>
-                  )}
+                  {FARMS[i + 1] && (<div className="fm-s-card fm-s-under" aria-hidden><img src={`${IMG}/${FARMS[i + 1].img}.jpg`} alt="" /></div>)}
                   <div
                     key={farm.name}
                     className={flip ? "fm-s-card fm-s-top fm-s-flipped" : "fm-s-card fm-s-top"}
@@ -146,12 +129,9 @@ export default function Swipe() {
                     onPointerCancel={up}
                   >
                     <div className="fm-s-front">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={`${IMG}/${farm.img}.jpg`} alt={`${farm.name}, the farm`} draggable={false} />
                       <div className="fm-s-info">
-                        <span className="fm-s-tag">
-                          <Sprout size={14} /> Organic certified
-                        </span>
+                        <span className="fm-s-tag"><Sprout size={14} /> Organic certified</span>
                         <p className="fm-s-name">{farm.name}</p>
                         <p>{farm.best}</p>
                         <p>{farm.meta}</p>
@@ -166,11 +146,7 @@ export default function Swipe() {
                       <button type="button" className="fm-s-back" onPointerDown={(e) => e.stopPropagation()} onClick={() => setFlip(false)} aria-label="Flip the card back">
                         <Sprout size={40} />
                         <p className="fm-s-back-title">Why Sprout AI picked them</p>
-                        <ul>
-                          {farm.why.map((w) => (
-                            <li key={w}>{w}</li>
-                          ))}
-                        </ul>
+                        <ul>{farm.why.map((w) => (<li key={w}>{w}</li>))}</ul>
                         <p className="fm-s-back-foot">From your interests and what they sell. Tap the card to flip back.</p>
                       </button>
                     )}
@@ -178,20 +154,14 @@ export default function Swipe() {
                   {/* Sprout's note: tilted like a sticker, it pops onto each new card. */}
                   <div key={`note-${farm.name}`} className={out || flip ? "fm-s-note fm-s-note-off" : "fm-s-note"} aria-live="polite">
                     <Sprout size={30} />
-                    <p>
-                      <strong>{farm.note[0]}</strong>
-                      {farm.note[1]}
-                    </p>
+                    <p><strong>{farm.note[0]}</strong>{farm.note[1]}</p>
                   </div>
                 </>
               )}
               {toast && (
                 <div className="fm-s-toast" key={toast}>
                   <span className="fm-s-av">{FARMS.find((f) => f.name === toast)?.short}</span>
-                  <p>
-                    <strong>You liked {toast}</strong>
-                    They&rsquo;re in your chats, with 10% off your first order
-                  </p>
+                  <p><strong>You liked {toast}</strong>They&rsquo;re in your chats, with 10% off your first order</p>
                 </div>
               )}
             </div>
@@ -200,12 +170,8 @@ export default function Swipe() {
               <button type="button" className="fm-s-btn" disabled={done} onClick={() => decide(-1)}>
                 <Icon name="plus" size={18} className="fm-s-x" /> Pass
               </button>
-              <span className="fm-s-chat" aria-hidden>
-                <Icon name="chat" size={18} />
-              </span>
-              <button type="button" className="fm-s-btn fm-s-like" disabled={done} onClick={() => decide(1)}>
-                <Icon name="heart" size={18} /> Like
-              </button>
+              <span className="fm-s-chat" aria-hidden><Icon name="chat" size={18} /></span>
+              <button type="button" className="fm-s-btn fm-s-like" disabled={done} onClick={() => decide(1)}><Icon name="heart" size={18} /> Like</button>
             </div>
             <p className="fm-s-hint">Swipe right to like, left to pass</p>
             <TabBar items={["home", "compass", "bag", "user"]} on={1} />

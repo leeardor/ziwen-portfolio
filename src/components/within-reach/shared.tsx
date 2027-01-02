@@ -3,7 +3,6 @@
 import { PhoneIcons } from "../farmily/Homes";
 import { DM_Sans } from "next/font/google";
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
-import "./within-reach.css";
 
 // Icons, drawn after the ones in Figma
 export const Ico = ({ d, s = 20 }: { d: string; s?: number }) => (
@@ -33,23 +32,29 @@ const dm = DM_Sans({ preload: false, subsets: ["latin"], variable: "--wr-font" }
 // A phone at the size of the Farmily ones. Screens keep their Figma size (390 wide) and are scaled
 // with zoom, so every size in the CSS is Figma's own.
 export function Phone({ children }: { children: ReactNode }) {
-  return (
-    <div className={`wr-device ${dm.variable}`}>
-      <div className="wr-screen">
-        {children}
-        <span className="wr-home-bar" aria-hidden />
-      </div>
-    </div>
-  );
+  return (<div className={`wr-device ${dm.variable}`}><div className="wr-screen">{children}<span className="wr-home-bar" aria-hidden /></div></div>);
 }
 
 export function StatusBar({ time = "9:41" }: { time?: string }) {
-  return (
-    <div className="wr-status" aria-hidden>
-      <span>{time}</span>
-      <PhoneIcons />
-    </div>
-  );
+  return (<div className="wr-status" aria-hidden><span>{time}</span><PhoneIcons /></div>);
+}
+
+// Starts once, when it is scrolled to. "still" is the finished state: what the page is served with, and
+// what reduced motion keeps.
+export function useOnce<T extends HTMLElement>(threshold = 0.4) {
+  const ref = useRef<T>(null);
+  const [state, setState] = useState<"still" | "wait" | "draw">("still");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      setState(e.isIntersecting ? "draw" : "wait");
+      if (e.isIntersecting) io.disconnect();
+    }, { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, state] as const;
 }
 
 // Plays the steps in turn while the demo is on screen. Choosing a step stops the loop there.
@@ -141,11 +146,7 @@ export function StepLine({ ticks, labels, step, run, playing, ms, pick }: { tick
     <div className="wr-steps">
       <Ticks ref={svg} ticks={ticks} lit={size} />
       <ol className="text-small">
-        {labels.map((l, i) => (
-          <li key={l}>
-            <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => pick(i)}>{l}</button>
-          </li>
-        ))}
+        {labels.map((l, i) => (<li key={l}><button type="button" aria-current={i === step ? "step" : undefined} onClick={() => pick(i)}>{l}</button></li>))}
       </ol>
     </div>
   );

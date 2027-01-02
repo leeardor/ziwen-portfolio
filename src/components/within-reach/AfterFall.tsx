@@ -17,11 +17,7 @@ function AreYouOk() {
       <p className="wr-sub">Your band felt a fall.</p>
       <div className="wr-hint">
         <span className="wr-mini"><i /></span>
-        <div>
-          <p className="wr-strong">Or answer on your band</p>
-          <p>Double tap = I&rsquo;m OK</p>
-          <p>Hold 3 s = I need help</p>
-        </div>
+        <div><p className="wr-strong">Or answer on your band</p><p>Double tap = I&rsquo;m OK</p><p>Hold 3 s = I need help</p></div>
       </div>
       <div className="wr-foot">
         <span className="wr-btn wr-btn-tall">I&rsquo;m OK</span>
@@ -99,10 +95,7 @@ function SheIsFine() {
       <p className="wr-h2">Grandma says she&rsquo;s fine</p>
       <p className="wr-sub">She let you know herself</p>
       <p className="wr-h3">What happened</p>
-      <div className="wr-tiles">
-        <div><p className="wr-strong">Kitchen</p><p>where</p></div>
-        <div><p className="wr-strong">3:05</p><p>when</p></div>
-      </div>
+      <div className="wr-tiles"><div><p className="wr-strong">Kitchen</p><p>where</p></div><div><p className="wr-strong">3:05</p><p>when</p></div></div>
       <div className="wr-foot">
         <span className="wr-btn"><Ico d={PHONE} />Call Grandma</span>
         <span className="wr-btn wr-btn-line">Remind me to call later</span>
@@ -128,11 +121,7 @@ export default function AfterFall() {
     <div ref={ref} className="wr-fall" role="group" aria-label="What happens after a fall, step by step">
       <figure>
         <figcaption className="text-small">{OWNER[s.step]}</figcaption>
-        <Phone>
-          <div key={`${s.step}-${s.run}`} className="wr-in">
-            <Screen />
-          </div>
-        </Phone>
+        <Phone><div key={`${s.step}-${s.run}`} className="wr-in"><Screen /></div></Phone>
       </figure>
       <StepLine {...s} ticks={TICKS} labels={LABELS} />
     </div>

@@ -29,12 +29,7 @@ function Count({ to, go }: { to: number; go: boolean }) {
     });
     return () => cancelAnimationFrame(raf);
   }, [to, go]);
-  return (
-    <>
-      <span ref={ref} aria-hidden>{to}</span>
-      <span className="sr-only">{to}</span>
-    </>
-  );
+  return (<><span ref={ref} aria-hidden>{to}</span><span className="sr-only">{to}</span></>);
 }
 
 export default function Numbers() {
@@ -45,10 +40,7 @@ export default function Numbers() {
         {NUMBERS.map((r) => (
           <li key={r.name}>
             <p className="fm-counts-n"><Count to={r.n} go={on} /></p>
-            <div>
-              <p className="fm-counts-name">{r.name}</p>
-              <p className="fm-counts-who">{r.who}</p>
-            </div>
+            <div><p className="fm-counts-name">{r.name}</p><p className="fm-counts-who">{r.who}</p></div>
           </li>
         ))}
       </ul>

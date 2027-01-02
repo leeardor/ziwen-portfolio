@@ -34,20 +34,10 @@ import VideoPlayer from "@/components/VideoPlayer";
 import { phoneSrc } from "@/lib/phone-src";
 import ZoomImage from "@/components/ZoomImage";
 import { capitalise, disciplineName, disciplines, projects } from "@/lib/content";
-import {
-  type Demo,
-  type Figure,
-  type TextBlock,
-  type Loop,
-  type Video,
-  projectPages,
-} from "@/lib/project-pages";
+import { type Demo, type Figure, type TextBlock, type Loop, type Video, projectPages } from "@/lib/project-pages";
 
 export function generateStaticParams() {
-  return Object.values(projects).map((p) => ({
-    discipline: p.discipline,
-    project: p.slug,
-  }));
+  return Object.values(projects).map((p) => ({ discipline: p.discipline, project: p.slug }));
 }
 
 // One image or video, the full width of the article column (about 668px at a 1440 window),
@@ -64,13 +54,9 @@ function Shot({ f, priority }: { f: Figure | Video | Loop | Demo; priority?: boo
       <div className={bare ? undefined : "overflow-hidden rounded-xl border border-hairline"}>
         {"demo" in f ? (
           { enigma: <EnigmaDemo />, "farmily-homes": <Homes />, "farmily-identity": <Identity />, "farmily-character": <SproutCharacter />, "farmily-dashboards": <Dashboards />, "farmily-swipe": <Swipe />, "farmily-brand": <BrandLooks />, "farmily-sprout": <AskSprout />, "farmily-growth": <Growth />, "farmily-add": <AddProduct />, "farmily-tools": <Tools />, "farmily-process": <Process />, "farmily-flow": <Flow />, "farmily-flow-farmer": <Flow side="farmer" />, "farmily-numbers": <Numbers />, "wr-voices": <Voices />, "wr-week": <Week />, "wr-logic": <Logic />, "wr-join": <Join />, "wr-homes": <WrHomes />, "wr-map": <MapAndShare />, "wr-fall": <AfterFall />, "wr-timeline": <Timeline />, "mt-people": <Count to={60} />, "mt-loss": <Loss />, "mt-hub": <Hub />, "mt-quotes": <Quotes />, "mt-heard": <Heard />, "mt-truck": <Truck />, "mt-results": <Results />, "mt-narrowing": <Narrowing />, "mt-ratings": <Ratings />, "mt-cash": <Cash />, "mt-split": <Split />, "of-wiring": <Wiring />, "of-airbag": <Airbag /> }[f.demo]
-        ) : "loop" in f ? (
-          <LoopVideo src={f.loop} poster={f.poster} alt={f.alt} w={f.w} h={f.h} />
-        ) : "video" in f ? (
+        ) : "loop" in f ? (<LoopVideo src={f.loop} poster={f.poster} alt={f.alt} w={f.w} h={f.h} />) : "video" in f ? (
           <VideoPlayer src={f.video} poster={f.poster} alt={f.alt} />
-        ) : f.zoom ? (
-          <ZoomImage src={f.src} alt={f.alt} to={f.zoom} />
-        ) : (
+        ) : f.zoom ? (<ZoomImage src={f.src} alt={f.alt} to={f.zoom} />) : (
           <picture>
           {/* Phones get a copy at their own pixel width (scripts/phone-images.mjs). */}
           <source media="(max-width: 767px)" srcSet={phoneSrc(f.src)} type="image/webp" />
@@ -92,11 +78,7 @@ function Shot({ f, priority }: { f: Figure | Video | Loop | Demo; priority?: boo
         )}
       </div>
       {typeof credit === "string" && <p className="mt-2 text-pretty text-caption">{credit}</p>}
-      {Array.isArray(credit) && (
-        <div className="mt-2 grid grid-cols-2 gap-2 text-pretty text-caption">
-          {credit.map((c) => <p key={c}>{c}</p>)}
-        </div>
-      )}
+      {Array.isArray(credit) && (<div className="mt-2 grid grid-cols-2 gap-2 text-pretty text-caption">{credit.map((c) => <p key={c}>{c}</p>)}</div>)}
     </MarginNote>
   );
 }
@@ -104,27 +86,16 @@ function Shot({ f, priority }: { f: Figure | Video | Loop | Demo; priority?: boo
 // A text block, as wide as the images so edges line up. With a note, one phrase is
 // underlined by hand and the note sits in the margin beside it.
 function Text({ b }: { b: TextBlock }) {
-  const copy = b.note ? (
-    <TextNote text={b.text} note={b.note} mark={b.mark} sketch={b.sketch} />
-  ) : (
-    <Copy text={b.text} />
-  );
+  const copy = b.note ? (<TextNote text={b.text} note={b.note} mark={b.mark} sketch={b.sketch} />) : (<Copy text={b.text} />);
   // The number or dot sits in the text column and the lines hang beside it.
   return b.n || b.dot ? (
-    <div className="flex gap-2">
-      <span className="tabular">{b.n ? `${b.n}.` : "\u2022"}</span>
-      <div className="min-w-0 flex-1">{copy}</div>
-    </div>
-  ) : (
-    copy
-  );
+    <div className="flex gap-2"><span className="tabular">{b.n ? `${b.n}.` : "\u2022"}</span><div className="min-w-0 flex-1">{copy}</div></div>
+  ) : (copy);
 }
 
 // Project page, read like an article in one centred column (see Facts): title, facts, a
 // hairline, a short intro, then text and images taking turns.
-export default async function ProjectPage({
-  params,
-}: PageProps<"/[discipline]/[project]">) {
+export default async function ProjectPage({ params }: PageProps<"/[discipline]/[project]">) {
   const { discipline, project } = await params;
   const p = projects[project];
   if (!p || p.discipline !== discipline) notFound();
@@ -132,12 +103,7 @@ export default async function ProjectPage({
   const back = { href: `/${d.slug}`, label: `Back to ${disciplineName(d).toLowerCase()}` };
   if (project === "cyberstalking") return <CyberstalkingPage title={capitalise(p.title)} year={p.year} back={back} />;
   const page = projectPages[project];
-  const title = (
-    <p>
-      {page?.title ?? capitalise(p.title)}
-      {p.year && <span className="tabular"> / {p.year}</span>}
-    </p>
-  );
+  const title = (<p>{page?.title ?? capitalise(p.title)}{p.year && <span className="tabular"> / {p.year}</span>}</p>);
 
   return (
     <main className="relative flex min-h-svh flex-col px-4 pb-8 pt-24 md:px-10 md:pb-10 md:pt-32">
@@ -148,72 +114,23 @@ export default async function ProjectPage({
           facts={[
             { label: "Discipline", value: disciplineName(d) },
             { label: "Context", value: page.context },
-            ...(page.skills
-              ? [
-                  {
-                    label: "Skills",
-                    value: (
-                      <ul>
-                        {page.skills.map((k) => (
-                          <li key={k}>{k}</li>
-                        ))}
-                      </ul>
-                    ),
-                  },
-                ]
-              : []),
-            ...(page.tools
-              ? [
-                  {
-                    label: "Tools",
-                    value: (
-                      <ul>
-                        {page.tools.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
-                    ),
-                  },
-                ]
-              : []),
+            ...(page.skills ? [{ label: "Skills", value: (<ul>{page.skills.map((k) => (<li key={k}>{k}</li>))}</ul>) }] : []),
+            ...(page.tools ? [{ label: "Tools", value: (<ul>{page.tools.map((t) => (<li key={t}>{t}</li>))}</ul>) }] : []),
             ...(page.authors
               ? [
                   {
                     label: "Authors",
                     // One name per line, like Skills.
-                    value: (
-                      <ul>
-                        {page.authors.map((a) => (
-                          <li key={a}>{a}</li>
-                        ))}
-                      </ul>
-                    ),
+                    value: (<ul>{page.authors.map((a) => (<li key={a}>{a}</li>))}</ul>),
                   },
                 ]
               : []),
             ...(page.links
-              ? [
-                  {
-                    label: "Links",
-                    value: (
-                      <ul>
-                        {page.links.map((l) => (
-                          <li key={l.href}>
-                            <OutLink href={l.href} label={l.label} />
-                          </li>
-                        ))}
-                      </ul>
-                    ),
-                  },
-                ]
+              ? [{ label: "Links", value: (<ul>{page.links.map((l) => (<li key={l.href}><OutLink href={l.href} label={l.label} /></li>))}</ul>) }]
               : []),
           ]}
         >
-          <div className="space-y-6">
-            {page.intro.map((b, i) => (
-              <Text key={i} b={typeof b === "string" ? { text: b } : b} />
-            ))}
-          </div>
+          <div className="space-y-6">{page.intro.map((b, i) => (<Text key={i} b={typeof b === "string" ? { text: b } : b} />))}</div>
           {/* Paragraph to paragraph: 24, the same as the intro (one article, read like
               Emil Kowalski's). Between text and an image: 48 on phones, 64 from md. A section
               label opens a group: 64 / 96 above it, 16 below. */}
@@ -236,24 +153,13 @@ export default async function ProjectPage({
                           : "mt-12 md:mt-16";
               return (
                 <div key={i} className={gap}>
-                  {"section" in b ? (
-                    <h2 className="text-small">{b.section}</h2>
-                  ) : "text" in b ? (
-                    <Text b={b} />
-                  ) : (
-                    <Shot f={b} priority={i === 0} />
-                  )}
+                  {"section" in b ? (<h2 className="text-small">{b.section}</h2>) : "text" in b ? (<Text b={b} />) : (<Shot f={b} priority={i === 0} />)}
                 </div>
               );
             })}
           </div>
         </Facts>
-      ) : (
-        <>
-          {title}
-          <p className="mt-4">This project page is on the way.</p>
-        </>
-      )}
+      ) : (<>{title}<p className="mt-4">This project page is on the way.</p></>)}
       <Footer toTop />
     </main>
   );

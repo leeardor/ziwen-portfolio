@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DemoStage, Sprout } from "./shared";
-import "./farmily.css";
 
 // Sales & growth (Figma "Farmily - UI" > Farmer Side v1 > 8 Sales & growth). The numbers are the
 // prototype's own sample model (farmily-sg.vercel.app): weekly sales of 260, 295, 325 and 360,
@@ -57,49 +56,25 @@ export default function Growth() {
       <div className="fm-phone">
         <div className={`fm-card p-4`}>
           <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="font-semibold">Sales performance</p>
-              <p className="fm-small">Last 30 days</p>
-            </div>
+            <div><p className="font-semibold">Sales performance</p><p className="fm-small">Last 30 days</p></div>
             <p className={`fm-num text-[18px] leading-[24px]`}>SGD 1,240</p>
           </div>
           <svg className={`fm-chart mt-2`} viewBox={`0 0 ${W} 190`} role="img" aria-label={`Sales for the last four weeks, and the next four weeks projected at ${sgd(projected)} against a baseline of ${sgd(BASE * 4)}.`}>
             <rect x={X(3)} y={20} width={X(7) - X(3)} height={146} fill="#e2f5e9" opacity="0.6" />
             {[0, 460, 920].map((v) => (
-              <g key={v}>
-                <line x1="38" x2="320" y1={Y(v)} y2={Y(v)} stroke="#eceee8" />
-                <text x="32" y={Y(v) + 3} textAnchor="end">
-                  {v}
-                </text>
-              </g>
+              <g key={v}><line x1="38" x2="320" y1={Y(v)} y2={Y(v)} stroke="#eceee8" /><text x="32" y={Y(v) + 3} textAnchor="end">{v}</text></g>
             ))}
-            <text x={X(3)} y="14" textAnchor="middle">
-              Today
-            </text>
+            <text x={X(3)} y="14" textAnchor="middle">Today</text>
             <path d={path(HISTORY.map((v, i) => [X(i), Y(v)]))} fill="none" stroke="#074226" strokeWidth="2" />
-            {HISTORY.map((v, i) => (
-              <circle key={i} cx={X(i)} cy={Y(v)} r="3" fill="#074226" />
-            ))}
+            {HISTORY.map((v, i) => (<circle key={i} cx={X(i)} cy={Y(v)} r="3" fill="#074226" />))}
             <path d={path([3, 4, 5, 6, 7].map((i) => [X(i), Y(BASE)]))} fill="none" stroke="#a0a09b" strokeWidth="1.5" strokeDasharray="4 4" />
             <path d={path([[X(3), Y(BASE)], ...[4, 5, 6, 7].map((i) => [X(i), Y(week)] as [number, number])])} fill="none" stroke="#19a35a" strokeWidth="2" strokeDasharray="4 3" />
-            {[4, 5, 6, 7].map((i) => (
-              <circle key={i} cx={X(i)} cy={Y(week)} r="3.5" fill="#19a35a" />
-            ))}
-            {Array.from({ length: 8 }, (_, i) => (
-              <text key={i} x={X(i)} y="182" textAnchor="middle">
-                W{i + 1}
-              </text>
-            ))}
+            {[4, 5, 6, 7].map((i) => (<circle key={i} cx={X(i)} cy={Y(week)} r="3.5" fill="#19a35a" />))}
+            {Array.from({ length: 8 }, (_, i) => (<text key={i} x={X(i)} y="182" textAnchor="middle">W{i + 1}</text>))}
           </svg>
           <div className="fm-totals">
-            <div>
-              <p className="fm-small">Baseline for 4 weeks</p>
-              <p className="fm-num">{sgd(BASE * 4)}</p>
-            </div>
-            <div>
-              <p className="fm-small">With suggestions</p>
-              <p className="fm-num">{sgd(projected)}</p>
-            </div>
+            <div><p className="fm-small">Baseline for 4 weeks</p><p className="fm-num">{sgd(BASE * 4)}</p></div>
+            <div><p className="fm-small">With suggestions</p><p className="fm-num">{sgd(projected)}</p></div>
             <div className="text-right">
               <p className={`fm-num fm-gain text-[18px] leading-[24px]`}>+{sgd(projected - BASE * 4)}</p>
               <p className={`fm-small fm-gain`}>+{Math.round(lift)}% projected</p>
@@ -107,10 +82,7 @@ export default function Growth() {
           </div>
         </div>
 
-        <p className={`fm-head mt-6 flex items-center gap-2`}>
-          <Sprout size={20} />
-          Growth opportunities
-        </p>
+        <p className={`fm-head mt-6 flex items-center gap-2`}><Sprout size={20} />Growth opportunities</p>
         <div className="fm-ideas" role="group" aria-label="Growth opportunities">
           {IDEAS.map((d) => (
             <button key={d.id} type="button" role="checkbox" aria-checked={on.includes(d.id)} className="fm-idea" onClick={() => toggle(d.id)}>
@@ -120,10 +92,7 @@ export default function Growth() {
                 </svg>
               </span>
               <span className="min-w-0 flex-1">
-                <span className="fm-ideaTitle">
-                  <span>{d.title}</span>
-                  <span className="shrink-0">+{sgd(gain(d.lift))}</span>
-                </span>
+                <span className="fm-ideaTitle"><span>{d.title}</span><span className="shrink-0">+{sgd(gain(d.lift))}</span></span>
                 <span className={`fm-small block`}>{d.evidence}</span>
               </span>
             </button>
