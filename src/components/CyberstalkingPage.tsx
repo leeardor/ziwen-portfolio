@@ -209,7 +209,7 @@ export default function CyberstalkingPage({ title, year, back }: { title: string
               <Caption className="mt-4">Storyboard of the motion graphics.</Caption>
             </div>
           </div>
-          <div className="mt-4 px-4 md:px-10 lg:mt-6">
+          <div className="-mt-px bg-foreground px-4 pb-4 md:px-10 md:pb-10">
             <YouTube id="IdmorR0Q49Y" poster={`${dir}video-motion.webp`} title="Cyberstalking motion graphics" />
           </div>
         </section>
