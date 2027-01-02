@@ -98,7 +98,7 @@ export default function CyberstalkingPage({ title, year, back }: { title: string
           <h2 className="sr-only">25 November 2026</h2>
           <p className="col-span-4 max-w-[40rem] text-pretty lg:col-span-4 xl:col-span-3">In 2026 Politecnico di Milano selected the campaign for 25 November, the International Day for the Elimination of Violence against Women, and showed our posters across its campuses.</p>
           <div className="col-span-4 grid gap-4 md:grid-cols-2 lg:col-span-12 lg:gap-6">
-            <Photo n="campus-building" w={8} h={5} alt="The campaign on a large blue fabric cube in front of a campus building with red lines on its facade" className="md:col-span-2" />
+            <Photo n="campus-building" w={2} h={1} alt="The campaign on a large blue fabric cube in front of a campus building with red lines on its facade" className="md:col-span-2" />
             <Photo n="campus-front" w={4} h={3} alt="The blue side of a cube, with the date 25 novembre 2026" />
             <Photo n="campus-white" w={4} h={3} alt="The white side of a cube with the poster, some of its words blurred" />
           </div>
@@ -155,7 +155,7 @@ export default function CyberstalkingPage({ title, year, back }: { title: string
               </div>
             </div>
           </div>
-          <div className="mt-16 bg-foreground px-4 py-4 md:px-10 md:py-10 lg:mt-24">
+          <div className="mt-16 bg-foreground px-4 py-12 md:px-10 md:py-16 lg:mt-24 lg:py-24">
             <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
               <Photo n="poster-1" w={8456} h={12080} alt="Poster 1: Ciao, guarda, non so come dirtelo in modo più chiaro" />
               <Photo n="poster-2" w={8456} h={12080} alt="Poster 2: Te lo dico un’ultima volta: devi smetterla" />
@@ -209,7 +209,7 @@ export default function CyberstalkingPage({ title, year, back }: { title: string
               <Caption className="mt-4">Storyboard of the motion graphics.</Caption>
             </div>
           </div>
-          <div className="bg-foreground px-4 pb-4 md:px-10 md:pb-10">
+          <div className="mt-4 px-4 md:px-10 lg:mt-6">
             <YouTube id="IdmorR0Q49Y" poster={`${dir}video-motion.webp`} title="Cyberstalking motion graphics" />
           </div>
         </section>
