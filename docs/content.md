@@ -6,6 +6,7 @@ Working copy for the site. Facts only from my CV and portfolios.
 One continuous paragraph, no forced line breaks:
 Ziwen Li, multidisciplinary designer between Milan and Singapore.
 At NUS I work on [products and research].
+Currently exploring AI for design, prototyping and code. (added 2027-01-02, wording chosen by Ziwen)
 I design [brand identities], art-direct [campaigns] and run [productions] for fashion and hospitality brands.
 I work in Chinese, Italian and English.
 

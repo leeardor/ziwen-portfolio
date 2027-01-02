@@ -144,6 +144,8 @@ export const intro: IntroPart[] = [
   { discipline: "products-and-research" },
   ".",
   { break: true },
+  "Currently exploring AI for design, prototyping and code.",
+  { break: true },
   "I design ",
   { discipline: "brand" },
   ", art-direct ",
