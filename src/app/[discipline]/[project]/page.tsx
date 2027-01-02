@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import CyberstalkingPage from "@/components/CyberstalkingPage";
 import BackLink from "@/components/BackLink";
 import Facts from "@/components/Facts";
 import Footer from "@/components/Footer";
@@ -27,6 +28,7 @@ import Logic from "@/components/within-reach/Logic";
 import Timeline from "@/components/within-reach/Timeline";
 import { Airbag, Wiring } from "@/components/oceanfeel/Diagrams";
 import { Cash, Count, Heard, Hub, Loss, Narrowing, Quotes, Ratings, Results, Split, Truck } from "@/components/mediatek/Figures";
+import OutLink from "@/components/OutLink";
 import LoopVideo from "@/components/LoopVideo";
 import VideoPlayer from "@/components/VideoPlayer";
 import { phoneSrc } from "@/lib/phone-src";
@@ -127,6 +129,8 @@ export default async function ProjectPage({
   const p = projects[project];
   if (!p || p.discipline !== discipline) notFound();
   const d = disciplines[discipline];
+  const back = { href: `/${d.slug}`, label: `Back to ${disciplineName(d).toLowerCase()}` };
+  if (project === "cyberstalking") return <CyberstalkingPage title={capitalise(p.title)} year={p.year} back={back} />;
   const page = projectPages[project];
   const title = (
     <p>
@@ -137,7 +141,7 @@ export default async function ProjectPage({
 
   return (
     <main className="relative flex min-h-svh flex-col px-4 pb-8 pt-24 md:px-10 md:pb-10 md:pt-32">
-      <BackLink href={`/${d.slug}`} label={`Back to ${disciplineName(d).toLowerCase()}`} />
+      <BackLink {...back} />
       {page ? (
         <Facts
           title={title}
@@ -195,19 +199,7 @@ export default async function ProjectPage({
                       <ul>
                         {page.links.map((l) => (
                           <li key={l.href}>
-                            <a
-                              href={l.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="rise-host"
-                            >
-                              <span className="rise">{l.label}</span>
-                              {/* The usual mark for a link that opens elsewhere, so it reads as clickable. */}
-                              <svg aria-hidden viewBox="0 0 12 12" className="rise-arrow ml-1 inline-block size-[0.75em] align-[-0.05em]" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M3 9L9 3M4 3H9V8" vectorEffect="non-scaling-stroke" />
-                              </svg>
-                              <span className="sr-only"> (opens in a new tab)</span>
-                            </a>
+                            <OutLink href={l.href} label={l.label} />
                           </li>
                         ))}
                       </ul>

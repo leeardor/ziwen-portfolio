@@ -39,7 +39,7 @@ export default function KeywordParagraph({ parts }: { parts: Part[] }) {
   const glueBefore = (p: Part | undefined) => {
     if (typeof p !== "string") return "";
     const w = p.match(/(\S+)\s*$/)?.[1] ?? "";
-    return /[.!?:]$/.test(w) ? "" : w;
+    return /[.!?:]$|^,$/.test(w) ? "" : w; // "," alone sits between two keywords, already glued to the first
   };
 
   const nodes = parts.map((part, i) => {
